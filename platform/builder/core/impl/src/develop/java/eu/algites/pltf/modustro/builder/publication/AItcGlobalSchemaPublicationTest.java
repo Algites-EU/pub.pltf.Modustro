@@ -10,6 +10,7 @@ import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.time.*;
 import java.util.*;
+import org.testng.annotations.Test;
 
 /** Executable transport regressions with synthetic schemas and an S3-like server enforcing conditional writes. */
 public final class AItcGlobalSchemaPublicationTest {
@@ -27,7 +28,8 @@ public final class AItcGlobalSchemaPublicationTest {
         @Override public void indeterminate(String aMessage) { }
         @Override public void completed(String aMessage) { }
     };
-    public static void main(String[] aArguments) throws Exception {
+    @Test
+    public void testGlobalSchemaPublication() throws Exception {
         AIcRoot = Files.createTempDirectory("schema-regression-");
         AIcServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         AIcServer.createContext("/", aExchange -> {
@@ -66,7 +68,7 @@ public final class AItcGlobalSchemaPublicationTest {
             aExchange.close();
         });
         AIcServer.start();
-        try { AIcTests(); System.out.println("GLOBAL_SCHEMA_PUBLICATION_TESTS_OK"); }
+        try { AIcTests(); }
         finally { AIcServer.stop(0); }
     }
     private static void AIcVerifySignature(com.sun.net.httpserver.HttpExchange aExchange, byte[] aBytes) {
@@ -135,11 +137,11 @@ public final class AItcGlobalSchemaPublicationTest {
         /* A canonical definition may live at a flat physical source path while its
          * author-declared publication identity contains a stable package namespace. */
         AIcReset();
-        String locLogicalId = "eu/algites/tool/build/yamldefs/algites-credential-profiles_1.yamldef.schema.json";
+        String locLogicalId = "eu/algites/tool/build/yamldefs/fixture-definition_1.yamldef.schema.json";
         String locLogicalTarget = "api/yamldefs/" + locLogicalId;
-        Path locPhysicalDefinition = AIcRoot.resolve("physical-yamldefs/algites-credential-profiles_1.yamldef.schema.json");
+        Path locPhysicalDefinition = AIcRoot.resolve("physical-yamldefs/fixture-definition_1.yamldef.schema.json");
         Files.createDirectories(locPhysicalDefinition.getParent());
-        Files.writeString(locPhysicalDefinition, "{\"title\":\"credential profiles\"}");
+        Files.writeString(locPhysicalDefinition, "{\"title\":\"fixture definition\"}");
         Path locPhysicalSidecar = Path.of(locPhysicalDefinition + ".meta.yml");
         Files.writeString(locPhysicalSidecar, "GlobalPublicationPathId: " + locLogicalId + "\n");
         AIcPublish(List.of(new AIcPublicationPayloadFile(locPhysicalDefinition, locLogicalTarget),

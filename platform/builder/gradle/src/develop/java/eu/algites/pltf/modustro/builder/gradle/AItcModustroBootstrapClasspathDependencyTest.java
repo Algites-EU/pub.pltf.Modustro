@@ -29,21 +29,21 @@ public final class AItcModustroBootstrapClasspathDependencyTest {
                 "src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcModustroGradleRuntime.kt"));
         String locGroup = "eu.algites.pltf.modustro.builder";
         String locArtifact = "pub.pltf.Modustro_platform.builder.core.intf";
-        String locVersion = "1.1-SNAPSHOT";
-        String locCoordinates = locGroup + ":" + locArtifact + ":" + locVersion;
-
         Assert.assertTrue(locRuntime.contains("model.subscription.AIcInputSubscription::class.java"),
-                "The test models the Settings runtime's direct reference to the core interface.");
-        Pattern locCanonicalDependency = Pattern.compile(
-                "(?m)^\\s*- GroupId: " + Pattern.quote(locGroup) +
-                "\\s*\\R\\s*ArtifactId: " + Pattern.quote(locArtifact) +
-                "\\s*\\R\\s*Usages: \\[product_api\\]" +
-                "\\s*\\R\\s*VersionRequirement:\\s*\\R\\s*Exact: \"" + locVersion + "\"");
-        Assert.assertTrue(locCanonicalDependency.matcher(locDescriptor).find(),
-                "The canonical Modustro descriptor must declare the local Builder core/intf as product_api.");
-        Assert.assertTrue(locStandalone.contains("api(project(\":platform:builder:core:intf\"))")
-                && locStandalone.contains("api(\"" + locCoordinates + "\")"),
-                "The standalone Gradle build must expose Builder core/intf as an API dependency.");
+                "The Settings runtime references the core interface directly.");
+        for (String locDependency : java.util.List.of(locArtifact, "pub.pltf.Modustro_platform.builder.runtime")) {
+            Pattern locCanonicalDependency = Pattern.compile(
+                    "(?m)^\\s*- GroupId: " + Pattern.quote(locGroup) +
+                    "\\s*\\R\\s*ArtifactId: " + Pattern.quote(locDependency) +
+                    "\\s*\\R\\s*Usages: \\[product_api\\]");
+            Assert.assertTrue(locCanonicalDependency.matcher(locDescriptor).find(),
+                    "Expected product_api dependency: " + locDependency);
+            String locProjectPath = locDependency.equals(locArtifact)
+                    ? ":platform:builder:core:intf" : ":platform:builder:runtime";
+            Assert.assertTrue(locStandalone.contains("api(project(\"" + locProjectPath + "\"))")
+                    && locStandalone.contains("api(\"" + locGroup + ":" + locDependency + ":"),
+                    "The standalone build must expose the same API dependency.");
+        }
         Assert.assertTrue(locStandalone.contains("from(components[\"java\"])"),
                 "The standalone Maven publication must expose the Java component dependency metadata.");
     }

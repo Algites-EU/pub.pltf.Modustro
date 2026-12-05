@@ -1,5 +1,9 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/execution/build-execution-failure-policy_1.jsondef.schema.json",
+  "description": "Defines how an execution failure affects its parent execution hierarchy and the enclosing build.",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.execution.build-execution-failure-policy",
+  "x-algites-schema-version": 1,
   "x-jsondefs-id": "eu.algites.pltf.modustro.builder.model.execution.build-execution-failure-policy",
   "x-jsondefs-version": 1,
   "x-jsondefs-name": "build-execution-failure-policy",
@@ -22,6 +26,5 @@
       "const": "ignore_failure",
       "description": "Consumes a non-terminal failure at this execution boundary so that it is not propagated to an ancestor execution. An already terminal fail-build failure cannot be ignored."
     }
-  ],
-  "description": "Defines how an execution failure affects its parent execution hierarchy and the enclosing build."
+  ]
 }

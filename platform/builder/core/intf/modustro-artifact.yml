@@ -18,3 +18,20 @@ Artifact:
           Items:
             - BuildOutputType: python_wheel
             - BuildOutputType: python_sdist
+
+Dependencies:
+  - DependencyKind: modustro
+    Items:
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_factory.cpdiscovery.intf
+        Usages: [product_api]
+
+      - GroupId: eu.algites.lib.security
+        ArtifactId: pub.lib.Security_credentials.core.model
+        Usages: [product_api]
+  - DependencyKind: java
+    Items:
+      - GroupId: org.testng
+        ArtifactId: testng
+        Usages: [develop_implementation]
+        VersionRequirement: { Minimum: ">=7.0.0", Maximum: "<8.0.0", MaximumStrict: true }

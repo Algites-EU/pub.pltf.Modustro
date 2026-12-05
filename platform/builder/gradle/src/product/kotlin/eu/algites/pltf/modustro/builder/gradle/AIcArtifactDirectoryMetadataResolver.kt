@@ -10,6 +10,15 @@ package eu.algites.pltf.modustro.builder.gradle
  */
 
 import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1
+import eu.algites.lib.security.credentials.core.AIngCredentialType_1
+import eu.algites.lib.security.credentials.core.AIigCredentialProfileType_1
+import eu.algites.lib.security.credentials.core.AIigConfigurationValueTypeVariantBooleanValue3_1
+import eu.algites.lib.security.credentials.core.AIigConfigurationValueTypeVariantIntegerValue2_1
+import eu.algites.lib.security.credentials.core.AIigConfigurationValueTypeVariantStringValue1_1
+import eu.algites.lib.security.credentials.core.impl.AIcgdCredentialProfiles_1
+import eu.algites.lib.security.credentials.core.impl.AIcgdCredentialProfileType_1
+import eu.algites.lib.security.credentials.core.impl.AIcgdConfigurationType_1
+import eu.algites.lib.security.credentials.core.impl.AIcgdConfigurationEntryType_1
 import java.io.File
 import java.net.URI
 import java.security.MessageDigest
@@ -341,26 +350,27 @@ fun AIcMergeDependencyDefinitions(
     return locMerged.values.toList()
 }
 
-data class AIcdModustroCredentialProfileDefinition(
-    val id: String,
-    val type: String? = null,
-    val configuration: Map<String, String> = emptyMap()
-) {
-    fun AIcMerge(aOther: AIcdModustroCredentialProfileDefinition): AIcdModustroCredentialProfileDefinition {
-        require(id == aOther.id) { "Cannot merge credential profiles with different ids '$id' and '${aOther.id}'." }
-        return AIcdModustroCredentialProfileDefinition(
-            id = id,
-            type = aOther.type ?: type,
-            configuration = configuration + aOther.configuration
-        )
-    }
-}
+/** Resolve ordered credential layers through the replaceable Security CPDiscovery provider.
+ * Descriptor layering belongs to Modustro; credential-specific merge semantics belong to Security.
+ * Explicit values in aOverridingProfiles take precedence over aProfilesToBeOverridden.
+ * The selected implementation must return a detached effective profile graph.
+ */
+fun AIcMergeSecurityCredentialProfiles(
+    aProfilesToBeOverridden: AIcgdCredentialProfiles_1,
+    aOverridingProfiles: AIcgdCredentialProfiles_1
+): AIcgdCredentialProfiles_1 =
+    eu.algites.lib.factory.cpdiscovery.AIsCategoryProviderDiscovery.getRegistry()
+        .getInstance(
+            eu.algites.lib.security.credentials.core.AIiCredentialProfilesInheritanceResolverFactory::class.java,
+            eu.algites.lib.security.credentials.core.AIiCredentialProfilesInheritanceResolverFactory.CATEGORY,
+            null as eu.algites.lib.factory.cpdiscovery.AIiCategoryProviderResolutionContext?
+        ).resolve(aProfilesToBeOverridden, aOverridingProfiles)
 
 data class AIcdModustroResolvedState(
     val technologyKinds: AIcdModustroTechnologyKindsConfig? = null,
     val groupId: String? = null,
     val inputSubscriptions: Map<String, AIcdModustroInputSubscriptionsConfiguration> = emptyMap(),
-    val credentialProfiles: Map<String, AIcdModustroCredentialProfileDefinition> = emptyMap(),
+    val credentialProfiles: AIcgdCredentialProfiles_1 = AIcgdCredentialProfiles_1(),
     val version: AIcdAlgitesVersion = AIcdAlgitesVersion(),
     val versionScopePath: String? = null,
     val artifactPublicationFinalizationActions: AIcdModustroPublicationFinalizationActionsByStability = AIcdModustroPublicationFinalizationActionsByStability(),
@@ -380,11 +390,7 @@ data class AIcdModustroResolvedState(
             locInputSubscriptions[locKey] = locInputSubscriptions[locKey]?.AIcMerge(locConfiguration) ?: locConfiguration
         }
 
-        val locProfiles = linkedMapOf<String, AIcdModustroCredentialProfileDefinition>()
-        credentialProfiles.forEach { (locId, locProfile) -> locProfiles[locId] = locProfile }
-        aOther.credentialProfiles.forEach { (locId, locProfile) ->
-            locProfiles[locId] = locProfiles[locId]?.AIcMerge(locProfile) ?: locProfile
-        }
+        val locProfiles = AIcMergeSecurityCredentialProfiles(credentialProfiles, aOther.credentialProfiles)
 
         val locOutputPublications = linkedMapOf<String, AIcdModustroOutputPublicationsConfiguration>()
         outputPublications.forEach { (locKind, locConfiguration) -> locOutputPublications[locKind] = locConfiguration }
@@ -446,7 +452,7 @@ data class AIcdModustroArtifactDirectoryMetadata(
     val groupId: String?,
     val variantId: String?,
     val inputSubscriptions: Map<String, AIcdModustroInputSubscriptionsConfiguration>,
-    val credentialProfiles: Map<String, AIcdModustroCredentialProfileDefinition>,
+    val credentialProfiles: AIcgdCredentialProfiles_1,
     val contentsModel: String,
     val hasGradleBuild: Boolean,
     val gradleProjectPath: String,
@@ -472,7 +478,7 @@ data class AIcdModustroRepositoryMetadata(
     val artifactPublicationFinalizationActions: AIcdModustroPublicationFinalizationActionsByStability = AIcdModustroPublicationFinalizationActionsByStability(),
     val versionScopePublicationFinalizationActions: AIcdModustroPublicationFinalizationActionsByStability = AIcdModustroPublicationFinalizationActionsByStability(),
     val inputSubscriptions: Map<String, AIcdModustroInputSubscriptionsConfiguration>,
-    val credentialProfiles: Map<String, AIcdModustroCredentialProfileDefinition>,
+    val credentialProfiles: AIcgdCredentialProfiles_1,
     val dependencies: List<AIcdModustroDependencyDefinition>,
     val dependencyConstraints: List<AIcdModustroDependencyDefinition>,
     val nestedGradleSettingsBuildPolicy: String,
@@ -491,7 +497,6 @@ data class AIcdModustroDirectoryScanResult(
 )
 
 val AIcModustroSupportedTechnologyKinds = linkedSetOf("java", "python", "mps", "modustro")
-val AIcModustroCredentialTypes = linkedSetOf("basic", "bearer", "api_key", "certificate")
 val AIcModustroPublicationOutputKinds = linkedSetOf(
     "native_product_binaries", "native_product_sources", "native_product_documentation", "native_develop_sources", "native_develop_binaries", "native_develop_documentation", "modustro_docs_site", "schema_site"
 )
@@ -746,7 +751,7 @@ fun AIcResolveRepositoryMetadataBase(
         visibility = locVisibility,
         groupId = locGroupId,
         inputSubscriptions = emptyMap(),
-        credentialProfiles = emptyMap(),
+        credentialProfiles = AIcgdCredentialProfiles_1(),
         dependencies = emptyList(),
         dependencyConstraints = emptyList(),
         nestedGradleSettingsBuildPolicy = "ignore_nested_settings",
@@ -973,7 +978,15 @@ fun AIcTechnologyKindsFromConfig(
     aPrefix: String,
     aFile: File
 ): AIcdModustroTechnologyKindsConfig? {
-    val locCompact = aValues[aPrefix]?.let(::AIcParseYamlStringList)
+    val locIdsPrefix = aPrefix.removeSuffix("s") + "Ids"
+    val locComplexDefined = aValues.keys.any { it == aPrefix || it.startsWith("$aPrefix.") }
+    val locIdsDefined = aValues.keys.any { it == locIdsPrefix || it.startsWith("$locIdsPrefix.") }
+    require(!(locComplexDefined && locIdsDefined)) {
+        "$aPrefix and $locIdsPrefix are mutually exclusive in '${aFile.path}'."
+    }
+    val locCompact = (if (locIdsDefined) {
+        requireNotNull(aValues[locIdsPrefix]) { "$locIdsPrefix must be a list in '${aFile.path}'." }
+    } else aValues[aPrefix])?.let(::AIcParseYamlStringList)
     if (locCompact != null) {
         return AIcdModustroTechnologyKindsConfig(
             locCompact.map { locTechnologyKind -> AIcdModustroTechnologyKindSelection(locTechnologyKind) }
@@ -1001,8 +1014,17 @@ fun AIcTechnologyKindsFromConfig(
             ?.takeIf { it.isNotBlank() }
             ?: error("$locBase.TechnologyKind is required in '${aFile.path}'.")
         val locBuildPrefix = "$locBase.BuildOutputTypes"
+        val locBuildIdsPrefix = locBuildPrefix.removeSuffix("s") + "Ids"
         val locBuildOutputDefined = aValues.keys.any { locKey -> locKey == locBuildPrefix || locKey.startsWith("$locBuildPrefix.") }
-        val locBuildOutputTypes = if (!locBuildOutputDefined) {
+        val locBuildIdsDefined = aValues.keys.any { it == locBuildIdsPrefix || it.startsWith("$locBuildIdsPrefix.") }
+        require(!(locBuildOutputDefined && locBuildIdsDefined)) {
+            "$locBuildPrefix and $locBuildIdsPrefix are mutually exclusive in '${aFile.path}'."
+        }
+        val locBuildOutputTypes = if (locBuildIdsDefined) {
+            LinkedHashSet(AIcParseYamlStringList(requireNotNull(aValues[locBuildIdsPrefix]) {
+                "$locBuildIdsPrefix must be a list in '${aFile.path}'."
+            }))
+        } else if (!locBuildOutputDefined) {
             null
         } else {
             val locDirect = aValues[locBuildPrefix]?.let(::AIcParseYamlStringList)
@@ -1537,37 +1559,122 @@ fun AIcInputSubscriptionsFromConfig(
     return locResult
 }
 
+/** Read only the Security CredentialProfiles schema shape:
+ *
+ * CredentialProfiles:
+ *   Profile:
+ *     - Id: publishing
+ *       Type: basic
+ *       Configuration:
+ *         Entry:
+ *           - Name: Username
+ *             Choice:
+ *               StringValue: example
+ *
+ * The parser deliberately rejects the obsolete map-by-profile-id Modustro format.
+ */
 fun AIcCredentialProfilesFromConfig(
     aValues: Map<String, String>,
     aFile: File
-): Map<String, AIcdModustroCredentialProfileDefinition> {
-    data class AIcdBuilder(var type: String? = null, val configuration: MutableMap<String, String> = linkedMapOf())
-    val locBuilders = linkedMapOf<String, AIcdBuilder>()
+): AIcgdCredentialProfiles_1 {
+    data class AIcdEntryBuilder(var name: String? = null, val choices: MutableMap<String, String> = linkedMapOf())
+    data class AIcdProfileBuilder(
+        var id: String? = null,
+        var type: AIngCredentialType_1? = null,
+        val entries: MutableMap<Int, AIcdEntryBuilder> = sortedMapOf(),
+        var configurationPresent: Boolean = false
+    )
+    val locBuilders = sortedMapOf<Int, AIcdProfileBuilder>()
+    val locPrefix = "CredentialProfiles."
     aValues.forEach { (locKey, locValue) ->
-        if (!locKey.startsWith("CredentialProfiles.")) return@forEach
-        val locSegments = locKey.removePrefix("CredentialProfiles.").split('.')
-        if (locSegments.size < 2) return@forEach
-        val locId = locSegments[0]
-        val locBuilder = locBuilders.getOrPut(locId) { AIcdBuilder() }
-        when {
-            locSegments[1] == "Type" -> {
-                val locType = locValue.trim().lowercase()
-                if (locType !in AIcModustroCredentialTypes) {
-                    error("Unsupported credential profile type '$locType' in '${aFile.path}'. Supported types: ${AIcModustroCredentialTypes.joinToString(", ")}.")
+        if (!locKey.startsWith(locPrefix)) return@forEach
+        if (locKey == "CredentialProfiles.\$schema") {
+            require(URI(locValue).isAbsolute) { "Security CredentialProfiles.\$schema in '${aFile.path}' must be an absolute URI." }
+            return@forEach
+        }
+        if (locKey == "CredentialProfiles.Profile" && locValue.trim() == "[]") return@forEach
+        val locSegments = locKey.removePrefix(locPrefix).split('.')
+        if (locSegments.size < 3 || locSegments[0] != "Profile") {
+            error("CredentialProfiles in '${aFile.path}' must use the Security Profile list, not the legacy Modustro profile-id map: '$locKey'.")
+        }
+        val locIndex = locSegments[1].toIntOrNull()?.takeIf { it >= 0 }
+            ?: error("Invalid Security CredentialProfiles.Profile index in '${aFile.path}': '$locKey'.")
+        val locProfile = locBuilders.getOrPut(locIndex) { AIcdProfileBuilder() }
+        if (locSegments.size == 4 && locSegments[2] == "Configuration" &&
+            locSegments[3] == "Entry" && locValue.trim() == "[]") {
+            locProfile.configurationPresent = true
+            return@forEach
+        }
+        when (locSegments[2]) {
+            "Id" -> {
+                require(locSegments.size == 3) { "Unexpected Security credential profile property '$locKey'." }
+                locProfile.id = locValue
+            }
+            "Type" -> {
+                require(locSegments.size == 3) { "Unexpected Security credential profile property '$locKey'." }
+                locProfile.type = AIngCredentialType_1.values().firstOrNull { it.code() == locValue }
+                    ?: error("Unsupported Security credential type '$locValue' in '${aFile.path}'.")
+            }
+            "Configuration" -> {
+                locProfile.configurationPresent = true
+                if (locSegments.size != 7 || locSegments[3] != "Entry" || locSegments[5] != "Choice") {
+                    if (locSegments.size != 6 || locSegments[3] != "Entry" || locSegments[5] != "Name") {
+                        error("Expected Security Configuration.Entry[index].(Name|Choice.[StringValue|IntegerValue|BooleanValue]) in '${aFile.path}': '$locKey'.")
+                    }
                 }
-                locBuilder.type = locType
+                val locEntryIndex = locSegments[4].toIntOrNull()?.takeIf { it >= 0 }
+                    ?: error("Invalid Security Configuration.Entry index in '${aFile.path}': '$locKey'.")
+                val locEntry = locProfile.entries.getOrPut(locEntryIndex) { AIcdEntryBuilder() }
+                if (locSegments[5] == "Name") locEntry.name = locValue
+                else {
+                    if (locSegments[6] !in setOf("StringValue", "IntegerValue", "BooleanValue")) {
+                        error("Invalid Security Configuration.Entry choice in '${aFile.path}': '$locKey'.")
+                    }
+                    locEntry.choices[locSegments[6]] = locValue
+                }
             }
-            locSegments[1] == "Configuration" && locSegments.size >= 3 -> {
-                locBuilder.configuration[locSegments.drop(2).joinToString(".")] = locValue
-            }
+            else -> error("Unknown Security CredentialProfiles property '$locKey' in '${aFile.path}'.")
         }
     }
-    return locBuilders.mapValues { (locId, locBuilder) ->
-        if (!Regex("^[a-z0-9]+(?:-[a-z0-9]+)*$").matches(locId)) {
-            error("Credential profile id '$locId' in '${aFile.path}' must use canonical lowercase dash-separated form.")
+    val locProfiles = AIcgdCredentialProfiles_1()
+    val locUsedIds = mutableSetOf<String>()
+    val locIdPattern = Regex("^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    locBuilders.forEach { (locIndex, locBuilder) ->
+        val locId = locBuilder.id ?: error("CredentialProfiles.Profile[$locIndex] in '${aFile.path}' is missing required Id.")
+        require(locIdPattern.matches(locId)) { "Invalid Security credential profile Id '$locId' in '${aFile.path}'." }
+        require(locUsedIds.add(locId)) { "Duplicate Security credential profile Id '$locId' in '${aFile.path}'." }
+        val locProfile = AIcgdCredentialProfileType_1()
+        locProfile.setId(locId)
+        locBuilder.type?.let(locProfile::setType)
+        if (locBuilder.configurationPresent) {
+            val locConfiguration = AIcgdConfigurationType_1()
+            val locUsedNames = mutableSetOf<String>()
+            locBuilder.entries.forEach { (locEntryIndex, locEntryBuilder) ->
+                val locName = locEntryBuilder.name?.takeIf { it.isNotBlank() }
+                    ?: error("Security Configuration.Entry[$locEntryIndex] for '$locId' in '${aFile.path}' is missing Name.")
+                require(locUsedNames.add(locName)) { "Duplicate Security Configuration.Entry.Name '$locName' for '$locId' in '${aFile.path}'." }
+                require(locEntryBuilder.choices.size == 1) {
+                    "Security Configuration.Entry '$locName' for '$locId' in '${aFile.path}' requires exactly one Choice."
+                }
+                val (locVariant, locValue) = locEntryBuilder.choices.entries.single().toPair()
+                val locChoice = when (locVariant) {
+                    "StringValue" -> AIigConfigurationValueTypeVariantStringValue1_1(locValue)
+                    "IntegerValue" -> AIigConfigurationValueTypeVariantIntegerValue2_1(locValue.toLongOrNull()
+                        ?: error("Invalid Security IntegerValue for '$locId/$locName' in '${aFile.path}'."))
+                    "BooleanValue" -> AIigConfigurationValueTypeVariantBooleanValue3_1(
+                        AIcParseBoolean(locValue, "CredentialProfiles.Profile[$locIndex].Configuration.Entry[$locEntryIndex]", aFile))
+                    else -> error("Unsupported Security Choice '$locVariant'.")
+                }
+                val locEntry = AIcgdConfigurationEntryType_1()
+                locEntry.setName(locName)
+                locEntry.setChoice(locChoice)
+                locConfiguration.getEntryList().add(locEntry)
+            }
+            locProfile.setConfiguration(locConfiguration)
         }
-        AIcdModustroCredentialProfileDefinition(locId, locBuilder.type, locBuilder.configuration)
+        locProfiles.getProfileList().add(locProfile)
     }
+    return locProfiles
 }
 
 
@@ -1594,9 +1701,9 @@ fun AIcValidateEffectiveState(aState: AIcdModustroResolvedState, aContext: Strin
             }
             val locProfileId = locSubscription.subscriptionCredentialProfile
             if (!locProfileId.isNullOrBlank()) {
-                val locProfile = aState.credentialProfiles[locProfileId]
+                val locProfile = aState.credentialProfiles.getProfileList().firstOrNull { it.getId() == locProfileId }
                     ?: error("Input subscription '${locSubscription.id}' in $aContext references undefined credential profile '$locProfileId'.")
-                if (locProfile.type.isNullOrBlank()) {
+                if (locProfile.getType() == null) {
                     error("Credential profile '$locProfileId' referenced by input subscription '${locSubscription.id}' in $aContext has no type after inheritance.")
                 }
             }
@@ -1612,9 +1719,9 @@ fun AIcValidateEffectiveState(aState: AIcdModustroResolvedState, aContext: Strin
                 }
                 val locProfileId = locEndpoint.publicationCredentialProfile
                 if (!locProfileId.isNullOrBlank()) {
-                    val locProfile = aState.credentialProfiles[locProfileId]
+                    val locProfile = aState.credentialProfiles.getProfileList().firstOrNull { it.getId() == locProfileId }
                         ?: error("Publication endpoint '${locEndpoint.id}' in $aContext references undefined credential profile '$locProfileId'.")
-                    if (locProfile.type.isNullOrBlank()) {
+                    if (locProfile.getType() == null) {
                         error("Credential profile '$locProfileId' referenced by publication endpoint '${locEndpoint.id}' in $aContext has no type after inheritance.")
                     }
                 }
@@ -1855,11 +1962,22 @@ fun AIcInputSubscriptionsMapForOutput(
         }
 }
 
-fun AIcCredentialProfilesMapForOutput(aProfiles: Map<String, AIcdModustroCredentialProfileDefinition>): Map<String, Any?> =
-    aProfiles.toSortedMap().mapValues { (_, locProfile) ->
-        linkedMapOf<String, Any?>(
-            "type" to locProfile.type,
-            "configuration" to locProfile.configuration.toSortedMap()
+/** Adapter-only map for existing Gradle Settings/publication JSON consumers.
+ * Authoritative descriptors and inherited state use Security SDO, not this transport shape.
+ */
+fun AIcCredentialProfilesMapForOutput(aProfiles: AIcgdCredentialProfiles_1): Map<String, Any?> =
+    aProfiles.getProfileList().sortedBy { it.getId() }.associate { locProfile ->
+        locProfile.getId() to linkedMapOf<String, Any?>(
+            "type" to locProfile.getType()?.code(),
+            "configuration" to (locProfile.getConfiguration()?.getEntryList()?.associate { locEntry ->
+                val locValue: Any = when (val locChoice = locEntry.getChoice()) {
+                    is AIigConfigurationValueTypeVariantStringValue1_1 -> locChoice.getStringValue()
+                    is AIigConfigurationValueTypeVariantIntegerValue2_1 -> locChoice.getIntegerValue()
+                    is AIigConfigurationValueTypeVariantBooleanValue3_1 -> locChoice.getBooleanValue()
+                    else -> error("Unknown Security credential Configuration.Entry choice for '${locEntry.getName()}'.")
+                }
+                locEntry.getName() to locValue
+            }?.toSortedMap() ?: emptyMap<String, Any>())
         )
     }
 

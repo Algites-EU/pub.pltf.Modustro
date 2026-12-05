@@ -1,10 +1,10 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:algites:modustro:builder:yamldef:publication:global-publication-user-metadata:1",
-  "x-algites-definition-version": 1,
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.yamldef.schema.json",
   "title": "Modustro Global Publication User Metadata v1",
   "description": "Author-controlled source metadata used as input to global definition publication. Only the logical publication path is accepted; deployment-controlled fields are deliberately forbidden.",
-  "x-algites-document-common-metadata": 1,
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.publication.global-publication-user-metadata",
+  "x-algites-schema-version": 1,
   "$defs": {
     "DocumentContent": {
       "type": "object",
@@ -32,7 +32,12 @@
   },
   "allOf": [
     {
-      "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.yamldef.schema.json"
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/common/defs/schema-reference_1.yamldef.schema.json"
+        }
+      }
     },
     {
       "$ref": "#/$defs/DocumentContent"

@@ -9,15 +9,18 @@ Phase 1 established:
 - merge-only set inheritance for properties such as dependency usages and required dependency output types;
 - validation of TechnologyKind and BuildOutputType definitions, including virtual dependency output alternatives.
 
-Phase 2 adds the dependency technology bridge:
+The former Phase-2 `DependencyTechnologyHandler` abstraction was removed because
+its native usage mapping resided in Core and silently collapsed Python bindings
+(or returned `NO_OP`). Current declarative dependencies and version constraints
+remain in `core/intf` without a native configuration-name mapping. A technology-
+independent expansion stage and provider-discovered native translation are described
+in `platform/builder/MODUSTRO-BUILDER-REFERENCE.md` §2.7 and §3.5; these are not
+claimed to be implemented by this cleanup. The old native dependency-resolution-
+plan canonical schemas were removed together with their unused Java model.
 
-- Java usage mapping to standard logical Gradle Java/Java-Library configuration names without importing the Gradle API;
-- Python usage mapping to package/runtime, build/source-processing, development, or temporary no-op roles;
-- explicit diagnostics for lossy Python mappings;
-- validation and defaulting of dependency BuildOutputTypes, including virtual `python_distribution`;
-- a portable dependency-resolution plan that can be applied by an execution adapter such as the current Gradle integration.
-
-Gradle adaptation remains outside this artifact.
+The version-scheme conversion bridge was moved to `platform/builder/gradle`, where
+native build-system translation belongs. It is a utility, not a replacement for
+provider-discovered dependency translators.
 
 Phase 3 adds the build-output producer layer and activates it in the Gradle adapter:
 
@@ -58,3 +61,27 @@ The `schema/AIcJacksonSchemaDataLoader` implementation now belongs to this artif
 ## Phase 6 publication services
 
 Phase 6 adds Gradle-independent publication services. `AIcGlobalPublicationPathValidator` enforces the canonical path contract at the publication trust boundary, and `AIcGlobalPublicationDeployMetadataResolver` owns draft revision advancement, draft-to-release transition, and released-content immutability. Storage/provider adapters remain outside Builder Core.
+
+## Default portable Usage catalog
+
+`AIcDefaultUsageProviderFactory` supplies the `algites-default` implementation of
+`AIiUsageProviderFactory`, discovered through Java ServiceLoader. Usage contracts are
+loaded once from `META-INF/modustro/builder/usage/usage-contracts-v1.json`; each entry
+links independently versioned XML, YAML and JSON payload and optional Configuration schemas. `AIcUsageResolver` uses CPDiscovery for
+ordered provider selection with optional default fallback.
+
+When adding built-in categories, update **both** the catalog and the factory's
+`@AIaCategoryProviderFactory(categories=...)`; `AItcUsageProviderFactoryTest` checks
+that the two sets agree. Tool-specific `Configuration` validation, execution mapping
+and generated Java/Python payload objects are future integrations, not implicit
+responsibilities of these metadata objects.
+
+## Bundled portable Usage contract definitions
+
+The default `algites-default` CPDiscovery provider has its service registration and
+versioned `usage-contracts-v1.json` catalog under `src/product/config/META-INF/`.
+The actual Usage payload and Configuration schema definitions live under
+`src/product/{xmldefs,yamldefs,jsondefs}/eu/algites/pltf/modustro/builder/usage/`,
+with one canonical definition per format and matching `.meta.yml` publication sidecars.
+The source-root resource packaging convention makes the relative `eu/algites/...`
+paths available on the Java classpath; `src/product/resources` is not used.

@@ -1,7 +1,9 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
   "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/algites-version_1.yamldef.schema.json",
   "title": "Algites Version v1",
+  "x-algites-schema-id": "eu.algites.tool.build.algites-version",
+  "x-algites-schema-version": 1,
   "type": "object",
   "additionalProperties": false,
   "properties": {

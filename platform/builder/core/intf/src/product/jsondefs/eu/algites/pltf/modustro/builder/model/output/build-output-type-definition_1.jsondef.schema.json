@@ -1,9 +1,9 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:algites:modustro:builder:jsondef:model:build-output-type-definition:1",
-  "x-algites-definition-version": 1,
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.jsondef.schema.json",
   "title": "Modustro Builder BuildOutputType Definition v1",
-  "x-algites-document-common-metadata": 1,
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.output.build-output-type-definition",
+  "x-algites-schema-version": 1,
   "$defs": {
     "DocumentContent": {
       "type": "object",
@@ -118,7 +118,12 @@
   },
   "allOf": [
     {
-      "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.jsondef.schema.json"
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/defs/schema-reference_1.jsondef.schema.json"
+        }
+      }
     },
     {
       "$ref": "#/$defs/DocumentContent"

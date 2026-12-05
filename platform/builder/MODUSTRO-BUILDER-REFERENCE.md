@@ -59,7 +59,7 @@
     - [2.7.2. Native dependencies versus executions](#272-native-dependencies-versus-executions)
     - [2.7.3. Usage Contract Metadata and Invocation Requirements](#273-usage-contract-metadata-and-invocation-requirements)
       - [2.7.3.1. Schema-based extension](#2731-schema-based-extension)
-      - [2.7.3.2. Execution is still supplied by a discoverable provider](#2732-execution-is-still-supplied-by-a-discoverable-provider)
+      - [2.7.3.2. Execution requires a separately discoverable tool and adapter](#2732-execution-requires-a-separately-discoverable-tool-and-adapter)
     - [2.7.4. CPDiscovery Extension Points and Specialized Factories](#274-cpdiscovery-extension-points-and-specialized-factories)
     - [2.7.5. Python/Java parity and standalone generators](#275-pythonjava-parity-and-standalone-generators)
     - [2.7.6. Dependency usages and native mapping limitations](#276-dependency-usages-and-native-mapping-limitations)
@@ -84,8 +84,8 @@
     - [3.5.3. Usage Contract Metadata, Data Schemas and Registration](#353-usage-contract-metadata-data-schemas-and-registration)
       - [3.5.3.1. Schema versus runtime implementation](#3531-schema-versus-runtime-implementation)
       - [3.5.3.2. Proposed contract-registration example](#3532-proposed-contract-registration-example)
-      - [3.5.3.3. Build-tool Metadata Discovery Through CPDiscovery](#3533-build-tool-metadata-discovery-through-cpdiscovery)
-      - [3.5.3.4. Metadata Manifest for a Tool Supporting Multiple Usages](#3534-metadata-manifest-for-a-tool-supporting-multiple-usages)
+      - [3.5.3.3. Usage Provider Discovery Through CPDiscovery](#3533-usage-provider-discovery-through-cpdiscovery)
+      - [3.5.3.4. Bundled Modustro Usage Contracts and Schemas](#3534-bundled-modustro-usage-contracts-and-schemas)
       - [3.5.3.5. Contract Resolution and Conflict Policy](#3535-contract-resolution-and-conflict-policy)
     - [3.5.4. Binding, Provider Identification and Handler Discovery](#354-binding-provider-identification-and-handler-discovery)
     - [3.5.5. Dependency Identity, Versions, Inheritance and Required Outputs](#355-dependency-identity-versions-inheritance-and-required-outputs)
@@ -115,7 +115,7 @@
     - [3.5.10. Complete Dependency and BuildExecution Examples](#3510-complete-dependency-and-buildexecution-examples)
       - [3.5.10.1. Same execution ID across different artifacts](#35101-same-execution-id-across-different-artifacts)
       - [3.5.10.2. Re-enable one previously skipped phase variant](#35102-re-enable-one-previously-skipped-phase-variant)
-      - [3.5.10.3. A dynamic usage defined by a third-party tool](#35103-a-dynamic-usage-defined-by-a-third-party-tool)
+      - [3.5.10.3. A dynamic usage provided by a third party](#35103-a-dynamic-usage-provided-by-a-third-party)
       - [3.5.10.4. Unit test before compilation](#35104-unit-test-before-compilation)
       - [3.5.10.5. Integration test without package and unit test after package](#35105-integration-test-without-package-and-unit-test-after-package)
       - [3.5.10.6. Execution not selected for a partial build](#35106-execution-not-selected-for-a-partial-build)
@@ -924,7 +924,7 @@ The fixed-point operation must be deterministic, prevent unbounded self-reinsert
 
 **Critical invariant:** A Modustro dependency expanding to **both** a Java and a Python requirement does **not** imply two invocations of each `BuildExecution` declared under that dependency. Tool provisioning and invocation planning are different operations:
 
-- A target artifact with `TechnologyKinds: [java, python]` may need Java and Python dependency payloads for native output production.
+- A target artifact with `TechnologyKindIds: [java, python]` may need Java and Python dependency payloads for native output production.
 - A single tool execution receives both target technology kinds and can generate two source trees in one run.
 - The actual tool implementation may run in Java, Python, Gradle itself or an external CLI, independently of target technology kinds.
 - When two runs are desired, declare two executions (different IDs or different phase variants under the agreed rules) and give them their own configuration and output ownership.
@@ -952,9 +952,9 @@ A new usage must be declarable without editing a hardcoded Core enum. The regist
 ```yaml
 UsageContract:
   UsageId: execute:database_migration_validation
-  DataSchema: urn:example:database-migration-validation:1
+  Kind: execution
+  PayloadSchema: urn:example:database-migration-validation:1
   DefaultPhase: VERIFY_PREPARATION
-  ProviderCategory: execute:database_migration_validation
 ```
 
 **Illustrative consumer:**
@@ -973,12 +973,12 @@ Dependencies:
                   ValidateChecksums: true
 ```
 
-The `Configuration` shape is validated by that external contract's schema; Builder Core does not acquire `MigrationDirectory` or `ValidateChecksums` as hardcoded fields. Implementations can still use standard common execution fields. If the new usage is a non-executable binding type, its schema describes its binding payload rather than forcing a list of executions.
+The portable execution envelope follows the Modustro Usage contract; the selected tool separately validates its `Configuration` schema. Builder Core does not acquire `MigrationDirectory` or `ValidateChecksums` as hardcoded fields. Implementations can still use standard common execution fields. If the new usage is a non-executable binding type, its schema describes its binding payload rather than forcing a list of executions.
 
-#### 2.7.3.2. Execution is still supplied by a discoverable provider
+#### 2.7.3.2. Execution requires a separately discoverable tool and adapter
 
 
-**Extensibility boundary:** a schema alone provides structural validation but cannot implement previously unknown actions. To actually execute, the matching provider/runtime must be discoverable. No new Core switch or global enum member is needed if contract discovery already supports the category.
+**Extensibility boundary:** a portable Usage schema enables structural validation but does not implement previously unknown actions. To actually execute, a tool declaring support for the Usage and a compatible runtime/host adapter must be available. A Usage provider returns the portable contract; it is **not** a tool runner. No new Core enum value or switch case is needed just to register an additional Usage.
 
 ### 2.7.4. CPDiscovery Extension Points and Specialized Factories
 Previous architectural discussion identified three roles that should remain separate if retained as factories:
@@ -988,13 +988,14 @@ Previous architectural discussion identified three roles that should remain sepa
 | `AIiDeclarativeDependencyExpanderFactory` | Expand normalized declarative dependencies, without Gradle objects |
 | `AIiNativeDependencyTranslatorFactory` | Turn effective portable dependencies into Java/Python-native dependency requirements |
 | `AIiBuildOutputProducerFactory` | Supply portable producer plans for requested `BuildOutputType`s |
+| **`AIiUsageProviderFactory` (implemented)** | Supply portable Modustro Usage contract metadata and payload schemas, independently of tools |
 
-These identifiers are **candidate contract names**, not assertions that source files with exactly these interfaces are already implemented. An executable usage may require a further discovery/invocation binding, but avoid creating a factory for each individual tool or writing a generic plugin framework before real use. Prefer an extensible registry mapping category/usage ID to a schema and a compatible provider, with a simple standard fallback.
+The first three identifiers are **candidate contract names**, not assertions that source files with exactly these interfaces are already implemented. `AIiUsageProviderFactory` is now an implemented SPI in `core/intf`. An executable usage may require a further discovery/invocation binding, but avoid creating a factory for each individual tool or writing a generic plugin framework before real use. Use CPDiscovery for Usage contracts and their schema providers, independently of discovery of compatible tool execution handlers; the built-in Usage fallback is `algites-default`.
 
 In the existing `AIiCategoryProviderFactory<I,C>`, `getImplementationInterfaceType()` and `getContextInterfaceType()` identify typed interfaces; `createInstance(String aCategory, C aContext)` receives the requested category because one provider may support several categories. Keep category dispatch separate from `ProviderId` selection and from build tool artifact coordinates.
 
 
-**Specialized metadata discovery recommendation (added):** `AIiBuildMetadataResolverFactory` is a **new proposed SPI**, not an existing class. It should return an `AIiBuildMetadataResolver` reading tool-published metadata including the supported `UsageId` set, per-usage `ConfigurationSchema` / invocation data schema, `DefaultPhase`, and compatible execution handler reference. The general `AIiCategoryProviderFactory` and registry already exist; no distinct generic service-discovery framework is needed. See §3.5.3 for the descriptor-level details.
+**Decision — portable Usage registration:** Builder Core owns `AIiUsageProviderFactory` and `AIiUsageProvider`; the Usage ID, portable payload schema and default phase are Modustro contract metadata, never build-tool-defined metadata. Tools separately advertise the Modustro Usage IDs they support and can supply tool-specific `Configuration` schemas and runtime handlers. The former `AIiBuildMetadataResolverFactory` proposal is withdrawn for Usage registration. See §3.5.3.
 
 ### 2.7.5. Python/Java parity and standalone generators
 
@@ -1134,7 +1135,7 @@ A dependency-defined tool execution may be inherited from this descriptor by mul
 
 ```yaml
 ArtifactSet:
-  TechnologyKinds: [java, python]
+  TechnologyKindIds: [java, python]
 Dependencies: []
 ```
 
@@ -1146,7 +1147,7 @@ Source: `modustro-artifact-set_1.yamldef.schema.json`. The displayed values are 
 
 | Location | Schema field | Meaning |
 |---|---|---|
-| `Artifact` | `TechnologyKinds` | Required effective technology list in the reviewed schema |
+| `Artifact` | `TechnologyKinds` or `TechnologyKindIds` | Exactly one complex or compact technology selection |
 | `Artifact` | `Name`, `Description`, `Version`, `VariantId` | Artifact metadata, version and optional variant selection |
 | `Artifact` | `InputSubscriptions` | Artifact-level external subscriptions |
 | Descriptor root | `GroupId`, `Version` | Group and version metadata |
@@ -1159,7 +1160,7 @@ Each effective artifact is a separate execution scope for artifact-scoped tools.
 
 ```yaml
 Artifact:
-  TechnologyKinds: [java, python]
+  TechnologyKindIds: [java, python]
   Name: Example library
 Dependencies: []
 ```
@@ -1189,7 +1190,7 @@ Dependencies:
                   Mode: default
 ```
 
-`Dependencies` are not synonymously *build tools*. A dependency may provide an API, a runtime component, a compiler-managed processor, a test framework, or an executable build tool; a single dependency can have several usages. `DependencyConstraints` express nonconsuming version constraints under related grouping rules. A tool that supplies multiple executable usages advertises their contract metadata separately rather than requiring its consumers to duplicate its coordinates.
+`Dependencies` are not synonymously *build tools*. A dependency may provide an API, a runtime component, a compiler-managed processor, a test framework, or an executable build tool; a single dependency can have several usages. `DependencyConstraints` express nonconsuming version constraints under related grouping rules. A tool that supports multiple executable usages declares support for those Modustro-owned contracts separately, rather than defining the contracts itself or requiring consumers to duplicate its coordinates.
 
 ### 3.5.1. Usage Items and Their Scalar/Structured Representations
 
@@ -1253,7 +1254,7 @@ These mappings express the Java adapter behavior required for the canonical bind
 | `execute:source_generation` | Derive new source files from definitions, schemas or another model | Defs/SDO generation, producing Java and Python classes from schema inputs |
 | `execute:source_processing` | Transform, filter, normalize, copy or otherwise prepare existing source/resource trees | Token substitution, preprocessing existing templates, resource transforms, source-file normalization |
 
-The boundary can overlap: a template transformer may both process input files and generate new files. The choice of usage is determined by the metadata and schema provided for that tool, not by a hardcoded name-based heuristic in Builder Core. **Do not add a special `source_processing` usage merely to rename an implementation detail of `source_generation`.** Keep both contracts only if tool authors need distinct documented contracts and schemas. They are *not* equivalent to the broader `source_native_processing` **capability**, which can require both kinds of activity and other source-preparation work.
+The boundary can overlap: a template transformer may both process input files and generate new files. The choice of Usage follows its Modustro-registered contract and payload schema, not a tool-defined Usage identity or a hardcoded name-based heuristic in Builder Core. **Do not add a special `source_processing` usage merely to rename an implementation detail of `source_generation`.** Keep both contracts only if tool authors need distinct documented contracts and schemas. They are *not* equivalent to the broader `source_native_processing` **capability**, which can require both kinds of activity and other source-preparation work.
 
 ```mermaid
 flowchart TB
@@ -1271,105 +1272,282 @@ These usage names remain extensible contract examples, not a closed list hardwir
 ### 3.5.3. Usage Contract Metadata, Data Schemas and Registration
 
 
-**Architectural rule.** Users/tool authors can define new usage contracts. Their identifiers must not be limited to a Builder Core enum or hardcoded dispatch switch. At the contract level, the critical declarative requirement is a schema describing the data passed to the usage/tool, so the Builder can validate input and provide a stable invocation contract. For executable usages the contract additionally supplies an optional/default phase and a way to resolve the implementation handling the contract.
+**Architectural rule.** A Usage is a portable **Modustro Core contract**, independent of any build tool and of Gradle. Modustro and third parties may register additional Usage contracts through the Core extension mechanism; a tool may declare support for them but never defines the Usage itself. Usage IDs are not restricted to a closed enum or switch. Each registered contract supplies a versioned schema for its portable payload, its Usage ID, a semantic kind, and (for execution usages) the default phase. Tool-specific `Configuration` validation and runtime execution remain distinct.
 
 #### 3.5.3.1. Schema versus runtime implementation
 
 
-A schema is sufficient to **describe and validate** an arbitrary new usage; it does not magically supply executable behavior. Execution is delegated to a tool implementation/adapter resolved through the extensibility mechanism. No Builder Core code change or new enum member should be necessary for an additional usage when a compatible handler is supplied. One provider may support multiple usage categories.
+A schema is sufficient to **describe** a portable Usage and enable validation once a JSON-schema validator is integrated; a schema resource alone does not validate data or provide executable behavior. Execution is delegated to a compatible tool and an active backend adapter. Adding a contract through `AIiUsageProviderFactory` does not require extending the legacy enum. One provider factory may support multiple Usage IDs. Tool-specific `Configuration` schemas may refine the generic Modustro execution envelope but do not replace its semantics.
 
 #### 3.5.3.2. Proposed contract-registration example
 
 
-**Illustrative contract metadata — not a finalized descriptor schema:**
+**Illustrative extension contract metadata — not a finalized descriptor schema:**
 
 ```yaml
 UsageContract:
   UsageId: execute:custom_schema_check
+  Kind: execution
   PayloadSchema: urn:example:modustro:usage:custom-schema-check:1
   DefaultPhase: VERIFY_PREPARATION
-  InvocationCategory: execute:custom_schema_check
 ```
 
-This is **contract-registration metadata**, not an execution. `PayloadSchema` is the logical schema for the handed-off data. The exact published field names, schema-registration location, and whether the schema describes only `Configuration` or the entire tool-specific invocation payload remain implementation-schema decisions. Builder-managed fields (`BuildExecutionId`, `Phase`, `Skip`, references) have common schema semantics; the tool's own fields stay tool-specific. Prefer a shared, typed context plus a schema-validated tool-specific configuration object rather than forcing all tools into a universal parameter list.
+This is **Modustro Usage contract-registration metadata**, not an execution or a tool manifest. `PayloadSchema` describes the portable Usage payload, including the common execution envelope where applicable. Tool-specific `Configuration` schemas are separate; they must not redefine `BuildExecutionId`, `Phase`, `Skip` or graph-reference semantics. The precise public descriptor for third-party contract publication remains an extension decision. The first built-in implementation and its concrete resource paths are documented in §3.5.3.4.
 
 ```mermaid
 sequenceDiagram
-    participant Descriptor as Descriptor
-    participant Registry as Usage/schema registry
+    participant Descriptor as Modustro descriptor
+    participant Discovery as CPDiscovery Usage registry
     participant Core as Builder Core
-    participant Provider as Tool contract provider
+    participant Tool as Selected tool
     participant Host as Gradle adapter
-    Descriptor->>Registry: Usage ID + configuration
-    Registry-->>Core: Contract schema + default phase
-    Core->>Core: Validate common and tool-specific data
-    Core->>Provider: Validated context + TechnologyKinds
-    Provider-->>Core: Execution requirements and outputs
-    Core-->>Host: Portable execution plan
-    Host->>Provider: Execute through supported runtime
+    Descriptor->>Discovery: UsageId
+    Discovery-->>Core: Modustro Usage contract + payload schema
+    Core->>Core: Validate portable Usage payload
+    Core->>Tool: Check supported UsageId + tool Configuration schema
+    Core->>Core: Prepare effective execution requirements
+    Core->>Host: Portable execution plan
+    Host->>Tool: Invoke compatible tool implementation
 ```
 
-#### 3.5.3.3. Build-tool Metadata Discovery Through CPDiscovery
+#### 3.5.3.3. Usage Provider Discovery Through CPDiscovery
 
-**Target architecture — proposed specialized factory.** The existing general CPDiscovery contract in `pub.lib.General` already supplies `AIiCategoryProviderFactory<I,C>`, the `AIiCategoryProviderRegistry`, `(factoryInterface, category, providerId)` selection, and Java/Python discovery mechanisms. The reviewed Modustro sources did **not** expose a dedicated **build-tool metadata resolver factory**. The current `AIcArtifactDirectoryMetadataResolver` resolves the descriptor hierarchy; it is not a CPDiscovery factory for a resolved tool's advertised usage contracts. The `AIcGlobalPublicationDeployMetadataResolver` is unrelated to tool usage metadata.
+The dedicated **`usage`** package belongs to Builder Core. The public SPI is
+`AIiUsageProviderFactory extends AIiCategoryProviderFactory<AIiUsageProvider,
+AIiCategoryProviderResolutionContext>`. `AIiUsageProvider` returns an `AIiUsageDefinition`,
+opens the registered portable payload schema and an optional separate portable
+`Configuration` schema in XML, YAML or JSON, and may expose matching generated Java payload/configuration
+data types. A missing generated Java type is not an error: the format-specific canonical schemas remain the
+portable source of truth and future Java/Python generated models must agree with their revisions.
 
-Introduce a specialized factory such as **`AIiBuildMetadataResolverFactory`** (working name), derived from the existing generic `AIiCategoryProviderFactory<AIiBuildMetadataResolver, AIiBuildMetadataResolutionContext>`. The selected resolver reads metadata published by a resolved build-tool artifact and returns a normalized, typed model. **One tool artifact may advertise many usage contracts** with separate schemas, default phases, providers and configuration formats. Builder must discover those descriptions from the tool rather than guessing the complete set of possible usage IDs from an enum.
+CPDiscovery selects factories by `(factory interface, UsageId category, ProviderId)`. Neither
+`ProviderId` nor `UsageId` is an artifact coordinate. **A tool must never define a Usage**;
+its support for an existing portable contract, tool-specific configuration schema and actual
+execution implementation are independent properties. `AIiBuildMetadataResolverFactory` and
+`AIiBuildToolMetadataResolverFactory` are **not** part of the agreed Usage registration SPI.
 
-The default provider can read declarative descriptors packaged with the tool; implementations needing custom formats may register a specialized metadata resolver in CPDiscovery. A registered factory is not required *for every tool*: a standard resolver can read all supported metadata manifests. The tool artifact's version/identity is part of metadata provenance; the registry category (for example `metadata:build_tool`) chooses a metadata resolver, not the usage itself. In particular, `ProviderId`, `UsageId`, and `ArtifactId` remain distinct identities.
+The shared CPDiscovery `AIcCachingCategoryProviderFactory<I,C>` is an **opt-in** generic
+implementation of `createInstance(category, context)` for reusable provider objects. It caches
+successful non-null creations by category and stable context equality, per factory instance;
+subclasses implement `createUncachedInstance`. Contexts must be immutable or have stable
+identity/equality, and stateful/per-invocation factories should not opt into this cache.
+Registration, discovery and registry snapshots remain CPDiscovery responsibilities, not a
+separate Usage registry.
 
-```mermaid
-flowchart TD
-    D[Dependency with execute usage] --> R[Resolve referenced tool artifact]
-    R --> F[CPDiscovery: build metadata resolver factory]
-    F --> M[Read tool-published metadata manifest]
-    M --> U[Usage contracts supported by this tool]
-    U --> S[Schema for each usage configuration / payload]
-    U --> P[DefaultPhase and supported execution handler]
-    S --> V[Validate selected execution configurations]
-    P --> V
-    V --> E[Plan and execute tool via integration]
+The Core implementation supplies `AIcUsageResolver`: it calls CPDiscovery with the requested
+Usage ID and an ordered provider preference list, optionally appending the built-in
+`algites-default` fallback. Unknown categories return `null`. The canonical constant is
+`AIsBuilderProviderIds.ALGITES_DEFAULT` in `core/intf`. Other generalized CPDiscovery
+providers in `pub.lib.General` may still use their own provider IDs; there is no automatic
+renaming of existing providers.
+
+#### 3.5.3.4. Bundled Modustro Usage Contracts and Schemas
+
+The **default** provider `AIcDefaultUsageProviderFactory` (in `core/impl`) is registered
+through `META-INF/services/eu.algites.lib.factory.cpdiscovery.AIiCategoryProviderFactory`
+and declares supported Usage ID categories in `@AIaCategoryProviderFactory`. It reads its
+versioned data from the classpath resource
+`META-INF/modustro/builder/usage/usage-contracts-v1.json`, stored under
+`core/impl/src/product/config` along with the Java `META-INF/services` registration.
+Every catalog entry maps its payload (and optional Configuration) schema by
+`JSON`, `YAML` and `XML` to format-specific identifiers and paths. Canonical source
+files, with their publication metadata sidecars, live under the three independent
+**Schema dialect and logical identity.** JSONDEFS and YAMLDEFS under
+`src/product/jsondefs` and `src/product/yamldefs` use the Algites Common
+Defs Draft 2020-12 dialect at
+`https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json`.
+The Codegen-specific dialect is required only for a schema that actually uses
+`x-algites-defscodegen-*` annotations; the currently authored Modustro Builder
+JSON/YAML schemas do not use those extensions. Every source schema declares
+`x-algites-schema-id` and a positive integer `x-algites-schema-version` in its
+header, before structural assertions. These metadata keywords do not use a
+leading `$`. The instance `$schema` property, where defined, is distinct from
+the source schema's `$schema` dialect identifier. Canonical schema locations
+remain owned by their `jsondefs`/`yamldefs`/`xmldefs` source roots and published
+`.meta.yml` sidecars.
+
+`core/impl/src/product/jsondefs`, `yamldefs` and `xmldefs` definition roots,
+not `src/product/resources` or `src/product/config`.
+
+| Format | Canonical Usage definition root |
+|---|---|
+| XML/XSD | `core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/` |
+| YAML definition (JSON Schema dialect) | `core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/` |
+| JSON definition (JSON Schema dialect) | `core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/` |
+
+Usage schemas use HTTPS `$id` and `$x-algites-schema-id` / `$x-algites-schema-version`
+for the new convention; XML uses the corresponding HTTPS namespace. Each new source has
+its adjacent `.meta.yml` with a publication path **without** `/model/`. Historical URN
+schemas in the unrelated `builder/model/*` packages are retained until their own migration.
+
+The product source-tree resource convention packages each definition root into the
+Java artifact as a classpath root. Thus the runtime catalog uses relative paths
+such as `eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json`,
+not filesystem-specific `src/product/...` strings. XML uses its XSD target namespace
+as the schema identifier; YAMLDEFS/JSONDEFS use their `$id`. The existing
+no-argument Java methods continue to mean JSON; format-specific overloads use
+`AInSchemaDataFormat`. As with other Modustro XSDs, XML has a structural
+representation of the common model, not a promise of identical JSON object syntax.
+
+The initial default catalog includes ten portable `bind:` IDs and three `execute:` IDs:
+`execute:source_generation` (default `PREPARE`), `execute:unit_test` (default
+`VERIFY_COMPILATION`) and `execute:integration_test` (default `VERIFY_PACKAGING`). The
+binding usages have no execution phase. The default payload schema for scalar bindings is a
+JSON string with the `bind:` prefix. The default executable payload schema covers the common
+list of `BuildExecution` objects and their standard fields. A separate
+`configuration-object_1.{xsd,yamldef.schema.json,jsondef.schema.json}` validates only
+its portable `Configuration` shape; its property set remains open and requires **additional tool-specific validation** when
+a tool is selected.
+
+The catalog loader checks duplicate IDs, referenced schema availability and
+format-specific XML targetNamespace / YAMLDEFS and JSONDEFS `$id` consistency. CPDiscovery's annotation categories and the bundled catalog are checked for
+agreement by tests. This registration is data-driven, **not** a replacement for the current
+legacy descriptor parser or a full JSON-schema validation engine. Existing generated
+`src/product/java.gen` and `python.gen` directories are untouched. No new executable handler,
+Gradle task, automatic schema-to-Java/Python DTO generation or complete build phase scheduler
+is implied by registering a Usage contract.
+
+**Example built-in catalog entry (implemented resource format):**
+
+```json
+{
+  "usageId": "execute:unit_test",
+  "kind": "execution",
+  "payloadSchemas": {
+    "JSON": {
+      "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json"
+    },
+    "YAML": {
+      "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.yamldef.schema.json",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json"
+    },
+    "XML": {
+      "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/execution-list/1",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd"
+    }
+  },
+  "configurationSchemas": {
+    "JSON": {
+      "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.jsondef.schema.json",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json"
+    },
+    "YAML": {
+      "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.yamldef.schema.json",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json"
+    },
+    "XML": {
+      "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1",
+      "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd"
+    }
+  },
+  "defaultPhase": "VERIFY_COMPILATION"
+}
 ```
 
-**Crucial resolution rule:** discovering metadata must not require first *executing* the tool. The dependency evaluator resolves enough of the tool's distributable or published metadata to read its usage contracts, then plans the executable runtime. This prevents circular discovery between “what does this tool support?” and “how do we run it?”
+#### 3.5.3.4a. Canonical Descriptor Schemas — New Generation
 
-#### 3.5.3.4. Metadata Manifest for a Tool Supporting Multiple Usages
+The three core descriptors and their seven transitively referenced helper definitions now have
+**new** XML, YAML and JSON schema representations with version `1` in `core/intf`.
+The historical 17 YAMLDEFS sources in `eu/algites/tool/build/yamldefs/` are **unchanged**,
+and the older `builder/model/{dependency,technology,output,capability,execution,common}`
+sources, including their old URNs, are **unchanged**. These older definitions are not a
+migration destination. As the previous data model is retired, move its remaining concepts to
+`builder/<business-area>/model/` and issue fresh schema identities in a separate revision.
 
-**Illustrative tool-provided metadata only — field names not frozen:**
+New descriptor schema source locations:
 
-```yaml
-BuildToolMetadata:
-  ToolId: example.codegen.tool
-  UsageContracts:
-    - UsageId: execute:source_generation
-      ConfigurationSchema: urn:example:tool:source-generation-config:1
-      InvocationDataSchema: urn:example:tool:source-generation-invocation:1
-      DefaultPhase: PREPARE
-      HandlerCategory: execute:source_generation
-    - UsageId: execute:source_processing
-      ConfigurationSchema: urn:example:tool:source-processing-config:1
-      InvocationDataSchema: urn:example:tool:source-processing-invocation:1
-      DefaultPhase: PREPARE
-      HandlerCategory: execute:source_processing
-```
+| Format | Source root (under `core/intf/src/product/`) |
+|---|---|
+| XML/XSD | `xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/` |
+| YAMLDEFS | `yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/` |
+| JSONDEFS | `jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/` |
 
-The common execution envelope (`BuildExecutionId`, `Phase`, `Skip`, `NeedsBuildExecutions`, ordering collections and effective scope/target technologies) is defined by Builder. Tool metadata supplies **per-usage** configuration and invocation payload schemas. Those schemas are independently versioned and may differ even for two usages supported by the same tool. The resolver returns metadata, not an already executed instance or a Gradle task. The tool's supported usages are a **set of declared contracts**, not every arbitrary category that happens to share the `execute:` prefix.
+**Naming convention:** `model/` is an internal source folder, **never** part of the
+public `GlobalPublicationPathId`, logical schema ID or published HTTPS `$id`. The new
+root descriptor identities and their matching YAMLDEFS URLs are:
 
-A `ConfigurationSchema` validates author-supplied settings under `Configuration`, whereas an `InvocationDataSchema` describes the data exchanged at invocation time, including tool-specific values beyond the common Builder context. They may coincide for a simple tool. Distinguishing them avoids pretending that a schema for a user configuration object automatically describes every runtime input. The precise public names and wire representation remain to be standardized.
+| Descriptor | Logical ID (`$x-algites-schema-id`) | Published YAML schema URL |
+|---|---|---|
+| Source repository | `eu.algites.pltf.modustro.builder.descriptor.source-repository` | `https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/descriptor/source-repository_1.yamldef.schema.json` |
+| Artifact set | `eu.algites.pltf.modustro.builder.descriptor.artifact-set` | `https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/descriptor/artifact-set_1.yamldef.schema.json` |
+| Artifact | `eu.algites.pltf.modustro.builder.descriptor.artifact` | `https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/descriptor/artifact_1.yamldef.schema.json` |
+
+Additional new helper schemas are `dependencies`, `version`, `version-requirement`,
+`credential-profiles`, `environment-requirements`, `input-subscriptions` and
+`publications`. Each has its own similarly named logical identity, XML/YAML/JSON
+representation and **matching `.meta.yml` publication sidecar**. New descriptor schemas
+reference these new helpers rather than the legacy `algites-*` YAMLDEFS definitions.
+The new `dependencies` helper accepts portable `bind:` scalar and `execute:` structured
+Usages, including the temporary legacy scalar aliases described in §3.5.1.1; the execution
+item is validated against the canonical Usage provider's payload schema. TechnologyKind
+identifiers are extensible strings rather than a closed Java/Python enum. The provider
+registry still performs semantic category validation, beyond what a JSON Schema can express.
+
+For JSONDEFS/YAMLDEFS, `$id` is the public HTTPS URL, while
+`$x-algites-schema-id` and `$x-algites-schema-version` hold the stable logical identity
+and version. XML uses a distinct HTTPS `targetNamespace` under
+`https://defs.dev.algites.eu/ns/` with the same logical ID/version in documentation and
+publication metadata; `targetNamespace` is *not* assumed to be the XSD download URL.
+The XSD versions express an XML-specific structural projection (including an explicit
+`<Usage id="execute:...">` representation), not a byte-for-byte JSON mapping. Dynamic
+provider checks, conditional DependencyKind constraints and custom tool Configuration
+validation are runtime responsibilities.
+
+**Migration boundary:** New schemas describe the target contract. The legacy descriptor
+loader, old `AInDependencyUsage` enum, already generated DTOs and existing descriptor
+`$schema` references have **not** been migrated by adding these definitions. A separate
+parser/Codegen migration with compatibility tests is required before switching live builds.
+
+These first new-schema versions deliberately retain a number of the existing
+source-repository and publication property names (such as `OutputPublications`), whose
+future renaming is not yet agreed in this reference. A new URL is **not** a claim that
+the entire legacy publishing and input-subscription model has already been redesigned.
+The agreed changes in this checkpoint are schema identity/layout, dependency Usage structure
+and open TechnologyKind identifiers; migration of further domain concepts must be reviewed
+before treating these schema revisions as finalized public contracts.
+
+Schema checks can be repeated offline using
+`python devops/tests/test_schema_conventions.py` from the repository root. The optional
+`MODUSTRO_SCHEMA_BASELINE` environment variable points to the preceding extracted repository
+and additionally asserts byte-for-byte preservation of its legacy YAMLDEFS and
+`builder/model/*` files. The script requires `jsonschema`, `referencing`, `PyYAML` and
+`lxml` in the Python environment; it does not download remote schemas.
+
+The bundled Usage schemas likewise reside under
+`core/impl/src/product/{xmldefs,yamldefs,jsondefs}/eu/algites/pltf/modustro/builder/usage/model/`;
+for example the physical source `usage/model/execution-list_1.yamldef.schema.json`
+uses the public `$id` ending `usage/execution-list_1.yamldef.schema.json`, without `model`.
+The runtime classpath reference still includes the physical `model/` segment.
+
+
+A third party may publish another CPDiscovery `AIiUsageProviderFactory` with its own categories
+and schemas. Since the generic factory lookup accepts multiple ordered provider IDs, selecting
+an external definition and falling back to `algites-default` is explicit and testable. Portable
+Usage schema compatibility and contract revision conflicts require domain-level validation;
+merely finding one provider in CPDiscovery does not prove semantic compatibility.
 
 #### 3.5.3.5. Contract Resolution and Conflict Policy
 
-Resolving a tool-specific usage must verify that the referenced tool **actually declares support** for that `UsageId`. The metadata resolver can enumerate the tool's advertised usage contracts, while CPDiscovery selects a compatible metadata resolver and executable handler. A usage known globally but not supported by the chosen artifact must fail with a diagnostic naming the artifact/version and available usage IDs.
+Builder must first resolve the **Modustro Usage contract** through CPDiscovery. For executable
+usages it then verifies that the chosen tool supports that Usage ID and validates the tool's
+additional `Configuration` schema before planning a runtime. A known Usage not supported by
+the chosen tool is an error with the tool coordinate/version and supported Usage IDs. Two
+tools supporting one Usage are not competing definitions of the portable Usage; their specific
+configurations and adapters may differ as long as they satisfy its shared semantics.
 
-When two metadata providers claim conflicting schemas or defaults for the **same tool, version and usage ID**, do not choose one based on loading order. Report the conflicting identities, schemas and origins. When two different tools support the same usage contract, this is not a conflict: their tool-specific `ConfigurationSchema`s and execution implementations may differ **only within the shared usage contract's required invocation semantics**. Common contract fields and their schema remain consistent; specialization belongs to validated, tool-specific `Configuration` or an explicitly versioned contract. Each tool must validate its own configuration before invocation.
-
-One metadata resolver may support many tool artifacts and one tool may support several usages; neither implies that one new CPDiscovery factory implementation must be generated for every tool or every usage. Keep the registry at the selected repository/domain resolution scope and use stable immutable snapshots as provided by CPDiscovery.
+Two independently registered providers offering incompatible revisions or payload schemas
+for the same Usage ID must not be merged silently. A declared ordered provider preference
+selects one definition; compatibility and explicit override policy need validation above
+CPDiscovery. When an explicit provider is unavailable and default fallback is disabled, do
+not silently choose another provider.
 
 ### 3.5.4. Binding, Provider Identification and Handler Discovery
 
 
 **Architectural rule.** CPDiscovery distinguishes a factory implementation interface, a **category** and a **provider ID**. A usage ID such as `execute:source_generation` may be the discovery category; it is not itself a provider ID, and it is not a tool artifact coordinate. A separate tool artifact dependency supplies the concrete tool. Several tools may implement the same usage contract. Likewise, one adapter/factory may handle multiple categories.
 
-The current architectural direction is a repository-scoped provider selection with a known standard fallback (`algites-standard`, with fallback enabled by default and explicitly disableable); per-ArtifactSet or per-Artifact provider overrides may be considered later where a real requirement exists, particularly for output producers. This provider-selection convention must not be confused with `BuildExecutionId`, which identifies an occurrence of a tool operation.
+For the Usage SPI the current direction is a repository-scoped provider selection with the optional fallback `algites-default` (`AIsBuilderProviderIds.ALGITES_DEFAULT`); per-ArtifactSet or per-Artifact provider overrides may be considered later where a real requirement exists, particularly for output producers. This provider-selection convention must not be confused with `BuildExecutionId`, which identifies an occurrence of a tool operation.
 
 Do not create a separate plugin loading framework or independent classloader for every declared artifact. Use the existing dependency resolution, provider discovery, and tool runtime mechanisms. A build tool's implementation language (Java/Python/etc.) is distinct from the technology kinds of the **target** artifact.
 
@@ -1442,7 +1620,7 @@ InvocationContext:
   ExecutionScope:
     Kind: ARTIFACT
     Identity: path/to/artifact
-  TechnologyKinds: [java, python]
+  TechnologyKindIds: [java, python]
   ArtifactDirectory: /workspace/path/to/artifact
   ProductSourceDirectories:
     - /workspace/path/to/artifact/src/product/java
@@ -1828,10 +2006,10 @@ Usages:
 
 Effective outcome: `generate-a` in `PREPARE` is explicitly skipped, but `generate-a` in `VERIFY_PREPARATION` is not. All other inherited tool configuration remains unless overridden. Validate all phase-local references, including those inherited by the re-enabled variant.
 
-#### 3.5.10.3. A dynamic usage defined by a third-party tool
+#### 3.5.10.3. A dynamic usage provided by a third party
 
 
-A third party publishes a validated usage contract `execute:custom_schema_check` with configuration schema and a compatible provider. The project declares it beneath the providing tool dependency. The Builder resolves the schema by usage ID/category, validates `Configuration`, supplies target `TechnologyKinds` and directories, and lets the tool produce a plan for the selected phase. **No change to `AInDependencyUsage` and no new Core switch case should be needed.** The implementation must nonetheless be installed/discoverable and allowed to run.
+A third party registers a Modustro Usage contract `execute:custom_schema_check` via `AIiUsageProviderFactory`, including its portable payload schema. The referenced tool separately declares that it can implement this contract and may supply a tool-specific configuration schema. The project declares it beneath the providing tool dependency. The Builder resolves the schema by usage ID/category, validates `Configuration`, supplies target `TechnologyKinds` and directories, and lets the tool produce a plan for the selected phase. **No change to `AInDependencyUsage` and no new Core switch case should be needed.** The implementation must nonetheless be installed/discoverable and allowed to run.
 
 #### 3.5.10.4. Unit test before compilation
 
@@ -1879,7 +2057,7 @@ For a build requested only through `PREPARE`, `regular-java-unit-tests` may be c
 
 
 ```yaml
-TechnologyKinds: [java, python]
+TechnologyKindIds: [java, python]
 Dependencies:
   - DependencyKind: modustro
     Items:
@@ -1891,7 +2069,7 @@ Dependencies:
                   InputDirectory: src/product/yamldefs
 ```
 
-The tool receives `TechnologyKinds: [java, python]` and may produce both `java.gen` and `python.gen`. A Java/Python dependency expander must not clone the one `BuildExecutionId` simply because it resolved two downstream native build targets.
+The tool receives `TechnologyKindIds: [java, python]` and may produce both `java.gen` and `python.gen`. A Java/Python dependency expander must not clone the one `BuildExecutionId` simply because it resolved two downstream native build targets.
 
 ---
 
@@ -1915,7 +2093,33 @@ Relevant settings include native binary/source/documentation publication, snapsh
 
 ## 3.8. Other Descriptor Settings and Configuration Schema Rules
 
-`EnvironmentRequirements` may constrain the tools and runtime environment required by an artifact or source hierarchy. `CredentialProfiles` refer to reusable credential configurations, not to embedded secret values. `NestedGradleSettingsBuildPolicy` is a Gradle adapter setting, not a portable execution usage. Optional source-repository defaults overlays may supply `InputSubscriptions`, `OutputPublications`, `CredentialProfiles`, and publication finalization settings.
+`EnvironmentRequirements` may constrain the tools and runtime environment required by an artifact or source hierarchy. `CredentialProfiles` refer to reusable credential configurations, not to embedded secret values.
+
+### 3.8.1. Shared Security credential profile contract
+
+Credential profile **definitions** are owned by `pub.lib.Security/credentials/core/intf` (canonical schema `eu.algites.lib.security.credentials.core.credential-profiles`, version 1). Modustro repository, ArtifactSet, Artifact and defaults descriptors reference the same Security YAMLDEFS/JSONDEFS root schema instead of publishing their own credential-profile schema. XMLDEFS imports the Security `CredentialProfiles` element. The separate Security credential *document* describes secrets and value references; descriptor configuration must not embed actual secrets.
+
+The schema uses `CredentialProfiles.Profile` (a keyed sequence, with `Id`) and `Configuration.Entry` (a keyed sequence, with `Name`). For example, with deliberately nonsecret configuration:
+
+```yaml
+CredentialProfiles:
+  Profile:
+    - Id: upload-public
+      Type: basic
+      Configuration:
+        Entry:
+          - Name: HeaderPrefix
+            Choice:
+              StringValue: X-Example
+          - Name: EnableRetry
+            Choice:
+              BooleanValue: true
+```
+
+The Gradle metadata resolver uses Security-generated mutable `AIcgdCredentialProfiles_1` / `AIcgdCredentialProfileType_1` / `AIcgdConfigurationType_1` objects and delegates credential inheritance to Security's `AIiCredentialProfilesInheritanceResolver`, selected through CPDiscovery (factory `AIiCredentialProfilesInheritanceResolverFactory`, category `credential-profiles`, standard provider `algites-default`). The resolver has Java and Python implementations. Its Java arguments are `aProfilesToBeOverridden` and `aOverridingProfiles`; Python uses `aProfilesToBeOverridden` and `aOverridingProfiles`. The overriding layer has higher priority. Profile inheritance merges by `Id`; configuration entries merge by `Name`, replacing the whole matching entry and its Choice. Missing `Type` or configuration entries inherit from the base layer. An explicit `Type` change replaces the entire profile and drops its inherited configuration. The returned graph is independent of both inputs. Modustro supplies layers in repository, artifact-set, artifact order. The former Modustro map keyed directly by profile id (`CredentialProfiles.<id>.Type`) is no longer an accepted descriptor format.
+
+For compatibility with Gradle Settings and the existing publication adapter, resolved metadata serialization still exposes a *transport-only* `credentialProfiles` map keyed by id. It is not a second schema or a second credential model. Credential-document parsing and value-source resolution are delegated to `pub.tool.Security/credentials/gradle`; Modustro keeps only its bootstrap credential-document transport. Actual secret values are resolved for the operation that needs them, not written into the descriptor or inherited metadata.
+ `NestedGradleSettingsBuildPolicy` is a Gradle adapter setting, not a portable execution usage. Optional source-repository defaults overlays may supply `InputSubscriptions`, `OutputPublications`, `CredentialProfiles`, and publication finalization settings.
 
 Descriptor parsers should retain source filename, hierarchy level, property path and, when possible, line number so effective-model validation can identify exactly which inherited or local value produced a conflict. Unknown executable usage payloads are interpreted through the metadata/schema discovery contract in §3.5.3, not through silent fallback to an existing built-in enum case.
 
@@ -2165,6 +2369,19 @@ Core has portable schema, inheritance, capability, dependency, phase and graph s
 
 **TEMPORARY — reviewed source state and transitional terminology.** The following source-derived paragraphs and tables are deliberately preserved here rather than being treated as normative architecture requirements.
 
+**Implementation checkpoint — 17 November 2026.** In the new archives, the
+experimental `AIcBuiltinDependencyTechnologyHandlers`, Java/Python native usage
+mappers, their obsolete native plan Java interfaces and plan canonical schemas
+have been removed. The native version conversion utility has been moved into
+the Gradle integration. Historical references to native mappings below describe
+the input baseline, **not** active code in this new checkpoint. Existing legacy
+scalar descriptor schemas and the closed `AInDependencyUsage` enum are still
+present; migration to schema-driven `bind:`/`execute:` usage declarations is
+planned separately. Usage provider discovery and bundled portable schemas are now implemented in Core;
+they do **not** imply that dynamic execution handlers, tool-specific validation or the new
+descriptor parser are operational.
+
+
 ### C.7.1. Old six-phase controller
 
 **Current implementation:** The governance phase controller presently uses six phases (`RESOLVE`, `PREPARE`, `COMPILE`, `VERIFY`, `PACKAGE`, `PUBLISH`) and launches each phase as a separate Gradle invocation across isolated build domains.
@@ -2204,7 +2421,7 @@ The universal bootstrap remains a necessary transitional mechanism for building 
 | `develop_runtime_only` | `bind:develop_runtime_only` | `testRuntimeOnly` |
 | `develop_annotation_processor` | `bind:develop_annotation_processor` | `testAnnotationProcessor` |
 
-The mapping shown is **current Java behavior for legacy strings**; the `bind:` spellings are proposed normalization, not currently implemented. Python cannot simply mirror every Java configuration one-to-one. Its handler must preserve portable intent and report unsupported semantics rather than silently mapping several distinct meanings to `NO_OP` or an incorrect Python equivalent.
+The mapping shown was **previous Java behavior for legacy strings before the 17 November cleanup**; the `bind:` spellings are proposed normalization, not currently implemented. Python cannot simply mirror every Java configuration one-to-one. Its handler must preserve portable intent and report unsupported semantics rather than silently mapping several distinct meanings to `NO_OP` or an incorrect Python equivalent.
 
 ---
 
@@ -2245,13 +2462,13 @@ The mapping shown is **current Java behavior for legacy strings**; the `bind:` s
 
 The preferred binding prefix is **`bind:`**, rather than `static:`, `simple:`, `product:` or `develop:`. The prefix remains **provisional** until all legacy usages and native technology handlers are audited. The preferred executable usage prefix is now **`execute:`**, replacing the earlier provisional `build:` spelling. The three execution reference properties in §3.5.9.1 reflect the latest agreed names.
 
-The exact published metadata schema for usage registration, schema-revision identity, provider selection and tool/runtime invocation has not been frozen. The sample fields `UsageContract`, `DataSchema`, `ProviderCategory`, `PayloadSchema`, `TestRoots`, etc. are intentionally marked **illustrative**. They must not be copied unexamined into a production descriptor schema.
+The initial built-in Usage catalog and resource schema identifiers are now implemented; public third-party publication format, revision compatibility, provider selection policy and tool/runtime invocation formats are not yet frozen. The sample fields `UsageContract`, `DataSchema`, `ProviderCategory`, `PayloadSchema`, `TestRoots`, etc. are intentionally marked **illustrative**. They must not be copied unexamined into a production descriptor schema.
 
 ## D.3. Limited open design questions
 
 
 - **New variant after already multi-variant inheritance:** exact explicit add/move/remove syntax, if and when needed. Presently ambiguous cases fail rather than guess; ordinary one-to-one move and explicit multi-variant expansion are supported by the agreed rules.
-- **Usage registry publication:** location and versioning of schema artifacts, how a tool advertises one or more supported usage categories, and how standardized defaults are registered. The requirement is *dynamic and schema-driven*, not a particular hardcoded file format.
+- **Usage schema publication:** the initial built-in classpath catalog is implemented, but public cross-artifact distribution and revision compatibility for third-party Usage contracts remain to be designed. Tools only declare **support** for registered contracts, never define them.
 - **Provider selection scopes:** repository-level selection and standard fallback are the current direction; broader overrides are deferred until needed.
 - **Native task collision/graph preflight:** how the Gradle adapter identifies an implicit edge to a later phase across heterogeneous plugins and included builds.
 - **Output and failure contracts:** standardized declared inputs, output-root ownership, environment isolation, retry/timeout/failure policy reuse, and cache eligibility for tools; only behavior described as agreed elsewhere is normative.
@@ -2279,7 +2496,7 @@ The following paths supplied implementation evidence for the **Current implement
 | `pub.gov.Algites` | `gradle/tool/repository/modustro-phase-controller.sh` | Six separate ordered Gradle invocations and cross-domain barriers |
 | `pub.gov.Algites` | `README.md`, section *Native Python verification — Phase 0 preview* | `MODUSTRO_ENABLE_NATIVE_PYTHON_TESTS` default false and preview constraints |
 
-For future implementation, re-review these sources against the checked-out snapshot before treating them as a live source-of-truth. No existing repository source files are modified by this documentation revision.
+For future implementation, re-review these sources against the checked-out snapshot before treating them as a live source-of-truth. This source inventory records the earlier baseline; the 17 November refactoring archive contains changes described in Appendix C.7.
 
 ---
 

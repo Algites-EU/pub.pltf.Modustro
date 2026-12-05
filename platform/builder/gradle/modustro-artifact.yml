@@ -2,7 +2,9 @@
 # $schema: https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact_1.yamldef.schema.json
 $schema: https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact_1.yamldef.schema.json
 Artifact:
-  TechnologyKinds: [java]
+  TechnologyKinds:
+    Items:
+      - TechnologyKind: java
   Name: Modustro Builder Gradle integration
   Description: Compiled Settings and Project adapters with a single Builder classpath per build domain.
 # The settings plugin must load on every supported Gradle 9.x runtime.
@@ -21,16 +23,52 @@ Dependencies:
       - GroupId: eu.algites.pltf.modustro.builder
         ArtifactId: pub.pltf.Modustro_platform.builder.runtime
         Usages: [product_api]
-      # Credential integrations are supplied by versioned Security artifacts,
-      # never by the incompatible 1.0 generation of credential classes.
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.common.impl
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.scheme.algites.v1
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.scheme.gradle
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.scheme.pep440
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.scheme.conversion.algites2gradle.v1
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      - GroupId: eu.algites.lib.common
+        ArtifactId: pub.lib.General_version.scheme.conversion.algites2pep440.v1
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      # Compiled metadata/inheritance uses the generated Security CredentialProfiles SDO.
       - GroupId: eu.algites.lib.security
-        ArtifactId: pub.lib.Security_credentials.core.impl
+        ArtifactId: pub.lib.Security_credentials.core.intf
+        Usages: [product_implementation]
+        VersionRequirement:
+          Exact: "1.1-SNAPSHOT"
+      # The default bundle is replaceable by core.impl plus an alternative
+      # credential inheritance provider on the runtime classpath.
+      - GroupId: eu.algites.lib.security
+        ArtifactId: pub.lib.Security_credentials.core.defaultimpl
         Usages: [product_runtime_only]
         VersionRequirement:
           Exact: "1.1-SNAPSHOT"
       - GroupId: eu.algites.tool.security
         ArtifactId: pub.tool.Security_credentials.gradle
-        Usages: [product_runtime_only]
+        Usages: [product_implementation]
         VersionRequirement:
           Exact: "1.1-SNAPSHOT"
   - DependencyKind: java

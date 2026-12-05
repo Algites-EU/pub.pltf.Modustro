@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>Modustro Builder descriptor version-requirement, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.version-requirement.</xs:documentation>
+  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.version-requirement</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
+  <xs:element name="VersionRequirement">
+    <xs:complexType/>
+  </xs:element>
+</xs:schema>

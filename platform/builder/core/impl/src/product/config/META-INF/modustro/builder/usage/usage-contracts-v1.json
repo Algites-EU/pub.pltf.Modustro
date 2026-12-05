@@ -1,0 +1,284 @@
+{
+  "catalogVersion": 1,
+  "usages": [
+    {
+      "usageId": "bind:product_api",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:product_implementation",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:product_compile_only",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:product_compile_only_api",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:product_runtime_only",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:product_annotation_processor",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:develop_implementation",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:develop_compile_only",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:develop_runtime_only",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "bind:develop_annotation_processor",
+      "kind": "binding",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/binding-scalar/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "execute:source_generation",
+      "kind": "execution",
+      "defaultPhase": "PREPARE",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/execution-list/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd"
+        }
+      },
+      "configurationSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "execute:unit_test",
+      "kind": "execution",
+      "defaultPhase": "VERIFY_COMPILATION",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/execution-list/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd"
+        }
+      },
+      "configurationSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "execute:integration_test",
+      "kind": "execution",
+      "defaultPhase": "VERIFY_PACKAGING",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/execution-list/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd"
+        }
+      },
+      "configurationSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1",
+          "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd"
+        }
+      }
+    }
+  ]
+}

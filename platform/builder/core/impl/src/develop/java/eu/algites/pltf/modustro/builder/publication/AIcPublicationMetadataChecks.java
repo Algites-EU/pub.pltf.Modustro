@@ -17,7 +17,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * These tests exercise publisher behavior; they do not validate the metadata of the current project build.
  */
 public final class AIcPublicationMetadataChecks {
-    public static void main(String[] aArguments) throws Exception { run(); System.out.println("PUBLICATION_METADATA_CHECKS_OK"); }
     public static void run() throws Exception { AIcMavenMetadata(); AIcS3Error(); }
     private static final AIiPublicationProgressReporter AIcProgress = new AIiPublicationProgressReporter() {
         @Override public void started(String aMessage) { }

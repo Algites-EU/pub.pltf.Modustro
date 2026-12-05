@@ -1,8 +1,10 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
   "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/algites-input-subscriptions_1.yamldef.schema.json",
   "title": "Algites Input Subscriptions v1",
   "description": "Defines inheritable subscriptions used by Modustro Builder to resolve external build inputs. InputSubscriptions are the input-side counterpart of OutputPublications and contain no upload or management actions.",
+  "x-algites-schema-id": "eu.algites.tool.build.algites-input-subscriptions",
+  "x-algites-schema-version": 1,
   "$defs": {
     "Subscription": {
       "type": "object",

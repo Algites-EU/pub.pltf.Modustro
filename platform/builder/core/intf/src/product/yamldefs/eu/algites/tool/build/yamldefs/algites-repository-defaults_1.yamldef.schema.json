@@ -1,14 +1,15 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
   "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/algites-repository-defaults_1.yamldef.schema.json",
   "title": "Algites Repository Defaults Overlay v1",
-  "x-algites-document-common-metadata": 1,
+  "x-algites-schema-id": "eu.algites.tool.build.algites-repository-defaults",
+  "x-algites-schema-version": 1,
   "$defs": {
     "DocumentContent": {
       "type": "object",
       "properties": {
         "CredentialProfiles": {
-          "$ref": "algites-credential-profiles_1.yamldef.schema.json#EmbeddedContent"
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.yamldef.schema.json"
         },
         "OutputPublications": {
           "$ref": "modustro-builder-publications_1.yamldef.schema.json#/$defs/OutputPublications"
@@ -36,7 +37,12 @@
   },
   "allOf": [
     {
-      "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.yamldef.schema.json"
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/common/defs/schema-reference_1.yamldef.schema.json"
+        }
+      }
     },
     {
       "$ref": "#/$defs/DocumentContent"

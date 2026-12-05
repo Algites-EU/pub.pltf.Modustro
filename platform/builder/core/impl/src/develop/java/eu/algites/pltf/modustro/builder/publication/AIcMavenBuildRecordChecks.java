@@ -16,7 +16,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** Exercises a real Maven HTTP publication followed by the implicit build-record action. */
 public final class AIcMavenBuildRecordChecks {
-    public static void main(String[] aArguments) throws Exception { run(); System.out.println("MAVEN_BUILD_RECORD_CHECKS_OK"); }
     public static void run() throws Exception {
         AIcMavenBuildRecordChecks locChecks = new AIcMavenBuildRecordChecks();
         locChecks.AIcPublishesPairedSnapshotAndBuildRecord();

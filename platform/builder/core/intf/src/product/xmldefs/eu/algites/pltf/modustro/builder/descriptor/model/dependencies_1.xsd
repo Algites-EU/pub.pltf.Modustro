@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/dependencies/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/dependencies/1" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>Modustro Builder descriptor dependencies, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.dependencies.</xs:documentation>
+  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.dependencies</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
+  <xs:element name="DependencyModel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Dependencies" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Dependency" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="DependencyKind" type="xs:string"/>
+                    <xs:element name="ItemsInheritancePolicy" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Items">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:all>
+                                <xs:element name="GroupId" type="xs:string" minOccurs="0"/>
+                                <xs:element name="ArtifactId" type="xs:string"/>
+                                <xs:element name="VariantId" type="xs:string" minOccurs="0"/>
+                                <xs:element name="VersionRequirement" type="xs:anyType" minOccurs="0"/>
+                                <xs:element name="Usages" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                          <xs:documentation>Usage @id is a registered bind: or execute: identifier; executable Usages contain BuildExecution entries.</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="BuildExecution" minOccurs="0" maxOccurs="unbounded">
+                                              <xs:complexType>
+                                                <xs:all>
+                                                  <xs:element name="BuildExecutionId" type="xs:string"/>
+                                                  <xs:element name="Phase" type="xs:string" minOccurs="0"/>
+                                                  <xs:element name="Skip" type="xs:boolean" minOccurs="0"/>
+                                                  <xs:element name="Configuration" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="NeedsBuildExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="MustRunAfterNotSkippedExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="PreferRunAfterNotSkippedExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                </xs:all>
+                                              </xs:complexType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                          <xs:attribute name="id" type="xs:string" use="required"/>
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="RequiredBuildOutputTypes" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="BuildOutputType" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:all>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DependencyConstraints" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Dependency" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="DependencyKind" type="xs:string"/>
+                    <xs:element name="ItemsInheritancePolicy" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Items">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:all>
+                                <xs:element name="GroupId" type="xs:string" minOccurs="0"/>
+                                <xs:element name="ArtifactId" type="xs:string"/>
+                                <xs:element name="VariantId" type="xs:string" minOccurs="0"/>
+                                <xs:element name="VersionRequirement" type="xs:anyType" minOccurs="0"/>
+                                <xs:element name="Usages" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                          <xs:documentation>Usage @id is a registered bind: or execute: identifier; executable Usages contain BuildExecution entries.</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="BuildExecution" minOccurs="0" maxOccurs="unbounded">
+                                              <xs:complexType>
+                                                <xs:all>
+                                                  <xs:element name="BuildExecutionId" type="xs:string"/>
+                                                  <xs:element name="Phase" type="xs:string" minOccurs="0"/>
+                                                  <xs:element name="Skip" type="xs:boolean" minOccurs="0"/>
+                                                  <xs:element name="Configuration" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="NeedsBuildExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="MustRunAfterNotSkippedExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="PreferRunAfterNotSkippedExecutions" minOccurs="0">
+                                                    <xs:complexType>
+                                                      <xs:sequence>
+                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                                                      </xs:sequence>
+                                                    </xs:complexType>
+                                                  </xs:element>
+                                                </xs:all>
+                                              </xs:complexType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                          <xs:attribute name="id" type="xs:string" use="required"/>
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:all>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

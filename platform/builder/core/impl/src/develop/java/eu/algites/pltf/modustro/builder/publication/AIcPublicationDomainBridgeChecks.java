@@ -14,12 +14,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Cross-domain protocol regressions, independent of Gradle and external provider services. */
 public final class AIcPublicationDomainBridgeChecks {
     private AIcPublicationDomainBridgeChecks() { }
-    public static void main(String[] aArguments) throws Exception {
-        run();
-        if (aArguments.length == 1) Files.writeString(Path.of(aArguments[0]),
-                AIcBuildRecordPublicationFinalizationActionAdapter.json(AIcPublicationDomainBridge.encode(AIcDomain("run", ".", "alpha", true))));
-        System.out.println("PUBLICATION_DOMAIN_BRIDGE_CHECKS_OK");
-    }
     public static void run() throws Exception {
         var locAlpha = AIcDomain("run", ".", "alpha", true);
         var locBeta = AIcDomain("run", "isolated", "isolated/beta", true);

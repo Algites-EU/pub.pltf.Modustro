@@ -4,37 +4,272 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="Original state of repository before connecting the new general libs and codegen tools">
-      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/Algites_Prepare_Development.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/startup.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/MODUSTRO-BUILDER-REFERENCE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/build/AItcGradlePhaseControllerTest.java" afterDir="false" />
+    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="Bootstrap added. Refactoring and new concept of reeingineering of builder with various generalizations has been created in the reference manual, this will be the base for next build tool redevelopment.">
+      <change afterPath="$PROJECT_DIR$/devops/migrations/20261117-builder-core-native-bridge.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/devops/migrations/20261117-usage-model-layout-from-usage-schemas.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/devops/migrations/20261117-usage-model-layout-from-usage.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/devops/migrations/20261117-usage-schema-triad.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/devops/migrations/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/devops/tests/test_schema_conventions.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/usage/AItcUsageProviderFactoryTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/config/META-INF/modustro/builder/usage/usage-contracts-v1.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/config/META-INF/services/eu.algites.lib.factory.cpdiscovery.AIiCategoryProviderFactory" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcDefaultUsageProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcDefaultUsageProviderFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcUsageContractCatalog.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcUsageResolver.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcdUsageDefinition.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcdUsageSchemaReference.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/yamldefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/AIsBuilderProviderIds.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/usage/AIiUsageDefinition.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/usage/AIiUsageProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/usage/AIiUsageProviderFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.jsondef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.xsd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.xsd.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/environment-requirements_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/input-subscriptions_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/publications_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/source-repository_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/version-requirement_1.yamldef.schema.json.meta.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.yamldef.schema.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/version_1.yamldef.schema.json.meta.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/bootstrap-maven-stage.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/bootstrap-maven-stage.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap-tests/test_bootstrap_structured_metadata.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap-tests/test_builder_11_migration.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap-tests/test_common_bootstrap.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/SOURCE-MODE.md" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/SOURCE-MODE.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/devops/bootstrap/bootstrap.sh" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/bootstrap.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/build-gradle.sh" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/devops/bootstrap/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/build.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/codegen-staging.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/clean_generated.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/clean_generated.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/generate-canonical-contracts.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/generate-canonical-contracts.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/devops/bootstrap/generate.sh" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/generate.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/test_common_bootstrap.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/modustro-source-repository.yml" beforeDir="false" afterPath="$PROJECT_DIR$/modustro-source-repository.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/normalize-canonical-bootstrap.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/normalize-canonical-bootstrap.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/prepare.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/prepare.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/promote-canonical-extgen.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/promote-canonical-gen-boot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/promote-naming-extgen.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/promote-naming-gen-boot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/sdo-java.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/sdo-java.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/source-dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/source-dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/MODUSTRO-BUILDER-REFERENCE.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/MODUSTRO-BUILDER-REFERENCE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/PHASE1-SOURCE-COPY.md" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/codegen-bootstrap.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/codegen-bootstrap.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/build/AItcGradlePhaseControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/schema/AItcBuilderCoreLayoutTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/schema/AItcBuilderCoreLayoutTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/build/AIcGradlePhaseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/java/eu/algites/pltf/modustro/builder/gradle/build/AIcGradlePhaseController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/build/AInGradleBuildPhase.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/java/eu/algites/pltf/modustro/builder/gradle/build/AInGradleBuildPhase.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/build/AInNestedGradleSettingsBuildPolicy.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/java/eu/algites/pltf/modustro/builder/gradle/build/AInNestedGradleSettingsBuildPolicy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/capability/AItcBuiltinCapabilityDemandPlannerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/capability/AItcBuiltinCapabilityDemandPlannerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/dependency/AItcDependencyTechnologyHandlersTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/output/AItcBuiltinBuildOutputProducersTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/output/AItcBuiltinBuildOutputProducersTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcFinalizationBarrierChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcFinalizationBarrierChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcMavenBuildRecordChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcMavenBuildRecordChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationDomainBridgeChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationDomainBridgeChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationGraphChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationGraphChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationMetadataChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcPublicationMetadataChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcRemoveCorrespondingSnapshotsChecks.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AIcRemoveCorrespondingSnapshotsChecks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AItcGlobalSchemaPublicationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/publication/AItcGlobalSchemaPublicationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/dependency/AIcBuiltinDependencyTechnologyHandlers.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/dependency/AIcDependencyTechnologyHandlerSupport.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/dependency/AIcDependencyVersionTechnologyBridge.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/java/eu/algites/pltf/modustro/builder/gradle/dependency/AIcDependencyVersionTechnologyBridge.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/dependency/java/AIcJavaDependencyTechnologyHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/dependency/python/AIcPythonDependencyTechnologyHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/common/AIcgdDocumentCommonMetadata_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/AIcgdCapabilityDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/java/AIcgdGenerationOfNativeDocumentation_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/java/xmldefs/AIcgdGenerationOfNativeDocumentation_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/AIcgdDocsSiteContent_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/AIcgdPublicationOfDocsSite_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/AIcgdPublicationOfGlobalSchemas_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/AIcgdDocsSiteContent_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/AIcgdPublicationOfDocsSite_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/AIcgdPublicationOfGlobalSchemas_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/python/AIcgdGenerationOfNativeDocumentation_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/python/xmldefs/AIcgdGenerationOfNativeDocumentation_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/capability/xmldefs/AIcgdCapabilityDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/common/AIcgdInheritance_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/common/xmldefs/AIcgdInheritance_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/AIcgdDependencyResolutionPlan_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/AIcgdDependency_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/AIcgdVersionRequirement_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/AIcgdDependencyResolutionPlan_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/AIcgdDependency_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/AIcgdVersionRequirement_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/execution/AIngBuildExecutionFailurePolicy_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/execution/xmldefs/AIngBuildExecutionFailurePolicy_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/output/AIcgdBuildOutputTypeDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/output/xmldefs/AIcgdBuildOutputTypeDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/technology/AIcgdTechnologyKindDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/technology/AIcgdTechnologyKinds_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/technology/xmldefs/AIcgdTechnologyKindDefinition_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/model/technology/xmldefs/AIcgdTechnologyKinds_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/publication/AIcgdGlobalPublicationDeployMetadata_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/publication/AIcgdGlobalPublicationUserMetadata_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/publication/xmldefs/AIcgdGlobalPublicationDeployMetadata_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java.gen/eu/algites/pltf/modustro/builder/publication/xmldefs/AIcgdGlobalPublicationUserMetadata_1.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/AInDependencyUsage.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/AInDependencyUsage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/resolution/AIcDependencyTechnologyPlanEntry.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/resolution/AIcDependencyTechnologyResolutionPlan.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/resolution/AIiDependencyTechnologyHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.jsondef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.jsondef.schema.json.meta.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/capability-definition_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/capability-definition_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/java/generation-of-native-documentation_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/java/generation-of-native-documentation_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/docs-site-content_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/docs-site-content_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-docs-site_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-docs-site_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-global-schemas_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-global-schemas_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/python/generation-of-native-documentation_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/capability/configuration/python/generation-of-native-documentation_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/common/inheritance_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/common/inheritance_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.jsondef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.jsondef.schema.json.meta.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/xmldefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.xsd.meta.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/dependency_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/dependency_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/version-requirement_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/dependency/version-requirement_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/execution/build-execution-failure-policy_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/execution/build-execution-failure-policy_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-definition_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-definition_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/publication/global-publication-deploy-metadata_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/publication/global-publication-deploy-metadata_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.jsondef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/common/aicgd_document_common_metadata_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/aicgd_capability_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/java/aicgd_generation_of_native_documentation_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/java/xmldefs/aicgd_generation_of_native_documentation_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/aicgd_docs_site_content_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/aicgd_publication_of_docs_site_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/aicgd_publication_of_global_schemas_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/aicgd_docs_site_content_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/aicgd_publication_of_docs_site_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/xmldefs/aicgd_publication_of_global_schemas_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/python/aicgd_generation_of_native_documentation_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/configuration/python/xmldefs/aicgd_generation_of_native_documentation_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/capability/xmldefs/aicgd_capability_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/common/aicgd_inheritance_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/common/xmldefs/aicgd_inheritance_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/aicgd_dependency_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/aicgd_dependency_resolution_plan_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/aicgd_version_requirement_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/aicgd_dependency_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/aicgd_dependency_resolution_plan_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/dependency/xmldefs/aicgd_version_requirement_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/execution/aing_build_execution_failure_policy_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/execution/xmldefs/aing_build_execution_failure_policy_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/output/aicgd_build_output_type_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/output/xmldefs/aicgd_build_output_type_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/technology/aicgd_technology_kind_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/technology/aicgd_technology_kinds_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/technology/xmldefs/aicgd_technology_kind_definition_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/model/technology/xmldefs/aicgd_technology_kinds_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/publication/aicgd_global_publication_deploy_metadata_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/publication/aicgd_global_publication_user_metadata_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/publication/xmldefs/aicgd_global_publication_deploy_metadata_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/python.gen/eu/algites/pltf/modustro/builder/publication/xmldefs/aicgd_global_publication_user_metadata_1.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.xsd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.xsd.meta.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/binding-scalar_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.yamldef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.yamldef.schema.json.meta.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/jsondefs/eu/algites/pltf/modustro/builder/usage/model/execution-list_1.jsondef.schema.json.meta.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/capability-definition_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/capability-definition_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/java/generation-of-native-documentation_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/java/generation-of-native-documentation_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/docs-site-content_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/docs-site-content_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-docs-site_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-docs-site_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-global-schemas_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/modustro/publication-of-global-schemas_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/python/generation-of-native-documentation_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/capability/configuration/python/generation-of-native-documentation_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/common/inheritance_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/common/inheritance_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.yamldef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency-resolution-plan_1.yamldef.schema.json.meta.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/dependency_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/version-requirement_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/dependency/version-requirement_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/execution/build-execution-failure-policy_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/execution/build-execution-failure-policy_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-definition_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-definition_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/publication/global-publication-deploy-metadata_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/publication/global-publication-deploy-metadata_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-credential-profiles_1.yamldef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-credential-profiles_1.yamldef.schema.json.meta.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-credentials_1.yamldef.schema.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-credentials_1.yamldef.schema.json.meta.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-dependencies_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-dependencies_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-environment-requirements_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-environment-requirements_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-input-subscriptions_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-input-subscriptions_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-license-definitions_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-license-definitions_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-license-usage_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-license-usage_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-repository-defaults_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-repository-defaults_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-repository-matrix_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-repository-matrix_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-version-requirement_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-version-requirement_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-version_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-version_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact-manifest_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact-manifest_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact-set_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact-set_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-build-record_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-build-record_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-builder-publications_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-builder-publications_1.yamldef.schema.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-source-repository_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/modustro-source-repository_1.yamldef.schema.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/gradle/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/build.gradle.kts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroBootstrapClasspathDependencyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroBootstrapClasspathDependencyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroJavaEnvironmentDefaultsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroJavaEnvironmentDefaultsTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcArtifactDirectoryMetadataResolver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcArtifactDirectoryMetadataResolver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcCredentialValues.kt" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcCredentialValues.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcModustroRepositoryPlugin.kt" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcModustroRepositoryPlugin.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/runtime/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/runtime/modustro-artifact.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,7 +277,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="474" />
+    <option name="cachedIndexableFilesCount" value="555" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="ExternalProjectsData">
@@ -91,23 +326,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0017282843655948" />
-      <entry key="MS500" value="1.4527208675520105" />
-      <entry key="S2" value="3.785163669590295" />
-      <entry key="S5" value="7.709818750785966" />
-      <entry key="S10" value="11.956950901864712" />
-      <entry key="S30" value="17.585110429081755" />
-      <entry key="S60" value="19.617367415702553" />
-      <entry key="M2" value="20.760893167590467" />
-      <entry key="M5" value="21.492331776810097" />
-      <entry key="M10" value="21.744113328146277" />
-      <entry key="M15" value="21.828949108361467" />
-      <entry key="M30" value="21.91424374526691" />
-      <entry key="H1" value="21.95706399715052" />
-      <entry key="H2" value="21.978517507987704" />
-      <entry key="H4" value="21.9892551286286" />
-      <entry key="D1" value="21.998208684350917" />
-      <entry key="W1" value="21.99974408542458" />
+      <entry key="MS100" value="1.0000032980685418" />
+      <entry key="MS500" value="1.1131731892408363" />
+      <entry key="S2" value="2.561226704981986" />
+      <entry key="S5" value="6.181249704098275" />
+      <entry key="S10" value="12.143584279132119" />
+      <entry key="S30" value="26.348964810776565" />
+      <entry key="S60" value="34.24161163711624" />
+      <entry key="M2" value="39.51908625139988" />
+      <entry key="M5" value="43.244386304027174" />
+      <entry key="M10" value="44.59323047350018" />
+      <entry key="M15" value="45.0555802587386" />
+      <entry key="M30" value="45.52446839088594" />
+      <entry key="H1" value="45.76143458567726" />
+      <entry key="H2" value="45.90919810724289" />
+      <entry key="H4" value="46.73493199066715" />
+      <entry key="D1" value="58.63903199099736" />
+      <entry key="W1" value="66.3261064742295" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -129,23 +364,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9091529623774982" />
-      <entry key="MS500" value="1.4269270743377382" />
-      <entry key="S2" value="3.7479893879255584" />
-      <entry key="S5" value="7.660881433739807" />
-      <entry key="S10" value="11.910874998838079" />
-      <entry key="S30" value="17.559352868096298" />
-      <entry key="S60" value="19.60253681198678" />
-      <entry key="M2" value="20.752922230326185" />
-      <entry key="M5" value="21.48900035930751" />
-      <entry key="M10" value="21.742422924568242" />
-      <entry key="M15" value="21.82781661986562" />
-      <entry key="M30" value="21.91367470819887" />
-      <entry key="H1" value="21.956778777314273" />
-      <entry key="H2" value="21.978374722355444" />
-      <entry key="H4" value="21.989183691835272" />
-      <entry key="D1" value="21.998196772106606" />
-      <entry key="W1" value="21.999742383525664" />
+      <entry key="MS100" value="0.9395257844987532" />
+      <entry key="MS500" value="1.098794488983534" />
+      <entry key="S2" value="2.540785160854505" />
+      <entry key="S5" value="6.157904554244274" />
+      <entry key="S10" value="12.117957854876531" />
+      <entry key="S30" value="26.32323034112136" />
+      <entry key="S60" value="34.22278038213078" />
+      <entry key="M2" value="39.50752221450042" />
+      <entry key="M5" value="43.2391297784387" />
+      <entry key="M10" value="44.59048577230032" />
+      <entry key="M15" value="45.053723678543825" />
+      <entry key="M30" value="45.52352647804623" />
+      <entry key="H1" value="45.76096017871602" />
+      <entry key="H2" value="45.908959849370994" />
+      <entry key="H4" value="46.734810155370425" />
+      <entry key="D1" value="58.63900523556696" />
+      <entry key="W1" value="66.32610205725429" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -159,34 +394,35 @@
     <option name="showLibraryContents" value="true" />
     <option name="showScratchesAndConsoles" value="false" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Algites Prepare Development.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/linhart1/Downloads/MODUSTRO-BUILDER-REFERENCE.md",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.3203267",
-    "settings.editor.selected.configurable": "Errors",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Algites Prepare Development.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;android.gradle.sync.needed&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/linhart1/Downloads/MODUSTRO-BUILDER-REFERENCE.md&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.3203267&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/.idea" />
@@ -251,8 +487,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>
@@ -508,7 +744,8 @@
     <MESSAGE value="Fix of github action" />
     <MESSAGE value="Repository refactorings" />
     <MESSAGE value="Original state of repository before connecting the new general libs and codegen tools" />
-    <option name="LAST_COMMIT_MESSAGE" value="Original state of repository before connecting the new general libs and codegen tools" />
+    <MESSAGE value="Bootstrap added. Refactoring and new concept of reeingineering of builder with various generalizations has been created in the reference manual, this will be the base for next build tool redevelopment." />
+    <option name="LAST_COMMIT_MESSAGE" value="Bootstrap added. Refactoring and new concept of reeingineering of builder with various generalizations has been created in the reference manual, this will be the base for next build tool redevelopment." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

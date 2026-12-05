@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version/1" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>Modustro Builder descriptor version, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.version.</xs:documentation>
+  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.version</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
+  <xs:element name="Version">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="ReleaseLineVersion">
+          <xs:simpleType>
+            <xs:restriction base="xs:string"/>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="Revision" minOccurs="0" type="xs:anyType"/>
+        <xs:element name="QualifierKind" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="snapshot"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

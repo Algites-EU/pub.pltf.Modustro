@@ -8,7 +8,10 @@ The staged migration deliberately separates the portable Builder model from the 
 - `core/impl` contains reusable Gradle-independent implementations such as inheritance resolution, model validation, and Java/Python dependency technology bridges;
 - `runtime` is the source-free buildscript dependency bundle for 1.1; `gradle` is the compiled Settings/Project integration edge, while shared governance Gradle scripts still supply execution adapters pending their migration.
 
-Phase 2 connects the active Algites dependency metadata bridge to the new semantics: `DependencyKind: modustro`, merge-only `Usages`, `RequiredBuildOutputTypes`, and per-technology Java/Python mapping. Phase 3 adds `PreparedSourceSet`, the hard-wired Gradle-independent BuildOutput producer registry, portable production plans, hierarchical `BuildOutputTypes` selection, and the active Gradle adapter for Java JAR/source/Javadoc outputs and Python wheel/sdist outputs.
+The obsolete Phase-2 dependency-technology handlers have been removed from Core:
+no hardcoded Java configuration mappings or Python `NO_OP` roles remain there.
+Native version conversion is located in the Gradle adapter until provider-discovered
+translation is implemented. Phase 3 adds `PreparedSourceSet`, the hard-wired Gradle-independent BuildOutput producer registry, portable production plans, hierarchical `BuildOutputTypes` selection, and the active Gradle adapter for Java JAR/source/Javadoc outputs and Python wheel/sdist outputs.
 
 The package namespace is `eu.algites.pltf.modustro.builder`.
 
@@ -124,6 +127,18 @@ The legacy builder/codegen/gradle script locations are compatibility shims;
 the codegen shim performs full `--prepare-only` rather than running generators
 without validated prerequisites. The generic cleanup empties only technology-generated `src/<branch>/java.gen`
 and `python.gen` directories; errors stop publication, never restore old files.
+
+### S3 publication implementation boundary
+
+The current Builder `core/impl` still contains
+`AIcS3ObjectStoragePublicationAdapter` and `AIcS3SchemaPublication` under the
+publication adapters package. `AIcBuiltinAdapterCatalog` registers the S3
+object-storage adapter, so these classes cannot be removed from the public
+implementation without relocating the registration and preserving the public
+publication SPI. Any migration to a private transport plugin requires an
+explicit implementation/registration cutover and corresponding integration
+tests; the existing source tree alone does not establish that a separate
+private S3 adapter is deployable.
 
 ## Builder 1.1 publication and CI cutover
 

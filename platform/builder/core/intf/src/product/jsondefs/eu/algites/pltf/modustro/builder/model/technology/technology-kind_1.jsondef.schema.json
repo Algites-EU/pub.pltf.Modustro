@@ -1,0 +1,11 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind_1.jsondef.schema.json",
+  "title": "TechnologyKind identifier",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.technology.technology-kind",
+  "x-algites-schema-version": 1,
+  "type": "string",
+  "minLength": 1,
+  "description": "Extensible identifier resolved through registered definitions.",
+  "pattern": "^[a-z][a-z0-9_-]*$"
+}

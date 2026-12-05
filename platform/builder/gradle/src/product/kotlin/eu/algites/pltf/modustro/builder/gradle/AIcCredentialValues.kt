@@ -1,7 +1,8 @@
 package eu.algites.pltf.modustro.builder.gradle
 
+import eu.algites.tool.security.credentials.gradle.AIcGradleCredentialDocumentResolver
 import java.io.File
-import org.gradle.api.GradleException
+import java.nio.file.Path
 import org.gradle.api.provider.ProviderFactory
 import org.gradle.kotlin.dsl.*
 
@@ -10,19 +11,6 @@ internal class AIcCredentialValues(private val providers: ProviderFactory) {
         ?.equals("true", ignoreCase = true) == true
     val locAlgitesCredentialCi = System.getenv("CI")
         ?.equals("true", ignoreCase = true) == true
-
-    @Suppress("UNCHECKED_CAST")
-    fun AIcModustroParseCredentialJsonObject(aName: String, aRaw: String?): Map<String, Any?> {
-        if (aRaw.isNullOrBlank()) return emptyMap()
-        val locParsed = try {
-            AIcMaterializedJson.AIcParse(aRaw)
-        } catch (aException: Exception) {
-            throw GradleException("$aName does not contain valid JSON.", aException)
-        }
-        val locMap = locParsed as? Map<*, *>
-            ?: throw GradleException("$aName must contain a JSON object.")
-        return locMap.entries.associate { locEntry -> locEntry.key.toString() to locEntry.value }
-    }
 
     fun AIcModustroFindExecutable(aExecutable: String): String? {
         val locExecutable = aExecutable.trim()
@@ -93,78 +81,26 @@ internal class AIcCredentialValues(private val providers: ProviderFactory) {
             locAlgitesReadCredentialCliOutput(listOf("bootstrap-document"))
         }
 
-    private val locAlgitesCredentialDocument = AIcModustroParseCredentialJsonObject(
-        "ALGITES_DEVOPS_BUILD_REPOSITORY_CREDENTIALS",
-        locAlgitesCredentialDocumentRaw
-    )
+    /** The Security Gradle adapter owns document parsing and all value-source semantics.
+     * Keep only the bootstrap document transport and a per-base-directory resolver cache here.
+     */
+    private val locSecurityResolvers = java.util.concurrent.ConcurrentHashMap<Path, AIcGradleCredentialDocumentResolver>()
 
-    private val locAlgitesCredentialSecretContext = AIcModustroParseCredentialJsonObject(
-        "_TMP_ALGITES_CREDENTIAL_SECRETS_JSON",
-        System.getenv("_TMP_ALGITES_CREDENTIAL_SECRETS_JSON")
-    )
+    private fun AIcSecurityResolver(aBaseDirectory: File): AIcGradleCredentialDocumentResolver? {
+        val locDocument = locAlgitesCredentialDocumentRaw?.takeIf { it.isNotBlank() } ?: return null
+        val locPath = aBaseDirectory.toPath().toAbsolutePath().normalize()
+        return locSecurityResolvers.computeIfAbsent(locPath) {
+            AIcGradleCredentialDocumentResolver(locDocument, System.getenv(), it, locAlgitesCredentialPreflight)
+        }
+    }
 
     val locAlgitesResolveCredentialValue = fun(
         aProfileId: String,
         aCredentialType: String,
         aField: String,
         aBaseDirectory: File
-    ): String? {
-        val locProfile = locAlgitesCredentialDocument[aProfileId] as? Map<*, *> ?: return null
-        val locTypeProperty = when (aCredentialType) {
-            "basic" -> "Basic"
-            "bearer" -> "Bearer"
-            "api_key" -> "ApiKey"
-            "certificate" -> "Certificate"
-            else -> return null
-        }
-        val locType = locProfile[locTypeProperty] as? Map<*, *> ?: return null
-        val locField = locType[aField] as? Map<*, *> ?: return null
-        val locSource = locField["Source"]?.toString()
-            ?: throw GradleException(
-                "Credential '$aProfileId/$aCredentialType/$aField' is missing required property 'Source'."
-            )
-        val locReference = locField["Value"]?.toString()
-            ?: throw GradleException(
-                "Credential '$aProfileId/$aCredentialType/$aField' is missing required property 'Value'."
-            )
+    ): String? = AIcSecurityResolver(aBaseDirectory)?.resolveValue(aProfileId, aCredentialType, aField)
 
-        return when (locSource) {
-            "direct_value" -> locReference
-            "file_content" -> {
-                val locFile = File(locReference).let { locCandidate ->
-                    if (locCandidate.isAbsolute) locCandidate else File(aBaseDirectory, locReference)
-                }
-                if (!locFile.isFile) {
-                    throw GradleException(
-                        "Credential '$aProfileId/$aCredentialType/$aField' references missing file '${locFile.path}'."
-                    )
-                }
-                locFile.readText(Charsets.UTF_8)
-            }
-            "secret_content" -> {
-                val locContextValue = locAlgitesCredentialSecretContext[locReference]
-                if (locContextValue != null) {
-                    locContextValue.toString()
-                } else if (locAlgitesCredentialPreflight) {
-                    null
-                } else {
-                    locAlgitesReadCredentialCliOutput(listOf("bootstrap-secret", locReference))
-                        ?: throw GradleException(
-                            "Credential '$aProfileId/$aCredentialType/$aField' references unavailable secret '$locReference'."
-                        )
-                }
-            }
-            "environment_variable_content" -> System.getenv(locReference)
-                ?: throw GradleException(
-                    "Credential '$aProfileId/$aCredentialType/$aField' references unavailable environment variable '$locReference'."
-                )
-            else -> throw GradleException(
-                "Credential '$aProfileId/$aCredentialType/$aField' uses unsupported source '$locSource'. " +
-                    "Supported sources: direct_value, file_content, secret_content, environment_variable_content."
-            )
-        }
-    }
-
-
-    val documentAvailable: Boolean get() = locAlgitesCredentialDocument.isNotEmpty()
+    val documentAvailable: Boolean
+        get() = AIcSecurityResolver(File(System.getProperty("user.dir")))?.isAvailable() == true
 }

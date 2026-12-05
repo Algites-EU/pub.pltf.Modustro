@@ -1,8 +1,10 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
   "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/modustro-builder-publications_1.yamldef.schema.json",
   "title": "Modustro Builder Output Publications v1",
   "description": "Defines inheritable output publication configuration and publication/output/artifact/Version-Scope finalization barriers.",
+  "x-algites-schema-id": "eu.algites.tool.build.modustro-builder-publications",
+  "x-algites-schema-version": 1,
   "$defs": {
     "NestedGradleSettingsBuildPolicy": {
       "type": "string",

@@ -37,10 +37,11 @@ dependencies {
     } else {
         api("eu.algites.pltf.modustro.builder:pub.pltf.Modustro_platform.builder.runtime:1.1-SNAPSHOT")
     }
-    // Include only the new credential generation. This is runtime integration;
-    // the Gradle adapter does not depend on security APIs for compilation.
+    // The metadata resolver uses Security's generated SDO interfaces and concrete model.
+    implementation("eu.algites.lib.security:pub.lib.Security_credentials.core.intf:1.1-SNAPSHOT")
+    // The provider and Gradle integration remain runtime adapters.
     runtimeOnly("eu.algites.lib.security:pub.lib.Security_credentials.core.impl:1.1-SNAPSHOT")
-    runtimeOnly("eu.algites.tool.security:pub.tool.Security_credentials.gradle:1.1-SNAPSHOT")
+    implementation("eu.algites.tool.security:pub.tool.Security_credentials.gradle:1.1-SNAPSHOT")
     testImplementation("org.testng:testng:7.11.0")
 }
 

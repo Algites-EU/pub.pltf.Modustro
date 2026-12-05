@@ -1,0 +1,10 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/configuration-object_1.jsondef.schema.json",
+  "title": "Modustro base executable Usage Configuration",
+  "description": "Portable shape only. Individual tools validate additional configuration properties according to separate schemas.",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.usage.configuration-object",
+  "x-algites-schema-version": 1,
+  "type": "object",
+  "additionalProperties": true
+}

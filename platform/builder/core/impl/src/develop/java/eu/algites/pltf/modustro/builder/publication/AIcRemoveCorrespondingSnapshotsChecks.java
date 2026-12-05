@@ -24,7 +24,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Exercises provider-aware post-release snapshot cleanup against mock Cloudsmith and Repsy APIs. */
 public final class AIcRemoveCorrespondingSnapshotsChecks {
-    public static void main(String[] aArguments) throws Exception { run(); System.out.println("SNAPSHOT_CLEANUP_CHECKS_OK"); }
     public static void run() throws Exception {
         var locChecks = new AIcRemoveCorrespondingSnapshotsChecks();
         locChecks.AIcDeletesExactCloudsmithMavenSnapshot();

@@ -28,7 +28,7 @@ public final class AItcBuiltinBuildOutputProducersTest {
             "java",
             List.of("src/product/java"),
             List.of("src/product/java.gen"),
-            List.of("src/product/resources")
+            List.of("src/product/config")
         );
         var locPlans = new AIcBuiltinBuildOutputProducers().createDefaultProductionPlans("java", locPrepared);
         Assert.assertEquals(locPlans.size(), 2);

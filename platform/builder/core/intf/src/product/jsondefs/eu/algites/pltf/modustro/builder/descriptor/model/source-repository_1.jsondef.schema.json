@@ -1,0 +1,99 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/descriptor/source-repository_1.jsondef.schema.json",
+  "title": "Modustro Builder Source Repository v1",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.descriptor.source-repository",
+  "x-algites-schema-version": 1,
+  "$defs": {
+    "DocumentContent": {
+      "type": "object",
+      "properties": {
+        "SourceRepository": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Visibility": {
+              "type": "string",
+              "enum": [
+                "pub",
+                "priv"
+              ]
+            },
+            "InputSubscriptions": {
+              "$ref": "input-subscriptions_1.jsondef.schema.json#/$defs/InputSubscriptions"
+            }
+          },
+          "required": [
+            "Id"
+          ]
+        },
+        "GroupId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Version": {
+          "$ref": "version_1.jsondef.schema.json"
+        },
+        "CredentialProfiles": {
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/security/credentials/core/credential-profiles_1.jsondef.schema.json"
+        },
+        "Dependencies": {
+          "$ref": "dependencies_1.jsondef.schema.json#/$defs/Dependencies"
+        },
+        "DependencyConstraints": {
+          "$ref": "dependencies_1.jsondef.schema.json#/$defs/DependencyConstraints"
+        },
+        "EnvironmentRequirements": {
+          "$ref": "environment-requirements_1.jsondef.schema.json"
+        },
+        "NestedGradleSettingsBuildPolicy": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/NestedGradleSettingsBuildPolicy"
+        },
+        "OutputPublications": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/OutputPublications"
+        },
+        "ArtifactPublicationFinalizationActions": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/ArtifactPublicationFinalizationActions"
+        },
+        "VersionScopePublicationFinalizationActions": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/VersionScopePublicationFinalizationActions"
+        }
+      },
+      "required": [
+        "SourceRepository"
+      ]
+    },
+    "EmbeddedContent": {
+      "$anchor": "EmbeddedContent",
+      "allOf": [
+        {
+          "$ref": "#/$defs/DocumentContent"
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/defs/schema-reference_1.jsondef.schema.json"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/DocumentContent"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$comment": "New-generation schema; old descriptor schema identifiers remain unchanged and are not aliased."
+}

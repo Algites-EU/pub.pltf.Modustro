@@ -49,10 +49,6 @@ public final class AIcPublicationGraphChecks {
     }
 
     /** Runs the complete portable publication/subscription regression set. */
-    public static void main(String[] aArguments) throws Exception {
-        run();
-        System.out.println("PUBLICATION_GRAPH_CHECKS_OK");
-    }
 
     /** Covers selector precedence, subscriptions, planning, lineage and local action ordering. */
     public static void run() throws Exception {

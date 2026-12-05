@@ -30,7 +30,7 @@ public final class AItcBuiltinCapabilityDemandPlannerTest {
             "java",
             List.of("src/product/java"),
             List.of("src/product/java.gen"),
-            List.of("src/product/resources")
+            List.of("src/product/config")
         );
         var locPlans = new AIcBuiltinBuildOutputProducers().createProductionPlans(
             "java",

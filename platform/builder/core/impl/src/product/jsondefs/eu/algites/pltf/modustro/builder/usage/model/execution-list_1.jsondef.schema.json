@@ -1,0 +1,64 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json",
+  "title": "Modustro executable Usage payload",
+  "description": "Portable list of BuildExecution declarations; tool-specific Configuration schemas are independent. Proposed descriptor contract, not yet parsed by legacy Builder 1.1.",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.usage.execution-list",
+  "x-algites-schema-version": 1,
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "BuildExecutionId"
+    ],
+    "properties": {
+      "BuildExecutionId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "Phase": {
+        "enum": [
+          "RESOLVE",
+          "VERIFY_RESOLUTION",
+          "PREPARE",
+          "VERIFY_PREPARATION",
+          "COMPILE",
+          "VERIFY_COMPILATION",
+          "PACKAGE",
+          "VERIFY_PACKAGING",
+          "PUBLISH",
+          "VERIFY_PUBLISHING"
+        ]
+      },
+      "Skip": {
+        "type": "boolean"
+      },
+      "Configuration": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "NeedsBuildExecutions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "MustRunAfterNotSkippedExecutions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "PreferRunAfterNotSkippedExecutions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

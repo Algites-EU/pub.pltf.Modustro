@@ -16,10 +16,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class AIcFinalizationBarrierChecks {
     private AIcFinalizationBarrierChecks() { }
 
-    public static void main(String[] aArguments) throws Exception {
-        run();
-        System.out.println("FINALIZATION_BARRIER_CHECKS_OK");
-    }
 
     public static void run() throws Exception {
         AIcCheckBarriers();

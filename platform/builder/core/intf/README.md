@@ -5,7 +5,7 @@ This artifact is the Gradle-independent public contract layer of Modustro Builde
 It contains:
 
 - technology, capability, build-output, dependency, version and inheritance model types;
-- portable Java interfaces for inheritance, model validation, and dependency technology handlers;
+- portable Java interfaces for inheritance, model validation, and Usage provider discovery;
 - portable dependency-resolution plan and diagnostic contracts;
 - technology-neutral `PreparedSourceSet` plus portable build-output producer and production-plan contracts;
 - canonical versioned definitions in YAML-definition, JSON-definition and XML-definition source roots;
@@ -51,3 +51,29 @@ Phase 6 adds portable publication contracts without introducing storage-provider
 ## Builder descriptor schema migration
 
 The complete set of 17 canonical Builder/repository YAML descriptor schemas formerly maintained by `pub.gov.Algites/devops/build/yamldefs` is included here under `src/product/yamldefs/eu/algites/tool/build/yamldefs/`, preserving its public `GlobalPublicationPathId` namespace and URL compatibility. The schema `$id` links point to the new source repository. These schemas and sidecars are intentionally retained in the legacy governance repository during migration; **do not publish both sources concurrently to the same definition endpoint**. Switch publication ownership to `pub.pltf.Modustro` during the Builder migration. The existing nested `eu/algites/pltf/modustro/builder/...` schemas remain untouched.
+
+## Portable Usage contracts (new, additive SPI)
+
+The `eu.algites.pltf.modustro.builder.usage` package defines
+`AIiUsageProviderFactory`, `AIiUsageProvider` and `AIiUsageDefinition`. The Usage ID
+is the CPDiscovery category. Implementations supply portable schemas and optionally
+matching generated Java payload types; tool implementation and Gradle adapters are not
+part of this contract. The fallback provider ID is the constant
+`AIsBuilderProviderIds.ALGITES_DEFAULT` (`algites-default`).
+
+`core/impl` contains the default provider, a versioned classpath catalog of built-in
+Usage definitions, their JSON schemas and `AIcUsageResolver`. At this stage descriptor
+parsing still uses legacy scalar usages; registration of contracts does not change it.
+See `platform/builder/MODUSTRO-BUILDER-REFERENCE.md` §3.5.3.
+
+## Canonical descriptor schemas: current versus planned
+
+The 17 migrated repository and Builder descriptor YAML definitions remain in
+`src/product/yamldefs/eu/algites/tool/build/yamldefs/` for compatibility with
+existing published `$schema` URLs. The target for new parallel XML/YAML/JSON
+representations is `src/product/{xmldefs,yamldefs,jsondefs}/eu/algites/pltf/modustro/builder/descriptor/`.
+Those descriptor variants have not yet been migrated; do not change published
+identity or create a second competing owner before validating all imported fragments.
+
+The portable Usage *interface contracts* remain here in `.../usage/`; the
+built-in default Usage definitions live in the `core/impl` artifact.

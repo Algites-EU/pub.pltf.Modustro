@@ -2,6 +2,7 @@ package eu.algites.pltf.modustro.builder.gradle
 
 import java.io.File
 import groovy.json.JsonOutput
+import eu.algites.pltf.modustro.builder.gradle.build.AIsJavaTestInputs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.*
@@ -36,6 +37,7 @@ class AIcModustroRepositoryPlugin : Plugin<Project> {
             dependsOn(locExportPublications)
         }
         allprojects {
+            AIsJavaTestInputs.configure(this)
             val locNativePublicationTasks = tasks.withType<AIcModustroPublishFilesTask>().matching {
                 it.outputKind.orNull !in setOf("MODUSTRO_DOCS_SITE", "SCHEMA_SITE")
             }

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json",
+  "title": "Modustro scalar binding Usage",
+  "description": "Portable binding usage identifier; registered categories are checked through CPDiscovery.",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.usage.binding-scalar",
+  "x-algites-schema-version": 1,
+  "type": "string",
+  "pattern": "^bind:[a-z][a-z0-9_]*$"
+}

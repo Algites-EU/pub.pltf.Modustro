@@ -3,7 +3,9 @@ package eu.algites.pltf.modustro.builder.model.dependency;
 import java.util.Arrays;
 
 /**
- * Portable dependency usages understood by Modustro Builder technology handlers.
+ * Legacy scalar dependency usage IDs retained for descriptor compatibility.
+ * This closed enumeration must not be extended to implement future dynamic
+ * `bind:` or `execute:` contracts; schema-driven discovery will replace it.
  */
 public enum AInDependencyUsage {
     /**

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/usage/configuration-object/1" elementFormDefault="qualified"><xs:annotation xmlns:ns0="urn:algites:modustro:builder:xmldef:usage:configuration-object:1">
+    <xs:documentation>Modustro portable Usage schema; XML representation of configuration object.</xs:documentation>
+    <xs:appinfo>
+      <ns0:DefinitionVersion>1</ns0:DefinitionVersion>
+    <SchemaIdentifier>eu.algites.pltf.modustro.builder.usage.configuration-object</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Configuration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

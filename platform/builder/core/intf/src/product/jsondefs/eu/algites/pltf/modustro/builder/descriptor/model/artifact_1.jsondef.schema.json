@@ -1,0 +1,204 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/descriptor/artifact_1.jsondef.schema.json",
+  "title": "Modustro Builder Artifact v1",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.descriptor.artifact",
+  "x-algites-schema-version": 1,
+  "$defs": {
+    "DocumentContent": {
+      "type": "object",
+      "properties": {
+        "Artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "TechnologyKinds": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ItemsInheritancePolicy": {
+                  "type": "string",
+                  "enum": [
+                    "merge_missing_items",
+                    "remove_missing_items"
+                  ],
+                  "default": "merge_missing_items"
+                },
+                "Items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "TechnologyKind": {
+                        "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind_1.jsondef.schema.json"
+                      },
+                      "BuildOutputTypes": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "ItemsInheritancePolicy": {
+                            "type": "string",
+                            "enum": [
+                              "merge_missing_items",
+                              "remove_missing_items"
+                            ],
+                            "default": "merge_missing_items"
+                          },
+                          "Items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "BuildOutputType": {
+                                  "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/output/build-output-type_1.jsondef.schema.json"
+                                }
+                              },
+                              "required": [
+                                "BuildOutputType"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "Items"
+                        ]
+                      },
+                      "BuildOutputTypeIds": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/output/build-output-type_1.jsondef.schema.json"
+                        }
+                      }
+                    },
+                    "required": [
+                      "TechnologyKind"
+                    ],
+                    "x-algites-defscodegen-choice": {
+                      "BuildOutputTypesSelection": [
+                        "BuildOutputTypes",
+                        "BuildOutputTypeIds"
+                      ]
+                    },
+                    "not": {
+                      "required": [
+                        "BuildOutputTypes",
+                        "BuildOutputTypeIds"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "Items"
+              ]
+            },
+            "Name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Description": {
+              "type": "string"
+            },
+            "Version": {
+              "$ref": "version_1.jsondef.schema.json"
+            },
+            "VariantId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "InputSubscriptions": {
+              "$ref": "input-subscriptions_1.jsondef.schema.json#/$defs/InputSubscriptions"
+            },
+            "TechnologyKindIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind_1.jsondef.schema.json"
+              }
+            }
+          },
+          "x-algites-defscodegen-choice": {
+            "TechnologyKindsSelection": [
+              "TechnologyKinds",
+              "TechnologyKindIds"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "TechnologyKinds"
+              ]
+            },
+            {
+              "required": [
+                "TechnologyKindIds"
+              ]
+            }
+          ]
+        },
+        "GroupId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Version": {
+          "$ref": "version_1.jsondef.schema.json"
+        },
+        "CredentialProfiles": {
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/security/credentials/core/credential-profiles_1.jsondef.schema.json"
+        },
+        "Dependencies": {
+          "$ref": "dependencies_1.jsondef.schema.json#/$defs/Dependencies"
+        },
+        "DependencyConstraints": {
+          "$ref": "dependencies_1.jsondef.schema.json#/$defs/DependencyConstraints"
+        },
+        "EnvironmentRequirements": {
+          "$ref": "environment-requirements_1.jsondef.schema.json"
+        },
+        "NestedGradleSettingsBuildPolicy": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/NestedGradleSettingsBuildPolicy"
+        },
+        "OutputPublications": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/OutputPublications"
+        },
+        "ArtifactPublicationFinalizationActions": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/ArtifactPublicationFinalizationActions"
+        },
+        "VersionScopePublicationFinalizationActions": {
+          "$ref": "publications_1.jsondef.schema.json#/$defs/VersionScopePublicationFinalizationActions"
+        }
+      },
+      "required": [
+        "Artifact"
+      ]
+    },
+    "EmbeddedContent": {
+      "$anchor": "EmbeddedContent",
+      "allOf": [
+        {
+          "$ref": "#/$defs/DocumentContent"
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/defs/schema-reference_1.jsondef.schema.json"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/DocumentContent"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$comment": "New-generation schema; old descriptor schema identifiers remain unchanged and are not aliased."
+}

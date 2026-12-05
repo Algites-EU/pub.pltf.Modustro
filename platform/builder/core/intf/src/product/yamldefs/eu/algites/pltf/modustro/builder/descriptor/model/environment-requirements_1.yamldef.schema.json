@@ -1,0 +1,22 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/descriptor/environment-requirements_1.yamldef.schema.json",
+  "title": "Modustro Builder Environment Requirements v1",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.descriptor.environment-requirements",
+  "x-algites-schema-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Java": {
+      "$ref": "version-requirement_1.yamldef.schema.json"
+    },
+    "Python": {
+      "$ref": "version-requirement_1.yamldef.schema.json"
+    },
+    "Mps": {
+      "$ref": "version-requirement_1.yamldef.schema.json"
+    }
+  },
+  "minProperties": 1,
+  "$comment": "New-generation schema; old descriptor schema identifiers remain unchanged and are not aliased."
+}

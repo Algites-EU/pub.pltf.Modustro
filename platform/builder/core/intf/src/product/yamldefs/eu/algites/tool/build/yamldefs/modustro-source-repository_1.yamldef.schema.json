@@ -1,8 +1,9 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
   "$id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/modustro-source-repository_1.yamldef.schema.json",
   "title": "Modustro Source Repository Definition v1",
-  "x-algites-document-common-metadata": 1,
+  "x-algites-schema-id": "eu.algites.tool.build.modustro-source-repository",
+  "x-algites-schema-version": 1,
   "$defs": {
     "DocumentContent": {
       "type": "object",
@@ -42,7 +43,7 @@
           "$ref": "algites-version_1.yamldef.schema.json"
         },
         "CredentialProfiles": {
-          "$ref": "algites-credential-profiles_1.yamldef.schema.json#EmbeddedContent"
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.yamldef.schema.json"
         },
         "Dependencies": {
           "$ref": "algites-dependencies_1.yamldef.schema.json#/$defs/Dependencies"
@@ -82,7 +83,12 @@
   },
   "allOf": [
     {
-      "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/common/document-common-metadata_1.yamldef.schema.json"
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/common/defs/schema-reference_1.yamldef.schema.json"
+        }
+      }
     },
     {
       "$ref": "#/$defs/DocumentContent"

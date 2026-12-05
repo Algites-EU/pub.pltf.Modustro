@@ -1,0 +1,168 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/descriptor/version-requirement_1.jsondef.schema.json",
+  "title": "Modustro Builder Version Requirement v1",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.descriptor.version-requirement",
+  "x-algites-schema-version": 1,
+  "$defs": {
+    "VersionList": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ItemsInheritancePolicy": {
+              "type": "string",
+              "enum": [
+                "merge_missing_items",
+                "remove_missing_items"
+              ],
+              "default": "merge_missing_items"
+            },
+            "Items": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "Items"
+          ]
+        }
+      ]
+    },
+    "Boundary": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:(?:>=|>)[^<>=!\\s]+|[^<>=!\\s]+(?:<=|<))$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Inclusive": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "Version",
+            "Inclusive"
+          ]
+        }
+      ]
+    },
+    "MaximumBoundary": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:(?:<=|<)[^<>=!\\s]+|[^<>=!\\s]+(?:>=|>))$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "Inclusive": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "Version",
+            "Inclusive"
+          ]
+        }
+      ]
+    },
+    "VersionRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Exact": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "Minimum": {
+          "$ref": "#/$defs/Boundary"
+        },
+        "Maximum": {
+          "$ref": "#/$defs/MaximumBoundary"
+        },
+        "MaximumStrict": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "Exclude": {
+          "$ref": "#/$defs/VersionList"
+        },
+        "Prefer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "minProperties": 1,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "Exact": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "Exact"
+            ]
+          },
+          "then": {
+            "properties": {
+              "Minimum": {
+                "type": "null"
+              },
+              "Maximum": {
+                "type": "null"
+              },
+              "MaximumStrict": {
+                "type": "null"
+              },
+              "Exclude": {
+                "type": "null"
+              },
+              "Prefer": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/VersionRequirement",
+  "$comment": "New-generation schema; old descriptor schema identifiers remain unchanged and are not aliased."
+}
