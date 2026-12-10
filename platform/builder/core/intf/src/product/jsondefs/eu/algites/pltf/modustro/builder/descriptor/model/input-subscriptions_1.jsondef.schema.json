@@ -90,10 +90,7 @@
           ]
         },
         "TechnologyKind": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[a-z][a-z0-9_-]*$",
-          "description": "Extensible TechnologyKind, resolved through the registered technology definitions."
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind_1.jsondef.schema.json"
         },
         "Subscriptions": {
           "type": "array",
@@ -119,7 +116,10 @@
   "additionalProperties": false,
   "properties": {
     "InputSubscriptions": {
-      "$ref": "#/$defs/InputSubscriptions"
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/InputSubscriptionsDeclaration"
+      }
     }
   },
   "required": [

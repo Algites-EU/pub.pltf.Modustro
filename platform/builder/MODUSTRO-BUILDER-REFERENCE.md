@@ -448,12 +448,14 @@ Dependencies:
         VersionRequirement:
           Exact: "1.1-SNAPSHOT"
         Usages:
-          - bind:product_implementation
-          - execute:source_generation:
-              - BuildExecutionId: generate-a
-                Configuration:
-                  SomeBuildToolASomethingSpecific1: xxx
-                  SomeBuildToolASomethingSpecific2: yyy
+          - BindingUsage: bind:product_implementation
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-a
+                  Configuration:
+                    SomeBuildToolASomethingSpecific1: xxx
+                    SomeBuildToolASomethingSpecific2: yyy
 ```
 
 Binding a tool to a product environment must be an **explicit** choice. Merely executing the tool must never leak its implementation dependencies into the published product's runtime closure.
@@ -600,10 +602,12 @@ At ArtifactSet:
 ```yaml
 # file: artifact-set/modustro-artifact-set.yml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        NeedsBuildExecutions: [generate-b]
-      - BuildExecutionId: generate-b
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          NeedsBuildExecutions: [generate-b]
+        - BuildExecutionId: generate-b
 ```
 
 Usage default phase is `PREPARE`. At an Artifact:
@@ -611,11 +615,13 @@ Usage default phase is `PREPARE`. At an Artifact:
 ```yaml
 # file: artifact/modustro-artifact.yml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: PREPARE
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: PREPARE
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
 ```
 
 ##### 2.4.2.3.2. Effective phase graph and error
@@ -670,12 +676,14 @@ How to fix:
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: PREPARE
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
-        NeedsBuildExecutions: []
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: PREPARE
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
+          NeedsBuildExecutions: []
 ```
 
 The first variant retains the inherited need; the second explicitly replaces it with an empty list. A **phase-less** override `NeedsBuildExecutions: []` would instead clear the requirement on **both** variants.
@@ -789,29 +797,33 @@ Dependencies:
       - GroupId: org.testng
         ArtifactId: testng
         Usages:
-          - bind:develop_implementation
-          - execute:unit_test:
-              - BuildExecutionId: java-unit-tests
-                Phase: VERIFY_COMPILATION
-                Configuration:
-                  TestRoots: [src/develop/java]
-                  IncludeGroups: [unit]
-                  ExcludeGroups: [integration]
-                  MaxParallelForks: 2
-                  FailIfNoTests: true
+          - BindingUsage: bind:develop_implementation
+          - ExecutableUsage:
+              UsageId: execute:unit_test
+              BuildExecutions:
+                - BuildExecutionId: java-unit-tests
+                  Phase: VERIFY_COMPILATION
+                  Configuration:
+                    TestRoots: [src/develop/java]
+                    IncludeGroups: [unit]
+                    ExcludeGroups: [integration]
+                    MaxParallelForks: 2
+                    FailIfNoTests: true
 
   - DependencyKind: python
     Items:
       - ArtifactId: pytest
         Usages:
-          - execute:unit_test:
-              - BuildExecutionId: python-unit-tests
-                Phase: VERIFY_PACKAGING
-                Configuration:
-                  TestRoots: [src/develop/python]
-                  Markers: 'not slow'
-                  Arguments: [-q]
-                  FailIfNoTests: true
+          - ExecutableUsage:
+              UsageId: execute:unit_test
+              BuildExecutions:
+                - BuildExecutionId: python-unit-tests
+                  Phase: VERIFY_PACKAGING
+                  Configuration:
+                    TestRoots: [src/develop/python]
+                    Markers: 'not slow'
+                    Arguments: [-q]
+                    FailIfNoTests: true
 ```
 
 The `GroupId`, `ArtifactId`, and exact Python dependency wire schema above are illustrative and must be checked against the eventual native descriptor schema. Config keys `TestRoots`, `IncludeGroups`, `Markers`, etc. are **examples of tool-defined schemas**, not universal Builder fields. A TestNG tool artifact alone does not guarantee execution; a valid usage handler/adapter must know how to create an actual Gradle `Test` task or invoke a suitable standalone runner.
@@ -965,12 +977,14 @@ Dependencies:
     Items:
       - ArtifactId: example.database-migration-tool
         Usages:
-          - execute:database_migration_validation:
-              - BuildExecutionId: validate-migrations
-                Skip: false
-                Configuration:
-                  MigrationDirectory: src/product/migrations
-                  ValidateChecksums: true
+          - ExecutableUsage:
+              UsageId: execute:database_migration_validation
+              BuildExecutions:
+                - BuildExecutionId: validate-migrations
+                  Skip: false
+                  Configuration:
+                    MigrationDirectory: src/product/migrations
+                    ValidateChecksums: true
 ```
 
 The portable execution envelope follows the Modustro Usage contract; the selected tool separately validates its `Configuration` schema. Builder Core does not acquire `MigrationDirectory` or `ValidateChecksums` as hardcoded fields. Implementations can still use standard common execution fields. If the new usage is a non-executable binding type, its schema describes its binding payload rather than forcing a list of executions.
@@ -1051,11 +1065,13 @@ Dependencies:
     Items:
       - ArtifactId: example.docs-site-tool
         Usages:
-          - execute:documentation_generation:
-              - BuildExecutionId: generate-docs-site
-                Phase: PACKAGE
-                Configuration:
-                  IncludeArtifactDocs: true
+          - ExecutableUsage:
+              UsageId: execute:documentation_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-docs-site
+                  Phase: PACKAGE
+                  Configuration:
+                    IncludeArtifactDocs: true
 ```
 
 Actual publication remains separately configured under the `OutputPublications` model. This example does not assert the public existence of `execute:documentation_generation` today.
@@ -1171,23 +1187,82 @@ Source: `modustro-artifact_1.yamldef.schema.json`. The artifact coordinate/ident
 
 This subsection is the canonical descriptor reference for `Dependencies`, `DependencyConstraints`, `DependencyKind`, `Items`, `Usages`, executable tool contracts, their metadata and validation, concrete `BuildExecutions`, inheritance, graph edges and worked examples. Concepts that are independent of descriptor syntax are introduced in Chapter 2.
 
+### Descriptor version values
+
+The shared `Version` value contains a required string `ReleaseLineVersion`
+(one or more decimal digit groups separated by dots), an optional non-negative
+integer `Revision`, and an optional `QualifierKind` (`snapshot`). Leading zeros
+in release-line components are permitted and preserved: `1.02` and `1.2` are
+distinct strings. Quoted revision numbers are not accepted by the new JSON/YAML
+schema or the legacy version schema maintained in this repository. A source
+control revision in a build record is a separate string-valued concept.
+
+All descriptor JSONDEFS and YAMLDEFS refer to the shared version schema. XMLDEFS
+imports the named `Version` type from `version_1.xsd` for each descriptor
+version field. The local `Version` element remains in the containing descriptor
+namespace; its children belong to the shared version namespace. For example:
+
+```xml
+<Version xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/artifact/1"
+         xmlns:v="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version/1">
+  <v:ReleaseLineVersion>1.02</v:ReleaseLineVersion>
+  <v:Revision>0</v:Revision>
+</Version>
+```
+
+The legacy schemas in the governance repository are not changed by this
+normalization.
+
+### Version requirements
+
+The descriptor model uses two independent optional embedded choices:
+`MinimumSelection` (`Minimum` or `MinimumExpression`) and
+`MaximumSelection` (`Maximum` or `MaximumExpression`). Each choice has at
+most one member, including when a member is explicitly null. Both structured
+members reference the same `VersionBound` type (`Version` and `Inclusive`).
+`MaximumStrict` remains an independent resolution policy.
+
+The portable form, compatible with the transitional native bootstrap, is:
+
+```yaml
+VersionRequirement:
+  Minimum: { Version: "1.2", Inclusive: true }
+  Maximum: { Version: "2.0", Inclusive: false }
+  MaximumStrict: true
+```
+
+The new descriptor schemas additionally allow `MinimumExpression: ">=1.2"`
+and `MaximumExpression: "<2.0"` as alternatives. XML uses named optional
+`xs:group` choices without extra wrapper elements. The exact-version constraint
+and uniqueness of excluded versions are enforced by Builder Core for XSD 1.0.
+
+Existing repositories using historical scalar `Minimum` / `Maximum` values
+must migrate to the structured form before changing descriptor schemas. The
+governance utility `devops/build/modustro/migrate-version-bounds.py` provides
+a check-only mode and an idempotent conversion. Keep the native bootstrap
+version-bound compatibility adapter synchronized when updating repositories.
+Historical descriptor schemas and their legacy scalar syntax remain accepted
+during the transition.
+
 **Structural shape of dependency groups (target model):**
 
 ```yaml
 Dependencies:
   - DependencyKind: modustro
-    ItemsInheritancePolicy: merge_missing_items
+    ItemsInheritancePolicy: merge_items_matching_key_preserve_missing
     Items:
       - GroupId: eu.example
         ArtifactId: example.codegen.tool
         VersionRequirement:
           Exact: 1.1-SNAPSHOT
         Usages:
-          - bind:product_implementation
-          - execute:source_generation:
-              - BuildExecutionId: generate-example
-                Configuration:
-                  Mode: default
+          - BindingUsage: bind:product_implementation
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-example
+                  Configuration:
+                    Mode: default
 ```
 
 `Dependencies` are not synonymously *build tools*. A dependency may provide an API, a runtime component, a compiler-managed processor, a test framework, or an executable build tool; a single dependency can have several usages. `DependencyConstraints` express nonconsuming version constraints under related grouping rules. A tool that supports multiple executable usages declares support for those Modustro-owned contracts separately, rather than defining the contracts itself or requiring consumers to duplicate its coordinates.
@@ -1195,28 +1270,45 @@ Dependencies:
 ### 3.5.1. Usage Items and Their Scalar/Structured Representations
 
 
-**Architectural rule.** The descriptor accepts a list of usages. A usage item can be a simple scalar identifying a non-execution binding contract, or a mapping with one usage-contract identifier as its key and a list of `BuildExecutions` as its value. The concrete extensible schema may permit additional structured usage kinds with their own payload shapes. Executable usages require a collection of execution declarations; a generic constraint such as “every mapping contains BuildExecutions” is not imposed on unrelated future usages.
+**Architectural rule.** The new descriptor accepts a list of nominal structural
+`Usage` choices. Each item selects exactly one named alternative:
+`BindingUsage` carries a scalar identifier of a non-execution binding contract;
+`ExecutableUsage` carries an object with `UsageId` and `BuildExecutions`.
+The identifier is open for CPDiscovery registration; the alternatives are
+structural kinds, not an enum of registered IDs. The JSONDEFS and YAMLDEFS
+declare the choice with `x-algites-defscodegen-choice: true`; XMLDEFS declares
+the same named type with `xs:choice` in the dependencies namespace.
+All new descriptor XSDs reference that type rather than duplicating its shape.
+Provider payload schemas remain independent: Core validates the binding
+identifier or execution list against the registered Usage contract, and the
+tool-specific configuration separately.
 
 ```yaml
 Usages:
-  - bind:develop_implementation
-  - execute:unit_test:
-      - BuildExecutionId: validate-metadata
-        Phase: VERIFY_PREPARATION
-        Skip: false
-        Configuration:
-          TestGroups: [metadata]
-      - BuildExecutionId: unit-tests
-        Configuration:
-          TestGroups: [unit]
+  - BindingUsage: bind:develop_implementation
+  - ExecutableUsage:
+      UsageId: execute:unit_test
+      BuildExecutions:
+        - BuildExecutionId: validate-metadata
+          Phase: VERIFY_PREPARATION
+          Skip: false
+          Configuration:
+            TestGroups: [metadata]
+        - BuildExecutionId: unit-tests
+          Configuration:
+            TestGroups: [unit]
 ```
 
-**YAML note.** Both `bind:develop_implementation` and the mapping key `execute:unit_test:` are valid *unquoted* YAML. A colon inside an unquoted scalar does not create a key/value separator when it is not followed by YAML separation whitespace. The **final** colon in `execute:unit_test:` *does* end the mapping key. Quotation marks are optional, not the preferred style.
+**YAML note.** Usage identifiers such as `bind:develop_implementation` and
+`execute:unit_test` are valid unquoted scalar values. The old bare scalar and
+dynamic mapping-key notation is not the wire representation of the new
+structural descriptor. The historical bootstrap descriptor schema and parser
+remain unchanged until migration to the new Builder.
 
 #### 3.5.1.1. Backward-compatible scalar interpretation
 
 
-**Target compatibility rule.** Legacy scalar usages are accepted as aliases of the corresponding registered `bind:` usage contracts. Canonical normalized metadata must retain both scalar binding usages and structured `execute:` usages. Semantic uniqueness is determined after inheritance and phase-variant expansion; raw YAML array uniqueness alone is insufficient.
+**Target compatibility rule.** Legacy binding identifiers are accepted as aliases inside `BindingUsage` and normalize to the corresponding registered `bind:` contracts. Historical bootstrap descriptors keep their existing bare scalar syntax. Canonical normalized metadata must retain both scalar binding usages and structured `execute:` usages. Semantic uniqueness is determined after inheritance and phase-variant expansion; raw YAML array uniqueness alone is insufficient.
 
 ### 3.5.2. Usage Naming and Binding/Execution Contracts
 
@@ -1377,8 +1469,7 @@ not `src/product/resources` or `src/product/config`.
 
 Usage schemas use HTTPS `$id` and `$x-algites-schema-id` / `$x-algites-schema-version`
 for the new convention; XML uses the corresponding HTTPS namespace. Each new source has
-its adjacent `.meta.yml` with a publication path **without** `/model/`. Historical URN
-schemas in the unrelated `builder/model/*` packages are retained until their own migration.
+its adjacent `.meta.yml` with a publication path **without** `/model/`. The physical source directories of the remaining Builder model definitions now end in `model`; their existing URNs and publication paths remain stable.
 
 The product source-tree resource convention packages each definition root into the
 Java artifact as a classpath root. Thus the runtime catalog uses relative paths
@@ -1450,10 +1541,12 @@ is implied by registering a Usage contract.
 The three core descriptors and their seven transitively referenced helper definitions now have
 **new** XML, YAML and JSON schema representations with version `1` in `core/intf`.
 The historical 17 YAMLDEFS sources in `eu/algites/tool/build/yamldefs/` are **unchanged**,
-and the older `builder/model/{dependency,technology,output,capability,execution,common}`
-sources, including their old URNs, are **unchanged**. These older definitions are not a
-migration destination. As the previous data model is retired, move its remaining concepts to
-`builder/<business-area>/model/` and issue fresh schema identities in a separate revision.
+while the remaining model definitions have been relocated to
+`builder/<business-area>/model/` (including nested business areas). Java and Python
+source packages follow the same convention. Logical schema identities, XML namespaces,
+public URLs and publication sidecars are not changed by a directory move. The
+public Builder model remains owned by `core/intf`; provider-specific validation
+schemas remain with the built-in Usage provider in `core/impl`.
 
 New descriptor schema source locations:
 
@@ -1478,9 +1571,10 @@ Additional new helper schemas are `dependencies`, `version`, `version-requiremen
 `publications`. Each has its own similarly named logical identity, XML/YAML/JSON
 representation and **matching `.meta.yml` publication sidecar**. New descriptor schemas
 reference these new helpers rather than the legacy `algites-*` YAMLDEFS definitions.
-The new `dependencies` helper accepts portable `bind:` scalar and `execute:` structured
-Usages, including the temporary legacy scalar aliases described in §3.5.1.1; the execution
-item is validated against the canonical Usage provider's payload schema. TechnologyKind
+The new `dependencies` helper declares the shared `Usage` choice with
+`BindingUsage` (including the historical scalar aliases in §3.5.1.1) and
+`ExecutableUsage` (containing `UsageId` and `BuildExecutions`). Each payload
+is validated against the registered Usage provider's payload schema. TechnologyKind
 identifiers are extensible strings rather than a closed Java/Python enum. The provider
 registry still performs semantic category validation, beyond what a JSON Schema can express.
 
@@ -1489,8 +1583,10 @@ For JSONDEFS/YAMLDEFS, `$id` is the public HTTPS URL, while
 and version. XML uses a distinct HTTPS `targetNamespace` under
 `https://defs.dev.algites.eu/ns/` with the same logical ID/version in documentation and
 publication metadata; `targetNamespace` is *not* assumed to be the XSD download URL.
-The XSD versions express an XML-specific structural projection (including an explicit
-`<Usage id="execute:...">` representation), not a byte-for-byte JSON mapping. Dynamic
+The XSD versions use the same structural choice: `<Usage>` contains exactly
+one `BindingUsage` or `ExecutableUsage` element. The selected alternative and
+its payload use the dependencies schema namespace when referenced from other
+descriptor schemas. Dynamic
 provider checks, conditional DependencyKind constraints and custom tool Configuration
 validation are runtime responsibilities.
 
@@ -1510,8 +1606,7 @@ before treating these schema revisions as finalized public contracts.
 Schema checks can be repeated offline using
 `python devops/tests/test_schema_conventions.py` from the repository root. The optional
 `MODUSTRO_SCHEMA_BASELINE` environment variable points to the preceding extracted repository
-and additionally asserts byte-for-byte preservation of its legacy YAMLDEFS and
-`builder/model/*` files. The script requires `jsonschema`, `referencing`, `PyYAML` and
+and additionally asserts preservation of the legacy YAMLDEFS paths. The script requires `jsonschema`, `referencing`, `PyYAML` and
 `lxml` in the Python environment; it does not download remote schemas.
 
 The bundled Usage schemas likewise reside under
@@ -1554,7 +1649,7 @@ Do not create a separate plugin loading framework or independent classloader for
 ### 3.5.5. Dependency Identity, Versions, Inheritance and Required Outputs
 
 
-A dependency item continues to specify `DependencyKind` (`modustro`, `java`, `python`), coordinates, version requirement, optional variant, usages, and `RequiredBuildOutputTypes` as appropriate. `ItemsInheritancePolicy` retains membership semantics such as `merge_missing_items` versus `remove_missing_items`. For a surviving same-identity dependency the legacy `Usages` and required output types have merge/union semantics; executable usages require the richer rules in §3.5.7.
+A dependency item continues to specify `DependencyKind` (`modustro`, `java`, `python`), coordinates, version requirement, optional variant, usages, and `RequiredBuildOutputTypes` as appropriate. `ItemsInheritancePolicy` retains membership semantics using the shared `ListMergeStrategy` enum from common/util: `merge_items_matching_key_preserve_missing` versus `merge_items_matching_key_remove_missing`. Legacy Gradle descriptors retain their original `merge_missing_items` and `remove_missing_items` wire codes. For a surviving same-identity dependency the legacy `Usages` and required output types have merge/union semantics; executable usages require the richer rules in §3.5.7.
 
 The same tool may be referenced at one coordinate and run several times with distinct configurations. Duplicate tool **coordinates** are not required to represent multiple invocations. Native resolution of a tool runtime must be isolated from product runtime packaging unless a binding usage explicitly requires both.
 
@@ -1692,21 +1787,25 @@ For a surviving matching execution family, ordinary properties (`Phase`, `Skip`)
 ```yaml
 # ArtifactSet declaration
 Usages:
-  - execute:unit_test:
-      - BuildExecutionId: unit-tests
-        Phase: VERIFY_COMPILATION
-        Configuration:
-          IncludeGroups: [unit]
-          MaxParallelForks: 2
+  - ExecutableUsage:
+      UsageId: execute:unit_test
+      BuildExecutions:
+        - BuildExecutionId: unit-tests
+          Phase: VERIFY_COMPILATION
+          Configuration:
+            IncludeGroups: [unit]
+            MaxParallelForks: 2
 ```
 
 ```yaml
 # Artifact override under the same dependency and usage
 Usages:
-  - execute:unit_test:
-      - BuildExecutionId: unit-tests
-        Phase: VERIFY_PACKAGING
-        Skip: false
+  - ExecutableUsage:
+      UsageId: execute:unit_test
+      BuildExecutions:
+        - BuildExecutionId: unit-tests
+          Phase: VERIFY_PACKAGING
+          Skip: false
 ```
 
 The effective execution is still `unit-tests`, now in `VERIFY_PACKAGING`, with the inherited full configuration.
@@ -1718,19 +1817,23 @@ When one effective family contains variants of `generate-a` in `PREPARE` and `VE
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Skip: true
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Skip: true
 ```
 
 To disable only one variant:
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
-        Skip: true
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
+          Skip: true
 ```
 
 The same rules apply to `Configuration` and the three execution-reference collections. A phase-less `NeedsBuildExecutions: []` clears inherited needs on **all** variants; phase-specific clearing affects only the selected variant.
@@ -1745,22 +1848,26 @@ When the same inheritance layer contains a generic override and phase-specific o
 ```yaml
 # ArtifactSet, usage default PREPARE; Phase is intentionally absent
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        NeedsBuildExecutions: [generate-b]
-        Configuration:
-          InputMode: canonical
-          OutputMode: generated
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          NeedsBuildExecutions: [generate-b]
+          Configuration:
+            InputMode: canonical
+            OutputMode: generated
 ```
 
 ```yaml
 # Artifact, two explicitly named variants
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: PREPARE
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: PREPARE
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
 ```
 
 Both variants inherit `Configuration` and `NeedsBuildExecutions` unless explicitly overridden. There is **no** accidental extra third invocation of the implicit/default phase: the explicit multi-variant declaration refines/expands the inherited logical family.
@@ -1849,13 +1956,15 @@ Omitting `Phase` selects the inherited value or the contract default. A declared
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        NeedsBuildExecutions: [generate-b]
-        MustRunAfterNotSkippedExecutions: [generate-c]
-        PreferRunAfterNotSkippedExecutions: [generate-d]
-        Configuration:
-          Mode: combined
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          NeedsBuildExecutions: [generate-b]
+          MustRunAfterNotSkippedExecutions: [generate-c]
+          PreferRunAfterNotSkippedExecutions: [generate-d]
+          Configuration:
+            Mode: combined
 ```
 
 Here `generate-b` is required; `generate-c` only constrains the order if it would run anyway; `generate-d` merely provides a preference. With `Skip: false` on A and the required B available, omitting C/D from the selected build must not pull them in.
@@ -1920,28 +2029,32 @@ Dependencies:
         VersionRequirement:
           Exact: "1.1-SNAPSHOT"
         Usages:
-          - bind:product_implementation
-          - execute:source_generation:
-              - BuildExecutionId: generate-a
-                NeedsBuildExecutions: [generate-b, generate-c]
-                Configuration:
-                  SomeBuildToolASomethingSpecific1: xxx
-                  SomeBuildToolASomethingSpecific2: yyy
+          - BindingUsage: bind:product_implementation
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-a
+                  NeedsBuildExecutions: [generate-b, generate-c]
+                  Configuration:
+                    SomeBuildToolASomethingSpecific1: xxx
+                    SomeBuildToolASomethingSpecific2: yyy
 
       - GroupId: eu.algites.lib.xxx
         ArtifactId: pub.tool.General_some.build.tool.B
         VersionRequirement:
           Exact: "1.1-SNAPSHOT"
         Usages:
-          - execute:source_generation:
-              - BuildExecutionId: generate-b
-                Configuration:
-                  SomeBuildToolBSomethingSpecific1: aaa
-                  SomeBuildToolBSomethingSpecific2: bbb
-              - BuildExecutionId: generate-c
-                Configuration:
-                  SomeBuildToolBSomethingSpecific1: ppp
-                  SomeBuildToolBSomethingSpecific2: qqq
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-b
+                  Configuration:
+                    SomeBuildToolBSomethingSpecific1: aaa
+                    SomeBuildToolBSomethingSpecific2: bbb
+                - BuildExecutionId: generate-c
+                  Configuration:
+                    SomeBuildToolBSomethingSpecific1: ppp
+                    SomeBuildToolBSomethingSpecific2: qqq
 ```
 
 ```mermaid
@@ -1978,30 +2091,36 @@ This is valid and **not** a repository-global ID collision. The same ID **within
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: PREPARE
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: PREPARE
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
 ```
 
 **Intermediate layer, disable both:**
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Skip: true
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Skip: true
 ```
 
 **Artifact, enable only second:**
 
 ```yaml
 Usages:
-  - execute:source_generation:
-      - BuildExecutionId: generate-a
-        Phase: VERIFY_PREPARATION
-        Skip: false
+  - ExecutableUsage:
+      UsageId: execute:source_generation
+      BuildExecutions:
+        - BuildExecutionId: generate-a
+          Phase: VERIFY_PREPARATION
+          Skip: false
 ```
 
 Effective outcome: `generate-a` in `PREPARE` is explicitly skipped, but `generate-a` in `VERIFY_PREPARATION` is not. All other inherited tool configuration remains unless overridden. Validate all phase-local references, including those inherited by the re-enabled variant.
@@ -2016,14 +2135,16 @@ A third party registers a Modustro Usage contract `execute:custom_schema_check` 
 
 ```yaml
 Usages:
-  - execute:unit_test:
-      - BuildExecutionId: check-generator-metadata
-        Phase: VERIFY_PREPARATION
-        Configuration:
-          TestSuite: metadata-validation
-      - BuildExecutionId: regular-java-unit-tests
-        Configuration:
-          TestSuite: ordinary-unit-tests
+  - ExecutableUsage:
+      UsageId: execute:unit_test
+      BuildExecutions:
+        - BuildExecutionId: check-generator-metadata
+          Phase: VERIFY_PREPARATION
+          Configuration:
+            TestSuite: metadata-validation
+        - BuildExecutionId: regular-java-unit-tests
+          Configuration:
+            TestSuite: ordinary-unit-tests
 ```
 
 The first run uses the same test contract before the current artifact's compilation, provided the tool's own runner/test code is available and it needs no future outputs. The second uses the usage's default phase (`VERIFY_COMPILATION`). `DefaultPhase` is **not** a minimum. If the first test needs freshly compiled classes, it will fail unless the relevant producer requirement was declared and the phase adjusted.
@@ -2033,17 +2154,21 @@ The first run uses the same test contract before the current artifact's compilat
 
 ```yaml
 Usages:
-  - execute:integration_test:
-      - BuildExecutionId: remote-service-smoke-test
-        Phase: VERIFY_RESOLUTION
-        Configuration:
-          EndpointProfile: sandbox
+  - ExecutableUsage:
+      UsageId: execute:integration_test
+      BuildExecutions:
+        - BuildExecutionId: remote-service-smoke-test
+          Phase: VERIFY_RESOLUTION
+          Configuration:
+            EndpointProfile: sandbox
 
-  - execute:unit_test:
-      - BuildExecutionId: python-wheel-unit-tests
-        Phase: VERIFY_PACKAGING
-        Configuration:
-          RunAgainstInstalledDistribution: true
+  - ExecutableUsage:
+      UsageId: execute:unit_test
+      BuildExecutions:
+        - BuildExecutionId: python-wheel-unit-tests
+          Phase: VERIFY_PACKAGING
+          Configuration:
+            RunAgainstInstalledDistribution: true
 ```
 
 This emphasizes that **test classification, phase placement and actual prerequisites are independent**. The names of configuration properties are illustrative: their semantics belong to the relevant test-runner schema.
@@ -2063,10 +2188,12 @@ Dependencies:
     Items:
       - ArtifactId: example.multi-language-defs-generator
         Usages:
-          - execute:source_generation:
-              - BuildExecutionId: definitions-to-sources
-                Configuration:
-                  InputDirectory: src/product/yamldefs
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: definitions-to-sources
+                  Configuration:
+                    InputDirectory: src/product/yamldefs
 ```
 
 The tool receives `TechnologyKindIds: [java, python]` and may produce both `java.gen` and `python.gen`. A Java/Python dependency expander must not clone the one `BuildExecutionId` simply because it resolved two downstream native build targets.
@@ -2209,16 +2336,18 @@ Dependencies:
     Items:
       - ArtifactId: example.some-tool
         Usages:
-          - bind:product_implementation
-          - execute:source_generation:
-              - BuildExecutionId: generate-a
-                Phase: PREPARE
-                Skip: false
-                NeedsBuildExecutions: [generate-b]
-                MustRunAfterNotSkippedExecutions: [generate-c]
-                PreferRunAfterNotSkippedExecutions: [generate-d]
-                Configuration:
-                  OutputLanguage: java
+          - BindingUsage: bind:product_implementation
+          - ExecutableUsage:
+              UsageId: execute:source_generation
+              BuildExecutions:
+                - BuildExecutionId: generate-a
+                  Phase: PREPARE
+                  Skip: false
+                  NeedsBuildExecutions: [generate-b]
+                  MustRunAfterNotSkippedExecutions: [generate-c]
+                  PreferRunAfterNotSkippedExecutions: [generate-d]
+                  Configuration:
+                    OutputLanguage: java
 ```
 
 All referenced `generate-b`/`generate-c`/`generate-d` executions must be **defined in the same effective scope and phase**; `generate-b` must not be explicitly skipped if `generate-a` executes. The relevant usage contract's schema defines what `OutputLanguage` means and whether it is valid. Inheritance may override any common property and may define multiple phase variants with the same ID.
@@ -2311,7 +2440,7 @@ Keep current Java TestNG `check` behavior and Python opt-in runner working until
 Tests for the new model should cover at least:
 
 1. Legacy simple usages remain parseable and normalize to their new registered binding contract identities without semantic regression.
-2. Unquoted YAML `execute:unit_test:` mapping keys parse correctly; incorrect payload shapes fail with schema paths.
+2. Named `ExecutableUsage` alternatives with unquoted `UsageId: execute:unit_test` parse correctly; incorrect payload shapes and multiple alternatives fail with schema paths.
 3. New usage IDs register using externally supplied schemas and discover a matching provider without requiring a hardcoded enum constant.
 4. A dependency can have both a binding usage and an executable usage; neither accidentally changes the other's runtime closure.
 5. A tool declared once can contain two distinct executions with different configs; a tool may support more than one usage category.
@@ -2487,10 +2616,10 @@ The following paths supplied implementation evidence for the **Current implement
 |---|---|---|
 | `pub.pltf.Modustro` | `platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/catalog/AIcBuiltinTechnologyKindDefinitions.java` | Six distinct built-in capability IDs and eight output kinds (including virtual Python distribution) |
 | `pub.pltf.Modustro` | `platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/capability/AIcBuiltinCapabilityDemandPlanner.java` | Existing prerequisite graph hardcodes documentation generation's source/dependency prerequisites |
-| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/AInDependencyUsage.java` | Closed legacy ten-value enum |
+| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/dependency/model/AInDependencyUsage.java` | Closed legacy ten-value enum |
 | `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-dependencies_1.yamldef.schema.json` | Current simple `Usages` array schema |
-| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/dependency/AIcDependencyDefinition.java` | Currently stores usages as an enum set |
-| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/build/AInGradleBuildPhase.java` | Current six-phase Gradle task enum in Core Intf |
+| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/dependency/model/AIcDependencyDefinition.java` | Currently stores usages as an enum set |
+| `pub.pltf.Modustro` | `platform/builder/core/intf/src/product/java/eu/algites/pltf/modustro/builder/build/model/AInGradleBuildPhase.java` | Current six-phase Gradle task enum in Core Intf |
 | `pub.gov.Algites` | `gradle/tool/repository/modustro-root-build.gradle.kts` | Native dependency usage mappings, Java TestNG, Python pytest preview, build output wiring |
 | `pub.gov.Algites` | `gradle/tool/repository/modustro-build-phase-tasks.gradle.kts` | Current six phase aggregation tasks |
 | `pub.gov.Algites` | `gradle/tool/repository/modustro-phase-controller.sh` | Six separate ordered Gradle invocations and cross-domain barriers |

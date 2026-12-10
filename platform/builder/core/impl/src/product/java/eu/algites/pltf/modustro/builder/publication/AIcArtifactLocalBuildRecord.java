@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayloadFile;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayloadFile;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;

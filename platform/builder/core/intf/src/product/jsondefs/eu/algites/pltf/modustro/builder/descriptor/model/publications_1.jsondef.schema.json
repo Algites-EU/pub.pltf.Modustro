@@ -459,7 +459,10 @@
           "default": false
         },
         "PublicationEndpoints": {
-          "$ref": "#/$defs/PublicationEndpoints"
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublicationEndpoint"
+          }
         },
         "OutputPublicationFinalizationActions": {
           "type": "array",
@@ -496,10 +499,7 @@
           ]
         },
         "TechnologyKind": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[a-z][a-z0-9_-]*$",
-          "description": "Extensible TechnologyKind, resolved through the registered technology definitions."
+          "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind_1.jsondef.schema.json"
         },
         "Snapshot": {
           "$ref": "#/$defs/PublicationStabilityConfiguration"
@@ -528,7 +528,10 @@
       "$ref": "#/$defs/NestedGradleSettingsBuildPolicy"
     },
     "OutputPublications": {
-      "$ref": "#/$defs/OutputPublications"
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/OutputPublicationsDeclaration"
+      }
     },
     "ArtifactPublicationFinalizationActions": {
       "$ref": "#/$defs/ArtifactPublicationFinalizationActions"

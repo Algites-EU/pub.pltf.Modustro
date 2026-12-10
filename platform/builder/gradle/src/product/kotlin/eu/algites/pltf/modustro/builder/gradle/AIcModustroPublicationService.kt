@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.gradle
 
 import eu.algites.pltf.modustro.builder.catalog.AIcBuiltinAdapterCatalog
-import eu.algites.pltf.modustro.builder.model.publication.*
+import eu.algites.pltf.modustro.builder.publication.model.*
 import eu.algites.pltf.modustro.builder.publication.*
 import groovy.json.JsonOutput
 import java.nio.file.Files

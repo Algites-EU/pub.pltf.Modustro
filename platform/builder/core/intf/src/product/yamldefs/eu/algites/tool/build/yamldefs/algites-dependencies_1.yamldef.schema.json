@@ -291,6 +291,31 @@
             "DependencyKind",
             "Items"
           ]
+        },
+        {
+          "properties": {
+            "DependencyKind": {
+              "const": "techenv"
+            },
+            "ItemsInheritancePolicy": {
+              "type": "string",
+              "enum": [
+                "merge_missing_items",
+                "remove_missing_items"
+              ],
+              "default": "merge_missing_items"
+            },
+            "Items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TechnologyEnvironmentDependencyItem"
+              }
+            }
+          },
+          "required": [
+            "DependencyKind",
+            "Items"
+          ]
         }
       ]
     },
@@ -385,6 +410,43 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/DependencyConstraintGroup"
+      }
+    },
+    "TechnologyEnvironmentDependencyItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ArtifactId",
+        "Usages"
+      ],
+      "properties": {
+        "ArtifactId": {
+          "const": "techenv:java:kotlin_compilation"
+        },
+        "Usages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": "techenv:java:kotlin_compilation"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "TechnologyEnvironmentUsage"
+                ],
+                "properties": {
+                  "TechnologyEnvironmentUsage": {
+                    "const": "techenv:java:kotlin_compilation"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
       }
     }
   }

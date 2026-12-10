@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationFinalizationActionResult;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationFinalizationActionResult;
 
 /** Executes exactly one artifact-publication finalization attempt. */
 public interface AIiArtifactPublicationFinalizationActionAdapter {

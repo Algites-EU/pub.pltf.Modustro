@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.usage;
 
-import eu.algites.pltf.modustro.builder.model.schema.AInSchemaDataFormat;
+import eu.algites.pltf.modustro.builder.schema.model.AInSchemaDataFormat;
 import java.io.InputStream;
 import java.util.Map;
 import java.util.Objects;

@@ -1,81 +1,31 @@
-<?xml version='1.0' encoding='utf-8'?>
-<xs:schema xmlns:security="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/artifact/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/artifact/1" elementFormDefault="qualified">
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:inheritance="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd" xmlns:security="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.xsd" xmlns:version="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version/1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/artifact/1" xmlns:deps="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/dependencies/1" xmlns:versionreq="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" xmlns:tech="urn:algites:modustro:builder:model:technology-kinds:1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/artifact/1" elementFormDefault="qualified">
+  <xs:import namespace="urn:algites:modustro:builder:model:technology-kinds:1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.xsd"/>
+  <xs:import namespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version/1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/descriptor/version_1.xsd"/>
+  <xs:import namespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/descriptor/version-requirement_1.xsd"/>
+  <xs:import namespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/dependencies/1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/descriptor/dependencies_1.xsd"/>
+  <xs:import namespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd"/>
   <xs:import namespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.xsd" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/security/credentials/core/credential-profiles_1.xsd"/>
   <xs:annotation>
     <xs:documentation>Modustro Builder descriptor artifact, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.artifact.</xs:documentation>
-  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.artifact</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
+    <xs:appinfo>
+      <SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.artifact</SchemaIdentifier>
+      <SchemaVersion>1</SchemaVersion>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:group name="TechnologyKindsSelection">
+    <xs:choice>
+      <xs:element name="TechnologyKinds" type="tech:TechnologyKinds"/>
+      <xs:element name="TechnologyKindIds" type="tech:TechnologyKindIds"/>
+    </xs:choice>
+  </xs:group>
   <xs:element name="ArtifactDescriptor">
     <xs:complexType>
       <xs:all>
         <xs:element name="Artifact">
           <xs:complexType>
-            <xs:all>
-              <xs:element name="TechnologyKinds">
-                <xs:complexType>
-                  <xs:all>
-                    <xs:element name="ItemsInheritancePolicy" minOccurs="0">
-                      <xs:simpleType>
-                        <xs:restriction base="xs:string">
-                          <xs:enumeration value="merge_missing_items"/>
-                          <xs:enumeration value="remove_missing_items"/>
-                        </xs:restriction>
-                      </xs:simpleType>
-                    </xs:element>
-                    <xs:element name="Items">
-                      <xs:complexType>
-                        <xs:sequence>
-                          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
-                            <xs:complexType>
-                              <xs:all>
-                                <xs:element name="TechnologyKind">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string">
-                                      <xs:minLength value="1"/>
-                                    </xs:restriction>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="BuildOutputTypes" minOccurs="0">
-                                  <xs:complexType>
-                                    <xs:all>
-                                      <xs:element name="ItemsInheritancePolicy" minOccurs="0">
-                                        <xs:simpleType>
-                                          <xs:restriction base="xs:string">
-                                            <xs:enumeration value="merge_missing_items"/>
-                                            <xs:enumeration value="remove_missing_items"/>
-                                          </xs:restriction>
-                                        </xs:simpleType>
-                                      </xs:element>
-                                      <xs:element name="Items">
-                                        <xs:complexType>
-                                          <xs:sequence>
-                                            <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
-                                              <xs:complexType>
-                                                <xs:all>
-                                                  <xs:element name="BuildOutputType">
-                                                    <xs:simpleType>
-                                                      <xs:restriction base="xs:string">
-                                                        <xs:minLength value="1"/>
-                                                      </xs:restriction>
-                                                    </xs:simpleType>
-                                                  </xs:element>
-                                                </xs:all>
-                                              </xs:complexType>
-                                            </xs:element>
-                                          </xs:sequence>
-                                        </xs:complexType>
-                                      </xs:element>
-                                    </xs:all>
-                                  </xs:complexType>
-                                </xs:element>
-                              </xs:all>
-                            </xs:complexType>
-                          </xs:element>
-                        </xs:sequence>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:all>
-                </xs:complexType>
-              </xs:element>
+            <xs:sequence>
+              <xs:group ref="TechnologyKindsSelection" minOccurs="1"/>
               <xs:element name="Name" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -84,25 +34,7 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="Description" minOccurs="0" type="xs:string"/>
-              <xs:element name="Version" minOccurs="0">
-                <xs:complexType>
-                  <xs:all>
-                    <xs:element name="ReleaseLineVersion">
-                      <xs:simpleType>
-                        <xs:restriction base="xs:string"/>
-                      </xs:simpleType>
-                    </xs:element>
-                    <xs:element name="Revision" minOccurs="0" type="xs:anyType"/>
-                    <xs:element name="QualifierKind" minOccurs="0">
-                      <xs:simpleType>
-                        <xs:restriction base="xs:string">
-                          <xs:enumeration value="snapshot"/>
-                        </xs:restriction>
-                      </xs:simpleType>
-                    </xs:element>
-                  </xs:all>
-                </xs:complexType>
-              </xs:element>
+              <xs:element name="Version" minOccurs="0" type="version:Version"/>
               <xs:element name="VariantId" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string"/>
@@ -207,7 +139,7 @@
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
-            </xs:all>
+            </xs:sequence>
           </xs:complexType>
         </xs:element>
         <xs:element name="GroupId" minOccurs="0">
@@ -217,25 +149,7 @@
             </xs:restriction>
           </xs:simpleType>
         </xs:element>
-        <xs:element name="Version" minOccurs="0">
-          <xs:complexType>
-            <xs:all>
-              <xs:element name="ReleaseLineVersion">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string"/>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Revision" minOccurs="0" type="xs:anyType"/>
-              <xs:element name="QualifierKind" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:enumeration value="snapshot"/>
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-            </xs:all>
-          </xs:complexType>
-        </xs:element>
+        <xs:element name="Version" minOccurs="0" type="version:Version"/>
         <xs:element ref="security:CredentialProfiles" minOccurs="0"/>
         <xs:element name="Dependencies" minOccurs="0">
           <xs:complexType>
@@ -244,7 +158,7 @@
                 <xs:complexType>
                   <xs:sequence>
                     <xs:element name="DependencyKind" type="xs:string"/>
-                    <xs:element name="ItemsInheritancePolicy" type="xs:string" minOccurs="0"/>
+                    <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0"/>
                     <xs:element name="Items">
                       <xs:complexType>
                         <xs:sequence>
@@ -254,57 +168,11 @@
                                 <xs:element name="GroupId" type="xs:string" minOccurs="0"/>
                                 <xs:element name="ArtifactId" type="xs:string"/>
                                 <xs:element name="VariantId" type="xs:string" minOccurs="0"/>
-                                <xs:element name="VersionRequirement" type="xs:anyType" minOccurs="0"/>
+                                <xs:element name="VersionRequirement" type="versionreq:VersionRequirement" minOccurs="0" nillable="true"/>
                                 <xs:element name="Usages" minOccurs="0">
                                   <xs:complexType>
                                     <xs:sequence>
-                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded">
-                                        <xs:annotation>
-                                          <xs:documentation>Usage @id is a registered bind: or execute: identifier; executable Usages contain BuildExecution entries.</xs:documentation>
-                                        </xs:annotation>
-                                        <xs:complexType>
-                                          <xs:sequence>
-                                            <xs:element name="BuildExecution" minOccurs="0" maxOccurs="unbounded">
-                                              <xs:complexType>
-                                                <xs:all>
-                                                  <xs:element name="BuildExecutionId" type="xs:string"/>
-                                                  <xs:element name="Phase" type="xs:string" minOccurs="0"/>
-                                                  <xs:element name="Skip" type="xs:boolean" minOccurs="0"/>
-                                                  <xs:element name="Configuration" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="NeedsBuildExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="MustRunAfterNotSkippedExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="PreferRunAfterNotSkippedExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                </xs:all>
-                                              </xs:complexType>
-                                            </xs:element>
-                                          </xs:sequence>
-                                          <xs:attribute name="id" type="xs:string" use="required"/>
-                                        </xs:complexType>
-                                      </xs:element>
+                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded" type="deps:Usage"/>
                                     </xs:sequence>
                                   </xs:complexType>
                                 </xs:element>
@@ -334,7 +202,7 @@
                 <xs:complexType>
                   <xs:sequence>
                     <xs:element name="DependencyKind" type="xs:string"/>
-                    <xs:element name="ItemsInheritancePolicy" type="xs:string" minOccurs="0"/>
+                    <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0"/>
                     <xs:element name="Items">
                       <xs:complexType>
                         <xs:sequence>
@@ -344,57 +212,11 @@
                                 <xs:element name="GroupId" type="xs:string" minOccurs="0"/>
                                 <xs:element name="ArtifactId" type="xs:string"/>
                                 <xs:element name="VariantId" type="xs:string" minOccurs="0"/>
-                                <xs:element name="VersionRequirement" type="xs:anyType" minOccurs="0"/>
+                                <xs:element name="VersionRequirement" type="versionreq:VersionRequirement" minOccurs="0" nillable="true"/>
                                 <xs:element name="Usages" minOccurs="0">
                                   <xs:complexType>
                                     <xs:sequence>
-                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded">
-                                        <xs:annotation>
-                                          <xs:documentation>Usage @id is a registered bind: or execute: identifier; executable Usages contain BuildExecution entries.</xs:documentation>
-                                        </xs:annotation>
-                                        <xs:complexType>
-                                          <xs:sequence>
-                                            <xs:element name="BuildExecution" minOccurs="0" maxOccurs="unbounded">
-                                              <xs:complexType>
-                                                <xs:all>
-                                                  <xs:element name="BuildExecutionId" type="xs:string"/>
-                                                  <xs:element name="Phase" type="xs:string" minOccurs="0"/>
-                                                  <xs:element name="Skip" type="xs:boolean" minOccurs="0"/>
-                                                  <xs:element name="Configuration" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="NeedsBuildExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="MustRunAfterNotSkippedExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                  <xs:element name="PreferRunAfterNotSkippedExecutions" minOccurs="0">
-                                                    <xs:complexType>
-                                                      <xs:sequence>
-                                                        <xs:element name="BuildExecutionId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                                                      </xs:sequence>
-                                                    </xs:complexType>
-                                                  </xs:element>
-                                                </xs:all>
-                                              </xs:complexType>
-                                            </xs:element>
-                                          </xs:sequence>
-                                          <xs:attribute name="id" type="xs:string" use="required"/>
-                                        </xs:complexType>
-                                      </xs:element>
+                                      <xs:element name="Usage" minOccurs="1" maxOccurs="unbounded" type="deps:Usage"/>
                                     </xs:sequence>
                                   </xs:complexType>
                                 </xs:element>
@@ -542,299 +364,299 @@
                                                         <xs:element name="PublicationFinalizationAction" minOccurs="0" maxOccurs="unbounded">
                                                           <xs:complexType>
                                                             <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="PublicationFinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
+                                                              <xs:element name="Id">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                              <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="Configuration" minOccurs="0">
+                                                                <xs:complexType>
+                                                                  <xs:sequence>
+                                                                    <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                  </xs:sequence>
+                                                                </xs:complexType>
+                                                              </xs:element>
+                                                              <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                              <xs:element name="PublicationFinalizationActionAdapter" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="FinalizationActions" minOccurs="0">
+                                                                <xs:complexType>
+                                                                  <xs:sequence>
+                                                                    <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                      <xs:complexType>
+                                                                        <xs:all>
+                                                                          <xs:element name="Id">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                          <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="Configuration" minOccurs="0">
+                                                                            <xs:complexType>
+                                                                              <xs:sequence>
+                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                              </xs:sequence>
+                                                                            </xs:complexType>
+                                                                          </xs:element>
+                                                                          <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                          <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="FinalizationActions" minOccurs="0">
+                                                                            <xs:complexType>
+                                                                              <xs:sequence>
+                                                                                <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                  <xs:complexType>
+                                                                                    <xs:all>
+                                                                                      <xs:element name="Id">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                      <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="Configuration" minOccurs="0">
+                                                                                        <xs:complexType>
+                                                                                          <xs:sequence>
+                                                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                          </xs:sequence>
+                                                                                        </xs:complexType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                      <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                        <xs:complexType>
+                                                                                          <xs:sequence>
+                                                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                              <xs:complexType>
+                                                                                                <xs:all>
+                                                                                                  <xs:element name="Id">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                  <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="Configuration" minOccurs="0">
+                                                                                                    <xs:complexType>
+                                                                                                      <xs:sequence>
+                                                                                                        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                      </xs:sequence>
+                                                                                                    </xs:complexType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                  <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                    <xs:complexType>
+                                                                                                      <xs:sequence>
+                                                                                                        <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                          <xs:complexType>
+                                                                                                            <xs:all>
+                                                                                                              <xs:element name="Id">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                              <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="Configuration" minOccurs="0">
+                                                                                                                <xs:complexType>
+                                                                                                                  <xs:sequence>
+                                                                                                                    <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                  </xs:sequence>
+                                                                                                                </xs:complexType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                              <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                                <xs:complexType>
+                                                                                                                  <xs:sequence>
+                                                                                                                    <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                                      <xs:complexType>
+                                                                                                                        <xs:all>
+                                                                                                                          <xs:element name="Id">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                                          <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="Configuration" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                                          <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                                                  <xs:complexType>
+                                                                                                                                    <xs:sequence>
+                                                                                                                                      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                                    </xs:sequence>
+                                                                                                                                  </xs:complexType>
+                                                                                                                                </xs:element>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                        </xs:all>
+                                                                                                                      </xs:complexType>
+                                                                                                                    </xs:element>
+                                                                                                                  </xs:sequence>
+                                                                                                                </xs:complexType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string">
+                                                                                                                    <xs:enumeration value="fail_build_on_failure"/>
+                                                                                                                    <xs:enumeration value="propagate_failure"/>
+                                                                                                                    <xs:enumeration value="ignore_failure"/>
+                                                                                                                  </xs:restriction>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                            </xs:all>
+                                                                                                          </xs:complexType>
+                                                                                                        </xs:element>
+                                                                                                      </xs:sequence>
+                                                                                                    </xs:complexType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string">
+                                                                                                        <xs:enumeration value="fail_build_on_failure"/>
+                                                                                                        <xs:enumeration value="propagate_failure"/>
+                                                                                                        <xs:enumeration value="ignore_failure"/>
+                                                                                                      </xs:restriction>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                </xs:all>
+                                                                                              </xs:complexType>
+                                                                                            </xs:element>
+                                                                                          </xs:sequence>
+                                                                                        </xs:complexType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string">
+                                                                                            <xs:enumeration value="fail_build_on_failure"/>
+                                                                                            <xs:enumeration value="propagate_failure"/>
+                                                                                            <xs:enumeration value="ignore_failure"/>
+                                                                                          </xs:restriction>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                    </xs:all>
+                                                                                  </xs:complexType>
+                                                                                </xs:element>
+                                                                              </xs:sequence>
+                                                                            </xs:complexType>
+                                                                          </xs:element>
+                                                                          <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string">
+                                                                                <xs:enumeration value="fail_build_on_failure"/>
+                                                                                <xs:enumeration value="propagate_failure"/>
+                                                                                <xs:enumeration value="ignore_failure"/>
+                                                                              </xs:restriction>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                        </xs:all>
+                                                                      </xs:complexType>
+                                                                    </xs:element>
+                                                                  </xs:sequence>
+                                                                </xs:complexType>
+                                                              </xs:element>
+                                                              <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string">
+                                                                    <xs:enumeration value="fail_build_on_failure"/>
+                                                                    <xs:enumeration value="propagate_failure"/>
+                                                                    <xs:enumeration value="ignore_failure"/>
+                                                                  </xs:restriction>
+                                                                </xs:simpleType>
+                                                              </xs:element>
                                                             </xs:all>
                                                           </xs:complexType>
                                                         </xs:element>
@@ -983,299 +805,299 @@
                                                         <xs:element name="PublicationFinalizationAction" minOccurs="0" maxOccurs="unbounded">
                                                           <xs:complexType>
                                                             <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="PublicationFinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:all>
-                                                            <xs:element name="Id">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="Configuration" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
-                                                            <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
-                                                            <xs:element name="FinalizationActionAdapter" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="TargetPublicationEndpointId" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string"/>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            <xs:element name="FinalizationActions" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:complexType>
-                                                            <xs:sequence>
-                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
-                                                            </xs:all>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            </xs:sequence>
-                                                            </xs:complexType>
-                                                            </xs:element>
-                                                            <xs:element name="ExecutionFailurePolicy" minOccurs="0">
-                                                            <xs:simpleType>
-                                                            <xs:restriction base="xs:string">
-                                                            <xs:enumeration value="fail_build_on_failure"/>
-                                                            <xs:enumeration value="propagate_failure"/>
-                                                            <xs:enumeration value="ignore_failure"/>
-                                                            </xs:restriction>
-                                                            </xs:simpleType>
-                                                            </xs:element>
+                                                              <xs:element name="Id">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                              <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="Configuration" minOccurs="0">
+                                                                <xs:complexType>
+                                                                  <xs:sequence>
+                                                                    <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                  </xs:sequence>
+                                                                </xs:complexType>
+                                                              </xs:element>
+                                                              <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                              <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                              <xs:element name="PublicationFinalizationActionAdapter" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string"/>
+                                                                </xs:simpleType>
+                                                              </xs:element>
+                                                              <xs:element name="FinalizationActions" minOccurs="0">
+                                                                <xs:complexType>
+                                                                  <xs:sequence>
+                                                                    <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                      <xs:complexType>
+                                                                        <xs:all>
+                                                                          <xs:element name="Id">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                          <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="Configuration" minOccurs="0">
+                                                                            <xs:complexType>
+                                                                              <xs:sequence>
+                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                              </xs:sequence>
+                                                                            </xs:complexType>
+                                                                          </xs:element>
+                                                                          <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                          <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                          <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string"/>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                          <xs:element name="FinalizationActions" minOccurs="0">
+                                                                            <xs:complexType>
+                                                                              <xs:sequence>
+                                                                                <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                  <xs:complexType>
+                                                                                    <xs:all>
+                                                                                      <xs:element name="Id">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                      <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="Configuration" minOccurs="0">
+                                                                                        <xs:complexType>
+                                                                                          <xs:sequence>
+                                                                                            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                          </xs:sequence>
+                                                                                        </xs:complexType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                      <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                      <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string"/>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                        <xs:complexType>
+                                                                                          <xs:sequence>
+                                                                                            <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                              <xs:complexType>
+                                                                                                <xs:all>
+                                                                                                  <xs:element name="Id">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                  <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="Configuration" minOccurs="0">
+                                                                                                    <xs:complexType>
+                                                                                                      <xs:sequence>
+                                                                                                        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                      </xs:sequence>
+                                                                                                    </xs:complexType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                  <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                  <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string"/>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                    <xs:complexType>
+                                                                                                      <xs:sequence>
+                                                                                                        <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                          <xs:complexType>
+                                                                                                            <xs:all>
+                                                                                                              <xs:element name="Id">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                              <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="Configuration" minOccurs="0">
+                                                                                                                <xs:complexType>
+                                                                                                                  <xs:sequence>
+                                                                                                                    <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                  </xs:sequence>
+                                                                                                                </xs:complexType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                              <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                              <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string"/>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                                <xs:complexType>
+                                                                                                                  <xs:sequence>
+                                                                                                                    <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                                      <xs:complexType>
+                                                                                                                        <xs:all>
+                                                                                                                          <xs:element name="Id">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="ExecutionEnabled" minOccurs="0" type="xs:boolean"/>
+                                                                                                                          <xs:element name="ExecutionOrder" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="Configuration" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="RetryCount" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="WaitForNextAttemptMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="AttemptTimeoutMillis" minOccurs="0" type="xs:integer"/>
+                                                                                                                          <xs:element name="ShowProgressIfPossible" minOccurs="0" type="xs:boolean"/>
+                                                                                                                          <xs:element name="FinalizationActionAdapter" minOccurs="0">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="TargetPublicationEndpointId" minOccurs="0">
+                                                                                                                            <xs:simpleType>
+                                                                                                                              <xs:restriction base="xs:string"/>
+                                                                                                                            </xs:simpleType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="FinalizationActions" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:element name="FinalizationAction" minOccurs="0" maxOccurs="unbounded">
+                                                                                                                                  <xs:complexType>
+                                                                                                                                    <xs:sequence>
+                                                                                                                                      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                                    </xs:sequence>
+                                                                                                                                  </xs:complexType>
+                                                                                                                                </xs:element>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                          <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                                            <xs:complexType>
+                                                                                                                              <xs:sequence>
+                                                                                                                                <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+                                                                                                                              </xs:sequence>
+                                                                                                                            </xs:complexType>
+                                                                                                                          </xs:element>
+                                                                                                                        </xs:all>
+                                                                                                                      </xs:complexType>
+                                                                                                                    </xs:element>
+                                                                                                                  </xs:sequence>
+                                                                                                                </xs:complexType>
+                                                                                                              </xs:element>
+                                                                                                              <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                                <xs:simpleType>
+                                                                                                                  <xs:restriction base="xs:string">
+                                                                                                                    <xs:enumeration value="fail_build_on_failure"/>
+                                                                                                                    <xs:enumeration value="propagate_failure"/>
+                                                                                                                    <xs:enumeration value="ignore_failure"/>
+                                                                                                                  </xs:restriction>
+                                                                                                                </xs:simpleType>
+                                                                                                              </xs:element>
+                                                                                                            </xs:all>
+                                                                                                          </xs:complexType>
+                                                                                                        </xs:element>
+                                                                                                      </xs:sequence>
+                                                                                                    </xs:complexType>
+                                                                                                  </xs:element>
+                                                                                                  <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                                    <xs:simpleType>
+                                                                                                      <xs:restriction base="xs:string">
+                                                                                                        <xs:enumeration value="fail_build_on_failure"/>
+                                                                                                        <xs:enumeration value="propagate_failure"/>
+                                                                                                        <xs:enumeration value="ignore_failure"/>
+                                                                                                      </xs:restriction>
+                                                                                                    </xs:simpleType>
+                                                                                                  </xs:element>
+                                                                                                </xs:all>
+                                                                                              </xs:complexType>
+                                                                                            </xs:element>
+                                                                                          </xs:sequence>
+                                                                                        </xs:complexType>
+                                                                                      </xs:element>
+                                                                                      <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                                        <xs:simpleType>
+                                                                                          <xs:restriction base="xs:string">
+                                                                                            <xs:enumeration value="fail_build_on_failure"/>
+                                                                                            <xs:enumeration value="propagate_failure"/>
+                                                                                            <xs:enumeration value="ignore_failure"/>
+                                                                                          </xs:restriction>
+                                                                                        </xs:simpleType>
+                                                                                      </xs:element>
+                                                                                    </xs:all>
+                                                                                  </xs:complexType>
+                                                                                </xs:element>
+                                                                              </xs:sequence>
+                                                                            </xs:complexType>
+                                                                          </xs:element>
+                                                                          <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                            <xs:simpleType>
+                                                                              <xs:restriction base="xs:string">
+                                                                                <xs:enumeration value="fail_build_on_failure"/>
+                                                                                <xs:enumeration value="propagate_failure"/>
+                                                                                <xs:enumeration value="ignore_failure"/>
+                                                                              </xs:restriction>
+                                                                            </xs:simpleType>
+                                                                          </xs:element>
+                                                                        </xs:all>
+                                                                      </xs:complexType>
+                                                                    </xs:element>
+                                                                  </xs:sequence>
+                                                                </xs:complexType>
+                                                              </xs:element>
+                                                              <xs:element name="ExecutionFailurePolicy" minOccurs="0">
+                                                                <xs:simpleType>
+                                                                  <xs:restriction base="xs:string">
+                                                                    <xs:enumeration value="fail_build_on_failure"/>
+                                                                    <xs:enumeration value="propagate_failure"/>
+                                                                    <xs:enumeration value="ignore_failure"/>
+                                                                  </xs:restriction>
+                                                                </xs:simpleType>
+                                                              </xs:element>
                                                             </xs:all>
                                                           </xs:complexType>
                                                         </xs:element>

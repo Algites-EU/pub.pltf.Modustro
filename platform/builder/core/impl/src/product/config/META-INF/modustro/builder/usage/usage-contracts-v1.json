@@ -279,6 +279,24 @@
           "resource": "eu/algites/pltf/modustro/builder/usage/model/configuration-object_1.xsd"
         }
       }
+    },
+    {
+      "usageId": "techenv:java:kotlin_compilation",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
     }
   ]
 }

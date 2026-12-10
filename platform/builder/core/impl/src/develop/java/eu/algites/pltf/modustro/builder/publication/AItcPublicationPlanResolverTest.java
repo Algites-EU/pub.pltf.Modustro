@@ -1,11 +1,11 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationStabilityConfiguration;
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationInvocationOverride;
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationStability;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationStabilityConfiguration;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationInvocationOverride;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationStability;
 import java.net.URI;
 import java.util.List;
 import org.testng.Assert;

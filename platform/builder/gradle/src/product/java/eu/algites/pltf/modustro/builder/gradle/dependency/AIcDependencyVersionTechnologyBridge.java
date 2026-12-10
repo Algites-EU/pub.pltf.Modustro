@@ -9,10 +9,10 @@ import eu.algites.lib.common.version.scheme.conversion.impl.algites2pep440.v1.AI
 import eu.algites.lib.common.version.scheme.impl.gradle.AIcGradleVersionScheme;
 import eu.algites.lib.common.version.scheme.impl.pep440.AIcPep440VersionScheme;
 import eu.algites.pltf.modustro.builder.model.AIxModelValidationException;
-import eu.algites.pltf.modustro.builder.model.dependency.AIcDependencyIdentity;
-import eu.algites.pltf.modustro.builder.model.dependency.AIcVersionRequirement;
-import eu.algites.pltf.modustro.builder.model.dependency.resolution.AIcDependencyResolutionDiagnostic;
-import eu.algites.pltf.modustro.builder.model.dependency.resolution.AInDependencyResolutionDiagnosticSeverity;
+import eu.algites.pltf.modustro.builder.dependency.model.AIcDependencyIdentity;
+import eu.algites.pltf.modustro.builder.dependency.model.AIcVersionRequirement;
+import eu.algites.pltf.modustro.builder.dependency.resolution.model.AIcDependencyResolutionDiagnostic;
+import eu.algites.pltf.modustro.builder.dependency.resolution.model.AInDependencyResolutionDiagnosticSeverity;
 import java.util.LinkedHashSet;
 import java.util.List;
 
@@ -88,13 +88,13 @@ public final class AIcDependencyVersionTechnologyBridge {
                 locRequirement.exactVersionText(),
                 locRequirement.minimum() == null
                     ? null
-                    : new eu.algites.pltf.modustro.builder.model.dependency.AIcVersionBound(
+                    : new eu.algites.pltf.modustro.builder.dependency.model.AIcVersionBound(
                         locRequirement.minimum().versionText(),
                         locRequirement.minimum().inclusive()
                     ),
                 locRequirement.maximum() == null
                     ? null
-                    : new eu.algites.pltf.modustro.builder.model.dependency.AIcVersionBound(
+                    : new eu.algites.pltf.modustro.builder.dependency.model.AIcVersionBound(
                         locRequirement.maximum().versionText(),
                         locRequirement.maximum().inclusive()
                     ),
@@ -111,7 +111,7 @@ public final class AIcDependencyVersionTechnologyBridge {
     }
 
     private static AIcVersionBound commonBound(
-        eu.algites.pltf.modustro.builder.model.dependency.AIcVersionBound aBound
+        eu.algites.pltf.modustro.builder.dependency.model.AIcVersionBound aBound
     ) {
         if (aBound == null) {
             return null;
@@ -122,7 +122,7 @@ public final class AIcDependencyVersionTechnologyBridge {
     private static AIcVersionBound nativeBound(
         String aDependencyKind,
         String aTechnologyKind,
-        eu.algites.pltf.modustro.builder.model.dependency.AIcVersionBound aBound
+        eu.algites.pltf.modustro.builder.dependency.model.AIcVersionBound aBound
     ) {
         if (aBound == null) {
             return null;

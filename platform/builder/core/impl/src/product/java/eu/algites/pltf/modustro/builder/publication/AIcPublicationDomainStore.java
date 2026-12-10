@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationDomainContribution;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationDomainContribution;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;

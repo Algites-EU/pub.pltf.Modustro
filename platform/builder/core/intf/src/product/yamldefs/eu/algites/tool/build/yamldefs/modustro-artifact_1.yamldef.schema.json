@@ -17,11 +17,7 @@
               "additionalProperties": false,
               "properties": {
                 "ItemsInheritancePolicy": {
-                  "type": "string",
-                  "enum": [
-                    "merge_missing_items",
-                    "remove_missing_items"
-                  ],
+                  "type": "string", "enum": ["merge_missing_items", "remove_missing_items"],
                   "default": "merge_missing_items"
                 },
                 "Items": {
@@ -38,11 +34,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "ItemsInheritancePolicy": {
-                            "type": "string",
-                            "enum": [
-                              "merge_missing_items",
-                              "remove_missing_items"
-                            ],
+                            "type": "string", "enum": ["merge_missing_items", "remove_missing_items"],
                             "default": "merge_missing_items"
                           },
                           "Items": {

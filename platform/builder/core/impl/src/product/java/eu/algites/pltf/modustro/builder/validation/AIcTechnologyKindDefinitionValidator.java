@@ -1,10 +1,10 @@
 package eu.algites.pltf.modustro.builder.validation;
 
 import eu.algites.pltf.modustro.builder.model.AIxModelValidationException;
-import eu.algites.pltf.modustro.builder.model.capability.AIcCapabilityDefinition;
-import eu.algites.pltf.modustro.builder.model.output.AIcBuildOutputTypeDefinition;
-import eu.algites.pltf.modustro.builder.model.technology.AIcTechnologyKindDefinition;
-import eu.algites.pltf.modustro.builder.model.technology.AIiTechnologyKindDefinitionValidator;
+import eu.algites.pltf.modustro.builder.capability.model.AIcCapabilityDefinition;
+import eu.algites.pltf.modustro.builder.output.model.AIcBuildOutputTypeDefinition;
+import eu.algites.pltf.modustro.builder.technology.model.AIcTechnologyKindDefinition;
+import eu.algites.pltf.modustro.builder.technology.model.AIiTechnologyKindDefinitionValidator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;

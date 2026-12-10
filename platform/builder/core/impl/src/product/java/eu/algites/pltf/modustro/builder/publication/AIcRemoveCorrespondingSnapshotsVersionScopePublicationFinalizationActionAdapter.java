@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.*;
+import eu.algites.pltf.modustro.builder.publication.model.*;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;

@@ -2,8 +2,8 @@ package eu.algites.pltf.modustro.builder.validation;
 
 import eu.algites.pltf.modustro.builder.catalog.AIcBuiltinTechnologyKindDefinitions;
 import eu.algites.pltf.modustro.builder.model.AIxModelValidationException;
-import eu.algites.pltf.modustro.builder.model.output.AIcBuildOutputTypeDefinition;
-import eu.algites.pltf.modustro.builder.model.technology.AIcTechnologyKindDefinition;
+import eu.algites.pltf.modustro.builder.output.model.AIcBuildOutputTypeDefinition;
+import eu.algites.pltf.modustro.builder.technology.model.AIcTechnologyKindDefinition;
 import java.util.List;
 import java.util.Set;
 import org.testng.Assert;

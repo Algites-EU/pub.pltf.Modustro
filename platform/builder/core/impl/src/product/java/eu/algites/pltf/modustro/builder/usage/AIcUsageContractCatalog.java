@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
-import eu.algites.pltf.modustro.builder.model.schema.AInSchemaDataFormat;
+import eu.algites.pltf.modustro.builder.schema.model.AInSchemaDataFormat;
 import java.util.EnumMap;
 import java.util.Optional;
 import javax.xml.parsers.DocumentBuilderFactory;

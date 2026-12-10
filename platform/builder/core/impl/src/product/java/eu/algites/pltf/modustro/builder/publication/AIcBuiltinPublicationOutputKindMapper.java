@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.output.AInBuildOutputProductionKind;
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationOutputKind;
+import eu.algites.pltf.modustro.builder.output.model.AInBuildOutputProductionKind;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationOutputKind;
 import java.util.Objects;
 
 /** Maps concrete native build-output production primitives to Modustro Builder publication output kinds. */

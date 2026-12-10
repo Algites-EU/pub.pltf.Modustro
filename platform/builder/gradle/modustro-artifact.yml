@@ -11,10 +11,15 @@ Artifact:
 # Keep its JVM bytecode baseline explicit even when repository defaults change.
 EnvironmentRequirements:
   Java:
-    Minimum: ">=17"
+    Minimum: {"Version": "17", "Inclusive": true}
     Prefer: "17"
 
 Dependencies:
+  - DependencyKind: techenv
+    Items:
+      - ArtifactId: techenv:java:kotlin_compilation
+        Usages:
+          - TechnologyEnvironmentUsage: techenv:java:kotlin_compilation
   - DependencyKind: modustro
     Items:
       - GroupId: eu.algites.pltf.modustro.builder

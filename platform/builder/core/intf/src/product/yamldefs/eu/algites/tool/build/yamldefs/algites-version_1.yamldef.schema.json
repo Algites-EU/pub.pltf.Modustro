@@ -12,16 +12,8 @@
       "pattern": "^[0-9]+(?:\\.[0-9]+)*$"
     },
     "Revision": {
-      "oneOf": [
-        {
-          "type": "integer",
-          "minimum": 0
-        },
-        {
-          "type": "string",
-          "pattern": "^[0-9]+$"
-        }
-      ]
+      "type": "integer",
+      "minimum": 0
     },
     "QualifierKind": {
       "type": "string",

@@ -1,11 +1,11 @@
 package eu.algites.pltf.modustro.builder.output;
 
 import eu.algites.pltf.modustro.builder.catalog.AIcBuiltinTechnologyKindDefinitions;
-import eu.algites.pltf.modustro.builder.model.output.AIcBuildOutputProductionPlan;
-import eu.algites.pltf.modustro.builder.model.output.AIcBuildOutputTypeDefinition;
-import eu.algites.pltf.modustro.builder.model.output.AIiBuildOutputProducer;
-import eu.algites.pltf.modustro.builder.model.source.AIcPreparedSourceSet;
-import eu.algites.pltf.modustro.builder.model.technology.AIcTechnologyKindDefinition;
+import eu.algites.pltf.modustro.builder.output.model.AIcBuildOutputProductionPlan;
+import eu.algites.pltf.modustro.builder.output.model.AIcBuildOutputTypeDefinition;
+import eu.algites.pltf.modustro.builder.output.model.AIiBuildOutputProducer;
+import eu.algites.pltf.modustro.builder.source.model.AIcPreparedSourceSet;
+import eu.algites.pltf.modustro.builder.technology.model.AIcTechnologyKindDefinition;
 import eu.algites.pltf.modustro.builder.output.java.AIcJavaClassesJarBuildOutputProducer;
 import eu.algites.pltf.modustro.builder.output.java.AIcJavaJavadocJarBuildOutputProducer;
 import eu.algites.pltf.modustro.builder.output.java.AIcJavaSourcesJarBuildOutputProducer;

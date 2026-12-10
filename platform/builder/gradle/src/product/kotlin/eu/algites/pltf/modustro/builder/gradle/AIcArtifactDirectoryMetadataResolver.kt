@@ -9,7 +9,7 @@ package eu.algites.pltf.modustro.builder.gradle
  * resolved as independent, symmetric input/output concerns.
  */
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1
 import eu.algites.lib.security.credentials.core.AIngCredentialType_1
 import eu.algites.lib.security.credentials.core.AIigCredentialProfileType_1
 import eu.algites.lib.security.credentials.core.AIigConfigurationValueTypeVariantBooleanValue3_1
@@ -24,9 +24,9 @@ import java.net.URI
 import java.security.MessageDigest
 
 /** Canonical schema field name used by the bootstrap resolver before generated descriptor models are available. */
-private const val SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY = "ExecutionFailurePolicy"
-private const val SCHEMA_FIELD_NAME__VERSION_SCOPE_PUBLICATION_FINALIZATION_ACTIONS = "VersionScopePublicationFinalizationActions"
-private const val SCHEMA_FIELD_NAME__ARTIFACT_PUBLICATION_FINALIZATION_ACTIONS = "ArtifactPublicationFinalizationActions"
+private const val SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY = "ExecutionFailurePolicy"
+private const val SCHEMA_FIELD_NAME___VERSION_SCOPE_PUBLICATION_FINALIZATION_ACTIONS = "VersionScopePublicationFinalizationActions"
+private const val SCHEMA_FIELD_NAME___ARTIFACT_PUBLICATION_FINALIZATION_ACTIONS = "ArtifactPublicationFinalizationActions"
 
 
 data class AIcdAlgitesVersion(
@@ -197,7 +197,7 @@ data class AIcdModustroPublicationEndpoint(
 
     fun AIcEffectiveExecutionEnabled(): Boolean = executionEnabled ?: true
     fun AIcEffectiveExecutionOrder(): Int = executionOrder ?: 0
-    fun AIcEffectiveExecutionFailurePolicy(): String = executionFailurePolicy ?: AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue()
+    fun AIcEffectiveExecutionFailurePolicy(): String = executionFailurePolicy ?: AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code()
     fun AIcEffectivePublicationRetryCount(): Int = publicationRetryCount ?: 0
     fun AIcEffectivePublicationWaitForNextAttemptMillis(): Long = publicationWaitForNextAttemptMillis ?: 1000L
     fun AIcEffectiveShowPublicationProgressIfPossible(): Boolean = showPublicationProgressIfPossible ?: true
@@ -501,7 +501,7 @@ val AIcModustroPublicationOutputKinds = linkedSetOf(
     "native_product_binaries", "native_product_sources", "native_product_documentation", "native_develop_sources", "native_develop_binaries", "native_develop_documentation", "modustro_docs_site", "schema_site"
 )
 val AIcModustroBuildExecutionFailurePolicies = AIngBuildExecutionFailurePolicy_1.values()
-    .mapTo(linkedSetOf()) { it.wireValue() }
+    .mapTo(linkedSetOf()) { it.code() }
 val AIcModustroNestedGradleSettingsBuildPolicies = linkedSetOf(
     "ignore_nested_settings", "use_isolated_build_on_nested_settings"
 )
@@ -556,8 +556,8 @@ fun AIcAlgitesExternalDefaultsState(): AIcdModustroResolvedState {
         val locValues = AIcReadSimpleYamlScalars(locFile)
         /* Reject invalid metadata at its source, before values are merged with other layers. */
         for (locPropertyPrefix in listOf(
-            SCHEMA_FIELD_NAME__VERSION_SCOPE_PUBLICATION_FINALIZATION_ACTIONS,
-            SCHEMA_FIELD_NAME__ARTIFACT_PUBLICATION_FINALIZATION_ACTIONS
+            SCHEMA_FIELD_NAME___VERSION_SCOPE_PUBLICATION_FINALIZATION_ACTIONS,
+            SCHEMA_FIELD_NAME___ARTIFACT_PUBLICATION_FINALIZATION_ACTIONS
         )) {
             for (locStability in listOf("Snapshot", "Release")) {
                 val locPrefix = "$locPropertyPrefix.$locStability"
@@ -1279,7 +1279,7 @@ fun AIcOutputPublicationsFromConfig(
                     "PublicationAdapter" -> locBuilder.publicationAdapter = locValue.trim().takeIf { it.isNotBlank() }
                     "PublicationCredentialProfile" -> locBuilder.publicationCredentialProfile = locValue.trim().takeIf { it.isNotBlank() }
                     "ExecutionOrder" -> locBuilder.executionOrder = locValue.trim().toIntOrNull() ?: error("$locKey in '${aFile.path}' must be an integer.")
-                    SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY -> locBuilder.executionFailurePolicy = locValue.trim().also { locPolicy -> if (locPolicy !in AIcModustroBuildExecutionFailurePolicies) error("$locKey in '${aFile.path}' uses unsupported policy '$locPolicy'.") }
+                    SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY -> locBuilder.executionFailurePolicy = locValue.trim().also { locPolicy -> if (locPolicy !in AIcModustroBuildExecutionFailurePolicies) error("$locKey in '${aFile.path}' uses unsupported policy '$locPolicy'.") }
                     "PublicationRetryCount" -> locBuilder.publicationRetryCount = locValue.trim().toIntOrNull()?.also { if (it < 0) error("$locKey in '${aFile.path}' must be non-negative.") } ?: error("$locKey in '${aFile.path}' must be a non-negative integer.")
                     "MaxConcurrentPublications" -> locBuilder.maxConcurrentPublications = locValue.trim().toIntOrNull()?.also { if (it <= 0) error("$locKey in '${aFile.path}' must be positive.") } ?: error("$locKey in '${aFile.path}' must be a positive integer.")
                     "PublicationWaitForNextAttemptMillis" -> locBuilder.publicationWaitForNextAttemptMillis = locValue.trim().toLongOrNull()?.also { if (it < 0L) error("$locKey in '${aFile.path}' must be non-negative.") } ?: error("$locKey in '${aFile.path}' must be a non-negative integer.")
@@ -1334,7 +1334,7 @@ fun AIcDependencyDefinitionsFromConfig(
     aFile: File,
     aConstraint: Boolean
 ): AIcdModustroDependencyCollectionConfig {
-    val locSupportedKinds = setOf("modustro", "java", "python")
+    val locSupportedKinds = setOf("modustro", "java", "python", "techenv")
     val locSupportedUsages = setOf(
         "product_api", "product_implementation", "product_compile_only", "product_compile_only_api",
         "product_runtime_only", "product_annotation_processor",
@@ -1393,9 +1393,27 @@ fun AIcDependencyDefinitionsFromConfig(
             }
 
             val locUsagesRaw = aValues["$locItemPrefix.Usages"]
-            val locUsages = locUsagesRaw?.let(::AIcParseYamlStringList)?.toCollection(linkedSetOf()).orEmpty()
+            val locStructuredUsages = aValues.filterKeys { it.startsWith("$locItemPrefix.Usages.") }
+            val locUsages = if (locStructuredUsages.isNotEmpty()) {
+                require(locUsagesRaw == null && locDependencyKind == "techenv" &&
+                    locStructuredUsages.keys.all { it.endsWith(".TechnologyEnvironmentUsage") }) {
+                    "$locContext invalid structured environment usages."
+                }
+                locStructuredUsages.values.toSet()
+            } else locUsagesRaw?.let { if (locDependencyKind == "techenv") AIcParseYamlRawStringList(it) else AIcParseYamlStringList(it) }?.toCollection(linkedSetOf()).orEmpty()
+            if (locDependencyKind == "techenv") {
+                require(!aConstraint && locArtifactId == "techenv:java:kotlin_compilation" &&
+                    locUsages == setOf(locArtifactId) && locGroupId == null && locVariantId == null &&
+                    aValues.keys.none { it.startsWith("$locItemPrefix.VersionRequirement") ||
+                        it.startsWith("$locItemPrefix.RequiredBuildOutputTypes") }) {
+                    "$locContext invalid technology environment dependency."
+                }
+                require(locResult.none { it.dependencyKind == "techenv" && it.artifactId == locArtifactId }) {
+                    "$locContext duplicate technology environment dependency."
+                }
+            }
             locUsages.forEach { locUsage ->
-                if (locUsage !in locSupportedUsages) {
+                if (locUsage !in locSupportedUsages && !(locDependencyKind == "techenv" && locUsage == locArtifactId)) {
                     error("$locContext uses unsupported Usage '$locUsage'. Supported values: ${locSupportedUsages.sorted().joinToString(", ")}.")
                 }
             }

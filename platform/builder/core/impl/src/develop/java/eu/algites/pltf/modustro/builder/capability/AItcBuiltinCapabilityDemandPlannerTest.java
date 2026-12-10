@@ -1,9 +1,9 @@
 package eu.algites.pltf.modustro.builder.capability;
 
 import eu.algites.pltf.modustro.builder.model.AInModelScope;
-import eu.algites.pltf.modustro.builder.model.capability.AIcCapabilityDemand;
-import eu.algites.pltf.modustro.builder.model.capability.AIcCapabilityDemandKey;
-import eu.algites.pltf.modustro.builder.model.source.AIcPreparedSourceSet;
+import eu.algites.pltf.modustro.builder.capability.model.AIcCapabilityDemand;
+import eu.algites.pltf.modustro.builder.capability.model.AIcCapabilityDemandKey;
+import eu.algites.pltf.modustro.builder.source.model.AIcPreparedSourceSet;
 import eu.algites.pltf.modustro.builder.output.AIcBuiltinBuildOutputProducers;
 import java.util.List;
 import java.util.Set;

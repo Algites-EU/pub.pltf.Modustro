@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription;
 import eu.algites.pltf.modustro.builder.subscription.AIcInputSubscriptionResolver;
 import java.net.URI;
 import java.util.List;

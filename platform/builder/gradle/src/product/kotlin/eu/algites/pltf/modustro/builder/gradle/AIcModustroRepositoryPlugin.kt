@@ -87,6 +87,13 @@ class AIcModustroRepositoryPlugin : Plugin<Project> {
         @Suppress("UNCHECKED_CAST")
         val locAlgitesResolvedArtifactDirectories = locAlgitesResolvedMetadata["artifactDirectories"] as List<Map<String, Any?>>
 
+        val locMetadataByDirectory = locAlgitesResolvedArtifactDirectories.filter { it["structureKind"] == "artifact" }.associateBy {
+            (aRuntime.repositoryRoot ?: rootProject.projectDir).resolve(it["path"].toString()).canonicalFile
+        }
+        allprojects {
+            val locMetadata = locMetadataByDirectory[projectDir.canonicalFile]
+            if (locMetadata != null) AIsTechnologyEnvironment.configure(this, locMetadata)
+        }
         val locRepositoryDirectory = aRuntime.repositoryRoot ?: rootProject.projectDir
         val locAllDomainMetadata = linkedMapOf<String, Map<String, Any?>>()
         val locPendingDomains = java.util.ArrayDeque<String>()

@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcFinalizationActionExecutionResult;
-import eu.algites.pltf.modustro.builder.model.publication.AIcOutputPublicationExecutionResult;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationResult;
+import eu.algites.pltf.modustro.builder.publication.model.AIcFinalizationActionExecutionResult;
+import eu.algites.pltf.modustro.builder.publication.model.AIcOutputPublicationExecutionResult;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationResult;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;

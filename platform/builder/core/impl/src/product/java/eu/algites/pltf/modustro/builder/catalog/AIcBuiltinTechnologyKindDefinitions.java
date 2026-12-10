@@ -1,10 +1,11 @@
 package eu.algites.pltf.modustro.builder.catalog;
 
 import eu.algites.pltf.modustro.builder.model.AInModelScope;
-import eu.algites.pltf.modustro.builder.model.capability.AIcCapabilityDefinition;
-import eu.algites.pltf.modustro.builder.model.output.AIcBuildOutputTypeDefinition;
-import eu.algites.pltf.modustro.builder.model.technology.AIcTechnologyKindDefinition;
+import eu.algites.pltf.modustro.builder.capability.model.AIcCapabilityDefinition;
+import eu.algites.pltf.modustro.builder.output.model.AIcBuildOutputTypeDefinition;
+import eu.algites.pltf.modustro.builder.technology.model.AIcTechnologyKindDefinition;
 import java.util.List;
+import eu.algites.pltf.modustro.builder.technology.model.AIcTechnologyKindEnvironmentCapabilityDefinition;
 import java.util.Set;
 
 /**
@@ -33,7 +34,9 @@ public final class AIcBuiltinTechnologyKindDefinitions {
                 output("java_javadoc_jar", true, true)
             ),
             Set.of("java_classes_jar", "java_sources_jar"),
-            Set.of("java_classes_jar")
+            Set.of("java_classes_jar"),
+            "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+            List.of(new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:kotlin_compilation", "Kotlin compilation", null))
         );
     }
 

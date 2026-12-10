@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
 
 import java.time.Instant;
 import java.util.Map;

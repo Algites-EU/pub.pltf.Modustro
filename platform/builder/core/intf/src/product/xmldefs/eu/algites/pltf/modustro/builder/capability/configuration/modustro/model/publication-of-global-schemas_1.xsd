@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>Configures global publication of canonical definitions and schemas.</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="DocumentContentType">
+    <xs:annotation>
+      <xs:documentation>Global-definition publication capability configuration.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Enabled" minOccurs="0" maxOccurs="1" type="xs:boolean">
+        <xs:annotation>
+          <xs:documentation>Whether global definition publication is enabled.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SourceKinds" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Canonical definition source kinds included in publication.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType><xs:sequence>
+          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:appinfo>
+                <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+              </xs:appinfo>
+            </xs:annotation><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="yamldefs"/><xs:enumeration value="jsondefs"/><xs:enumeration value="xmldefs"/></xs:restriction></xs:simpleType></xs:element>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="AdditionalSourceRoots" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Additional canonical definition roots to include beyond standard source roots.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType><xs:sequence>
+          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:appinfo>
+                <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+              </xs:appinfo>
+            </xs:annotation><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="PublicationDestinations" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>PublicationEndpoint identifiers selected as global-definition publication destinations.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType><xs:sequence>
+          <xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:appinfo>
+                <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+              </xs:appinfo>
+            </xs:annotation><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="ModustroSchemaVersionValidation" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Controls validation of Modustro schema-definition versions before publication.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType><xs:sequence>
+          <xs:element name="ValidateFilenameVersion" minOccurs="0" default="false" type="xs:boolean"/>
+          <xs:element name="ValidateEmbeddedVersion" minOccurs="0" default="false" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CapabilityConfiguration" type="DocumentContentType">
+    <xs:annotation>
+      <xs:documentation>Root global-definition publication capability configuration.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+</xs:schema>

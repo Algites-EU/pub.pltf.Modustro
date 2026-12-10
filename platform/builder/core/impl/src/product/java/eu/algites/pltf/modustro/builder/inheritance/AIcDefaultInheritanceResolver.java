@@ -1,12 +1,12 @@
 package eu.algites.pltf.modustro.builder.inheritance;
 
-import eu.algites.pltf.modustro.builder.model.inheritance.AIcInheritedItems;
-import eu.algites.pltf.modustro.builder.model.inheritance.AIcInheritedValue;
-import eu.algites.pltf.modustro.builder.model.inheritance.AIiInheritanceResolver;
-import eu.algites.pltf.modustro.builder.model.inheritance.AIiItemIdentity;
-import eu.algites.pltf.modustro.builder.model.inheritance.AIiItemMerger;
-import eu.algites.pltf.modustro.builder.model.inheritance.AInInheritedValueState;
-import eu.algites.pltf.modustro.builder.model.inheritance.AInItemsInheritancePolicy;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIcInheritedItems;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIcInheritedValue;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIiInheritanceResolver;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIiItemIdentity;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIiItemMerger;
+import eu.algites.pltf.modustro.builder.inheritance.model.AInInheritedValueState;
+import eu.algites.lib.common.object.merging.AIngListMergeStrategy_1;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,12 +68,28 @@ public final class AIcDefaultInheritanceResolver implements AIiInheritanceResolv
         Map<K, T> locLocalById = indexed(aLocalItems.items(), aIdentity, "local");
         LinkedHashMap<K, T> locResolved = new LinkedHashMap<>();
 
+        if (aLocalItems.policy() == AIngListMergeStrategy_1.MERGE_ITEMS_MATCHING_KEY_ONLY_WITHOUT_APPEND
+                || aLocalItems.policy() == AIngListMergeStrategy_1.REMOVE_MATCHING_ITEMS_BY_KEY
+                || aLocalItems.policy() == AIngListMergeStrategy_1.RETAIN_MATCHING_ITEMS_BY_KEY) {
+            locInheritedById.forEach((locId, locItem) -> {
+                boolean locMatches = locLocalById.containsKey(locId);
+                switch (aLocalItems.policy()) {
+                    case MERGE_ITEMS_MATCHING_KEY_ONLY_WITHOUT_APPEND ->
+                        locResolved.put(locId, locMatches ? aMerger.merge(locItem, locLocalById.get(locId)) : locItem);
+                    case REMOVE_MATCHING_ITEMS_BY_KEY -> { if (!locMatches) locResolved.put(locId, locItem); }
+                    case RETAIN_MATCHING_ITEMS_BY_KEY -> { if (locMatches) locResolved.put(locId, locItem); }
+                    default -> throw new IllegalStateException("Unexpected policy");
+                }
+            });
+            return List.copyOf(locResolved.values());
+        }
+
         locLocalById.forEach((locId, locLocalItem) -> {
             T locInheritedItem = locInheritedById.get(locId);
             locResolved.put(locId, locInheritedItem == null ? locLocalItem : aMerger.merge(locInheritedItem, locLocalItem));
         });
 
-        if (aLocalItems.policy() == AInItemsInheritancePolicy.MERGE_MISSING_ITEMS) {
+        if (aLocalItems.policy() == AIngListMergeStrategy_1.MERGE_ITEMS_MATCHING_KEY_PRESERVE_MISSING) {
             locInheritedById.forEach(locResolved::putIfAbsent);
         }
 

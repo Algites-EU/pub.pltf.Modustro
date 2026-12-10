@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
 import com.sun.net.httpserver.HttpServer;
-import eu.algites.pltf.modustro.builder.model.publication.*;
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.publication.model.*;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 import java.time.Duration;
 import eu.algites.pltf.modustro.builder.publication.adapters.AIcMavenRepositoryPublicationAdapter;
 import java.net.InetSocketAddress;

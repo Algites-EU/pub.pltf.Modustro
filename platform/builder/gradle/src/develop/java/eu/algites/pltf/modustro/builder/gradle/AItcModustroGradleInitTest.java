@@ -187,13 +187,13 @@ public final class AItcModustroGradleInitTest {
         Files.writeString(locFixture.resolve("settings.gradle.kts"), AIcBootstrap());
         Files.writeString(locFixture.resolve("applied.gradle.kts"), """
                 import eu.algites.pltf.modustro.builder.gradle.AIcModustroGradleRuntime
-                import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription
+                import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription
                 val locRuntime = gradle.extra["modustroGradleRuntime"] as AIcModustroGradleRuntime
                 check(locRuntime.inputSubscriptionClass === AIcInputSubscription::class.java)
                 """);
         Files.writeString(locFixture.resolve("build.gradle.kts"), """
                 import eu.algites.pltf.modustro.builder.gradle.AIcModustroGradleRuntime
-                import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription
+                import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription
                 val locRuntime = gradle.extra["modustroGradleRuntime"] as AIcModustroGradleRuntime
                 check(locRuntime.inputSubscriptionClass === AIcInputSubscription::class.java)
                 apply(from = "applied.gradle.kts")
@@ -224,7 +224,7 @@ public final class AItcModustroGradleInitTest {
         Files.writeString(locFixture.resolve("gradle.properties"), "modustro.gradle.metadataOnly=true\n");
         Files.writeString(locFixture.resolve("build.gradle.kts"), """
                 import eu.algites.pltf.modustro.builder.gradle.AIcModustroGradleRuntime
-                import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription
+                import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription
                 val locRuntime = gradle.extra["modustroGradleRuntime"] as AIcModustroGradleRuntime
                 check(locRuntime.inputSubscriptionClass === AIcInputSubscription::class.java)
                 check(extra.has("modustroResolveArtifactDirectoryMetadataMap"))
@@ -246,7 +246,7 @@ public final class AItcModustroGradleInitTest {
         Files.writeString(locFixture.resolve("child/settings.gradle.kts"), AIcBootstrap());
         Files.writeString(locFixture.resolve("child/build.gradle.kts"), """
                 import eu.algites.pltf.modustro.builder.gradle.AIcModustroGradleRuntime
-                import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription
+                import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription
                 val locRuntime = gradle.extra["modustroGradleRuntime"] as AIcModustroGradleRuntime
                 check(locRuntime.inputSubscriptionClass === AIcInputSubscription::class.java)
                 apply(plugin = "eu.algites.pltf.modustro.builder.repository")

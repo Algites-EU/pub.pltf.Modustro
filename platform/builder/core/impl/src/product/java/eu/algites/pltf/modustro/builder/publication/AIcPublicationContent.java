@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayloadFile;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayloadFile;
 import java.net.URI;
 
 /** Resolves the single canonical content URI exposed to post-publication actions. */
@@ -13,7 +13,7 @@ final class AIcPublicationContent {
         return primaryFile(aPayload).contentUri();
     }
 
-    static URI publishedUri(AIcPublicationPayload aPayload, eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint aEndpoint) {
+    static URI publishedUri(AIcPublicationPayload aPayload, eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint aEndpoint) {
         AIcPublicationPayloadFile locFile = primaryFile(aPayload);
         String locAdapter = aEndpoint.publicationAdapter();
         URI locRoot = aEndpoint.publicationUri();

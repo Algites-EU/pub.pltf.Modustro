@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication.adapters;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayloadFile;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayloadFile;
 import eu.algites.pltf.modustro.builder.publication.AIcPublicationAttemptContext;
 import eu.algites.pltf.modustro.builder.publication.AIiPublicationAdapter;
 import java.io.OutputStream;
@@ -31,11 +31,11 @@ public final class AIcS3ObjectStoragePublicationAdapter implements AIiPublicatio
     public String adapterId() { return ADAPTER_ID; }
 
     @Override
-    public boolean isRetrySafe(AIcPublicationPayload aPayload, AIcPublicationEndpoint aEndpoint) { return aPayload.outputKind() != eu.algites.pltf.modustro.builder.model.publication.AInPublicationOutputKind.SCHEMA_SITE; }
+    public boolean isRetrySafe(AIcPublicationPayload aPayload, AIcPublicationEndpoint aEndpoint) { return aPayload.outputKind() != eu.algites.pltf.modustro.builder.publication.model.AInPublicationOutputKind.SCHEMA_SITE; }
 
     @Override
     public void publish(AIcPublicationAttemptContext aContext) throws Exception {
-        if (aContext.payload().outputKind() == eu.algites.pltf.modustro.builder.model.publication.AInPublicationOutputKind.SCHEMA_SITE
+        if (aContext.payload().outputKind() == eu.algites.pltf.modustro.builder.publication.model.AInPublicationOutputKind.SCHEMA_SITE
                 && aContext.payload().files().stream().anyMatch(aFile -> aFile.logicalName().startsWith("api/")
                         && !aFile.logicalName().endsWith(".modustro-build-record.yml"))) {
             new AIcS3SchemaPublication().publish(aContext);

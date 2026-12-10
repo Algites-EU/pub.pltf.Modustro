@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:capability="urn:algites:modustro:builder:model:capability-definition:1" xmlns:output="urn:algites:modustro:builder:model:build-output-type-definition:1" xmlns:envcap="urn:algites:modustro:builder:model:technology-kind-environment-capability-definition:1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:algites:modustro:builder:model:technology-kind-definition:1" targetNamespace="urn:algites:modustro:builder:model:technology-kind-definition:1" elementFormDefault="qualified">
+  <xs:import namespace="urn:algites:modustro:builder:model:capability-definition:1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/model/capability/capability-definition_1.xsd"/>
+  <xs:import namespace="urn:algites:modustro:builder:model:build-output-type-definition:1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/model/output/build-output-type-definition_1.xsd"/>
+  <xs:import namespace="urn:algites:modustro:builder:model:technology-kind-environment-capability-definition:1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-environment-capability-definition_1.xsd"/>
+  <xs:annotation>
+    <xs:documentation>Defines a TechnologyKind, its supported capabilities and output types, and default output choices.</xs:documentation>
+    <xs:appinfo>
+      <DefinitionVersion>1</DefinitionVersion>
+      <Note>Referenced capability and output definitions are semantically validated by Modustro Builder.</Note>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="TechnologyKindDefinition">
+    <xs:annotation>
+      <xs:documentation>Root TechnologyKind definition document.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="TechnologyKind">
+          <xs:annotation>
+            <xs:documentation>Stable identifier of the TechnologyKind.</xs:documentation>
+          </xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+              <xs:pattern value="[a-z][a-z0-9_-]*"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="Capabilities" type="capability:CapabilityDefinitionType" minOccurs="0" maxOccurs="unbounded">
+          <xs:annotation>
+            <xs:documentation>Capability supported by artifacts of this TechnologyKind.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="BuildOutputTypes" type="output:BuildOutputTypeDefinitionType" minOccurs="0" maxOccurs="unbounded">
+          <xs:annotation>
+            <xs:documentation>Build output type supported by this TechnologyKind.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="DefaultBuildOutputTypes" minOccurs="0" maxOccurs="unbounded">
+          <xs:annotation>
+            <xs:documentation>Output type produced by default when an artifact does not explicitly select build outputs.</xs:documentation>
+            <xs:appinfo>
+              <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+            </xs:appinfo>
+          </xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="DefaultDependencyOutputTypes" minOccurs="0" maxOccurs="unbounded">
+          <xs:annotation>
+            <xs:documentation>Output type requested by default when a dependency does not explicitly request an output type.</xs:documentation>
+            <xs:appinfo>
+              <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+            </xs:appinfo>
+          </xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="EnvironmentCapabilityIdSchema" type="xs:anyURI" minOccurs="0">
+          <xs:annotation><xs:documentation>Optional absolute URI of the schema defining supported build environment capability identifiers.</xs:documentation></xs:annotation>
+        </xs:element>
+        <xs:element name="EnvironmentCapabilityDefinitions" type="envcap:TechnologyKindEnvironmentCapabilityDefinitionType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

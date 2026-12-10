@@ -1,9 +1,55 @@
-<?xml version='1.0' encoding='utf-8'?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" elementFormDefault="qualified">
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1"
+           xmlns:inheritance="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd"
+           targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" elementFormDefault="qualified">
+  <xs:import namespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd"/>
   <xs:annotation>
-    <xs:documentation>Modustro Builder descriptor version-requirement, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.version-requirement.</xs:documentation>
-  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.version-requirement</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
-  <xs:element name="VersionRequirement">
-    <xs:complexType/>
-  </xs:element>
+    <xs:documentation>Modustro Builder descriptor version requirement. Boundary expressions and structured boundaries are mutually exclusive; Exact excludes non-null range fields (validated by Builder Core).</xs:documentation>
+    <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.version-requirement</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo>
+  </xs:annotation>
+  <xs:complexType name="VersionBound">
+    <xs:sequence>
+      <xs:element name="Version"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+      <xs:element name="Inclusive" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:group name="MinimumSelection">
+    <xs:choice>
+      <xs:element name="Minimum" type="VersionBound" nillable="true"/>
+      <xs:element name="MinimumExpression" nillable="true">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="((&gt;=|&gt;)[^&lt;&gt;=!\s]+|[^&lt;&gt;=!\s]+(&lt;=|&lt;))"/></xs:restriction></xs:simpleType>
+      </xs:element>
+    </xs:choice>
+  </xs:group>
+  <xs:group name="MaximumSelection">
+    <xs:choice>
+      <xs:element name="Maximum" type="VersionBound" nillable="true"/>
+      <xs:element name="MaximumExpression" nillable="true">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="((&lt;=|&lt;)[^&lt;&gt;=!\s]+|[^&lt;&gt;=!\s]+(&gt;=|&gt;))"/></xs:restriction></xs:simpleType>
+      </xs:element>
+    </xs:choice>
+  </xs:group>
+  <xs:complexType name="VersionList">
+    <xs:sequence>
+      <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0" default="merge_items_matching_key_preserve_missing"/>
+      <xs:element name="Items" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:appinfo>
+            <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+          </xs:appinfo>
+        </xs:annotation><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="VersionRequirement">
+    <xs:sequence>
+      <xs:element name="Exact" minOccurs="0" nillable="true"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+      <xs:group ref="MinimumSelection" minOccurs="0"/>
+      <xs:group ref="MaximumSelection" minOccurs="0"/>
+      <xs:element name="MaximumStrict" type="xs:boolean" minOccurs="0" nillable="true"/>
+      <xs:element name="Exclude" type="VersionList" minOccurs="0" nillable="true"/>
+      <xs:element name="Prefer" minOccurs="0" nillable="true"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VersionRequirement" type="VersionRequirement"/>
 </xs:schema>

@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.gradle.dependency;
 
 import eu.algites.pltf.modustro.builder.model.AIxModelValidationException;
-import eu.algites.pltf.modustro.builder.model.dependency.AIcDependencyIdentity;
-import eu.algites.pltf.modustro.builder.model.dependency.AIcVersionRequirement;
+import eu.algites.pltf.modustro.builder.dependency.model.AIcDependencyIdentity;
+import eu.algites.pltf.modustro.builder.dependency.model.AIcVersionRequirement;
 import java.util.ArrayList;
 import java.util.Set;
 import org.testng.Assert;

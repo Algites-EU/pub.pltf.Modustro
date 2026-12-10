@@ -1,0 +1,7 @@
+# Legacy descriptor schemas remain published for validation/URL compatibility.
+# Only the canonical Modustro Builder model is a source-generation input.
+DefsInputPaths:
+  platform/builder/core/intf/src/product:
+    - jsondefs
+    - xmldefs
+    - yamldefs/eu/algites/pltf

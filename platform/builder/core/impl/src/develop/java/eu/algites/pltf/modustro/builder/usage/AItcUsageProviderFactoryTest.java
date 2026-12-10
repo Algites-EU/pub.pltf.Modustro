@@ -5,7 +5,7 @@ import eu.algites.lib.factory.cpdiscovery.AIiCategoryProviderRegistry;
 import eu.algites.lib.factory.cpdiscovery.AIsCategoryProviderDiscovery;
 import eu.algites.pltf.modustro.builder.AIsBuilderProviderIds;
 import java.io.InputStream;
-import eu.algites.pltf.modustro.builder.model.schema.AInSchemaDataFormat;
+import eu.algites.pltf.modustro.builder.schema.model.AInSchemaDataFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -26,7 +26,7 @@ public final class AItcUsageProviderFactoryTest {
         check(AIsBuilderProviderIds.ALGITES_DEFAULT.equals(locAnn.providerId()), "provider identifier mismatch");
         Set<String> locDeclared = Arrays.stream(locAnn.categories()).collect(Collectors.toSet());
         check(locDeclared.equals(AIcUsageContractCatalog.getBuiltinUsageIds()), "annotation/catalog drift");
-        check(locDeclared.size() == 13, "unexpected built-in category count");
+        check(locDeclared.size() == 14, "unexpected built-in category count");
         for (String locId : locDeclared) {
             AIiUsageProvider locProvider = locFactory.createInstance(locId, null);
             check(locId.equals(locProvider.getDefinition().usageId()), "resolved wrong Usage ID: " + locId);

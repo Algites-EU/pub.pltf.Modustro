@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 import java.util.List;
 import java.util.Map;
 import org.testng.Assert;
@@ -23,7 +23,7 @@ public class AItcPublicationPlannerPolicyTest {
         var locEndpoint = AIcPublicationPlanner.endpoint(Map.of(
                 "PublicationUri", "https://example.invalid/repository",
                 "PublicationAdapter", "maven-repository",
-                "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE.wireValue()), "primary");
+                "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE.code()), "primary");
         Assert.assertEquals(locEndpoint.executionFailurePolicy(), AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE);
     }
 
@@ -33,7 +33,7 @@ public class AItcPublicationPlannerPolicyTest {
         var locEndpoint = AIcPublicationPlanner.endpoint(Map.of(
                 "PublicationUri", "https://example.invalid/repository",
                 "PublicationAdapter", "maven-repository",
-                "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.PROPAGATE_FAILURE.wireValue()), "primary");
+                "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.PROPAGATE_FAILURE.code()), "primary");
         Assert.assertEquals(locEndpoint.executionFailurePolicy(), AIngBuildExecutionFailurePolicy_1.PROPAGATE_FAILURE);
     }
 
@@ -53,7 +53,7 @@ public class AItcPublicationPlannerPolicyTest {
                 "OutputPublicationFinalizationActions", List.of(Map.of(
                         "Id", "probe",
                         "OutputPublicationFinalizationActionAdapter", "probe",
-                        "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE.wireValue()))));
+                        "ExecutionFailurePolicy", AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE.code()))));
         Assert.assertEquals(locActions.get(0).executionFailurePolicy(), AIngBuildExecutionFailurePolicy_1.IGNORE_FAILURE);
     }
 

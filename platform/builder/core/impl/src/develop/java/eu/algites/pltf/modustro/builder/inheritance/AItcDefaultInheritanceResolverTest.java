@@ -1,9 +1,9 @@
 package eu.algites.pltf.modustro.builder.inheritance;
 
-import eu.algites.pltf.modustro.builder.model.inheritance.AIcInheritedItems;
-import eu.algites.pltf.modustro.builder.model.inheritance.AIcInheritedValue;
-import eu.algites.pltf.modustro.builder.model.inheritance.AInInheritedValueState;
-import eu.algites.pltf.modustro.builder.model.inheritance.AInItemsInheritancePolicy;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIcInheritedItems;
+import eu.algites.pltf.modustro.builder.inheritance.model.AIcInheritedValue;
+import eu.algites.pltf.modustro.builder.inheritance.model.AInInheritedValueState;
+import eu.algites.lib.common.object.merging.AIngListMergeStrategy_1;
 import java.util.List;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -49,7 +49,7 @@ public final class AItcDefaultInheritanceResolverTest {
         AIcDefaultInheritanceResolver locResolver = new AIcDefaultInheritanceResolver();
         List<String> locResolved = locResolver.resolveItems(
             List.of("a:parent", "b:parent"),
-            AIcInheritedItems.of(AInItemsInheritancePolicy.MERGE_MISSING_ITEMS, List.of("a:local", "c:local")),
+            AIcInheritedItems.of(AIngListMergeStrategy_1.MERGE_ITEMS_MATCHING_KEY_PRESERVE_MISSING, List.of("a:local", "c:local")),
             locItem -> locItem.substring(0, 1),
             (locInherited, locLocal) -> locInherited + "+" + locLocal
         );
@@ -64,7 +64,7 @@ public final class AItcDefaultInheritanceResolverTest {
         AIcDefaultInheritanceResolver locResolver = new AIcDefaultInheritanceResolver();
         List<String> locResolved = locResolver.resolveItems(
             List.of("a:parent", "b:parent"),
-            AIcInheritedItems.of(AInItemsInheritancePolicy.REMOVE_MISSING_ITEMS, List.of("a:local")),
+            AIcInheritedItems.of(AIngListMergeStrategy_1.MERGE_ITEMS_MATCHING_KEY_REMOVE_MISSING, List.of("a:local")),
             locItem -> locItem.substring(0, 1),
             (locInherited, locLocal) -> locInherited + "+" + locLocal
         );

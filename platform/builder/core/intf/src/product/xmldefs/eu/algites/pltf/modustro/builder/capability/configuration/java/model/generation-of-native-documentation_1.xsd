@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>Configures generation of native Java documentation for an artifact.</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="DocumentContentType">
+    <xs:annotation>
+      <xs:documentation>Java native-documentation capability configuration.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Enabled" minOccurs="0" maxOccurs="1" type="xs:boolean">
+        <xs:annotation>
+          <xs:documentation>Whether native Java documentation generation is enabled.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Javadoc" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Javadoc-specific configuration passed to the Java native-documentation generator.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType><xs:sequence>
+          <xs:element name="MemberVisibility" minOccurs="0" default="protected"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="public"/><xs:enumeration value="protected"/><xs:enumeration value="package"/><xs:enumeration value="private"/></xs:restriction></xs:simpleType></xs:element>
+          <xs:element name="Encoding" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+          <xs:element name="DocumentEncoding" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+          <xs:element name="Charset" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+          <xs:element name="WindowTitle" minOccurs="0" type="xs:string"/>
+          <xs:element name="DocumentTitle" minOccurs="0" type="xs:string"/>
+          <xs:element name="AdditionalArguments" minOccurs="0">
+            <xs:complexType><xs:sequence>
+              <xs:element name="Item" minOccurs="0" maxOccurs="unbounded" type="xs:string"/>
+            </xs:sequence></xs:complexType>
+          </xs:element>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CapabilityConfiguration" type="DocumentContentType">
+    <xs:annotation>
+      <xs:documentation>Root Java native-documentation capability configuration.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+</xs:schema>

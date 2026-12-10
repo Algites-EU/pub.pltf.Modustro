@@ -1,18 +1,18 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import eu.algites.pltf.modustro.builder.model.publication.*;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationExecutionLineage;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationExecutionStep;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayloadFile;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationResult;
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationOutputKind;
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationStability;
+import eu.algites.pltf.modustro.builder.publication.model.*;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationExecutionLineage;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationExecutionStep;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayloadFile;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationResult;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationOutputKind;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationStability;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.file.Files;

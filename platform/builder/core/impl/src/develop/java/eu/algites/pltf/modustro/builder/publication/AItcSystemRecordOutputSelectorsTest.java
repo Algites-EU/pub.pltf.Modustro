@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AInPublicationOutputKind;
+import eu.algites.pltf.modustro.builder.publication.model.AInPublicationOutputKind;
 import java.util.List;
 import org.testng.Assert;
 import org.testng.annotations.Test;

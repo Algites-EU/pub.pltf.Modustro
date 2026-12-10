@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
 import eu.algites.pltf.modustro.builder.model.AIxModelValidationException;
-import eu.algites.pltf.modustro.builder.model.publication.AIcGlobalPublicationDeployMetadata;
-import eu.algites.pltf.modustro.builder.model.publication.AInGlobalPublicationState;
+import eu.algites.pltf.modustro.builder.publication.model.AIcGlobalPublicationDeployMetadata;
+import eu.algites.pltf.modustro.builder.publication.model.AInGlobalPublicationState;
 import java.time.Instant;
 import org.testng.Assert;
 import org.testng.annotations.Test;

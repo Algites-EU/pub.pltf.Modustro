@@ -29,7 +29,7 @@ public final class AItcBuilderCoreLayoutTest {
         Assert.assertTrue(Files.isRegularFile(locBuilder.resolve("core/intf/modustro-artifact.yml")));
         Assert.assertTrue(Files.isRegularFile(locBuilder.resolve("core/impl/modustro-artifact.yml")));
         Assert.assertTrue(Files.isRegularFile(locBuilder.resolve(
-                "core/intf/src/product/java/eu/algites/pltf/modustro/builder/model/schema/AIiSchemaDataLoader.java")));
+                "core/intf/src/product/java/eu/algites/pltf/modustro/builder/schema/model/AIiSchemaDataLoader.java")));
         Assert.assertTrue(Files.isRegularFile(locBuilder.resolve(
                 "core/impl/src/product/java/eu/algites/pltf/modustro/builder/schema/AIcJacksonSchemaDataLoader.java")));
         Assert.assertFalse(Files.exists(locBuilder.resolve("structureddata")));

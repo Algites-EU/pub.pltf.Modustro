@@ -1,6 +1,6 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.*;
+import eu.algites.pltf.modustro.builder.publication.model.*;
 import java.time.Instant;
 import java.util.Map;
 import java.util.LinkedHashMap;

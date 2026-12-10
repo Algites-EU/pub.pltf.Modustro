@@ -1,0 +1,12 @@
+{
+  "$schema": "https://defs.dev.algites.eu/api/jsonmetadefs/eu/algites/lib/common/defs/2020-12/dialect_1.jsonmetadef.schema.json",
+  "$id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+  "title": "Java environment capability identifiers",
+  "description": "Identifiers of build environment capabilities supported by the Java technology kind.",
+  "x-algites-schema-id": "eu.algites.pltf.modustro.builder.technology.technology-kind-java-capabilities",
+  "x-algites-schema-version": 1,
+  "type": "string",
+  "enum": [
+    "techenv:java:kotlin_compilation"
+  ]
+}

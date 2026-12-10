@@ -1,20 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/environment-requirements/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/environment-requirements/1" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:version="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/environment-requirements/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/environment-requirements/1" elementFormDefault="qualified">
+  <xs:import namespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/version-requirement/1" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/descriptor/version-requirement_1.xsd"/>
   <xs:annotation>
     <xs:documentation>Modustro Builder descriptor environment-requirements, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.environment-requirements.</xs:documentation>
   <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.environment-requirements</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
   <xs:element name="EnvironmentRequirements">
     <xs:complexType>
       <xs:all>
-        <xs:element name="Java" minOccurs="0">
-          <xs:complexType/>
-        </xs:element>
-        <xs:element name="Python" minOccurs="0">
-          <xs:complexType/>
-        </xs:element>
-        <xs:element name="Mps" minOccurs="0">
-          <xs:complexType/>
-        </xs:element>
+        <xs:element name="Java" minOccurs="0" type="version:VersionRequirement"/>
+        <xs:element name="Python" minOccurs="0" type="version:VersionRequirement"/>
+        <xs:element name="Mps" minOccurs="0" type="version:VersionRequirement"/>
       </xs:all>
     </xs:complexType>
   </xs:element>

@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 
-import eu.algites.pltf.modustro.builder.model.publication.*;
+import eu.algites.pltf.modustro.builder.publication.model.*;
 import java.net.URI;
 import java.time.Duration;
 import java.util.*;
@@ -169,14 +169,14 @@ public final class AIcPublicationDomainBridge {
     }
     private static AIngBuildExecutionFailurePolicy_1 AIcExecutionFailurePolicy(String aValue) {
         return Arrays.stream(AIngBuildExecutionFailurePolicy_1.values())
-                .filter(aPolicy -> aPolicy.wireValue().equals(aValue))
+                .filter(aPolicy -> aPolicy.code().equals(aValue))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Unsupported ExecutionFailurePolicy '" + aValue + "'."));
     }
     private static Map<String, Object> AIcEndpointMap(AIcPublicationEndpoint aEndpoint) {
         return AIcMap("Id", aEndpoint.id(), "ExecutionEnabled", aEndpoint.executionEnabled(), "PublicationUri", AIcUri(aEndpoint.publicationUri()),
                 "PublicationAdapter", aEndpoint.publicationAdapter(), "PublicationCredentialProfile", aEndpoint.publicationCredentialProfile(),
-                "ExecutionOrder", aEndpoint.executionOrder(), "ExecutionFailurePolicy", aEndpoint.executionFailurePolicy().wireValue(),
+                "ExecutionOrder", aEndpoint.executionOrder(), "ExecutionFailurePolicy", aEndpoint.executionFailurePolicy().code(),
                 "PublicationRetryCount", aEndpoint.publicationRetryCount(), "MaxConcurrentPublications", aEndpoint.maxConcurrentPublications(), "PublicationWaitForNextAttemptMillis", aEndpoint.publicationWaitForNextAttemptMillis(),
                 "PublicationAttemptTimeoutMillis", aEndpoint.publicationAttemptTimeoutMillis(), "ShowPublicationProgressIfPossible", aEndpoint.showPublicationProgressIfPossible(),
                 "Configuration", aEndpoint.configuration());

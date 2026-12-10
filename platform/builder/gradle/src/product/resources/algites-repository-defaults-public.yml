@@ -1,7 +1,7 @@
 # Shared Algites Java baseline. Artifact descriptors may override EnvironmentRequirements.Java.
 EnvironmentRequirements:
   Java:
-    Minimum: ">=17"
+    Minimum: {"Version": "17", "Inclusive": true}
     Prefer: "17"
 
 OutputPublications:

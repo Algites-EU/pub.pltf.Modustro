@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.execution.AIngBuildExecutionFailurePolicy_1;
+import eu.algites.pltf.modustro.builder.execution.model.AIngBuildExecutionFailurePolicy_1;
 
-import eu.algites.pltf.modustro.builder.model.publication.*;
+import eu.algites.pltf.modustro.builder.publication.model.*;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,7 +14,7 @@ import java.util.*;
 /** Converts one effective output-publication plan into publication jobs and finalization actions. */
 public final class AIcPublicationPlanner {
     /** Canonical schema field name until the publication descriptor itself is consumed as a generated model. */
-    private static final String SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY = "ExecutionFailurePolicy";
+    private static final String SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY = "ExecutionFailurePolicy";
 
     public List<AIcPublicationJob> plan(AIcPublicationPayload aRoot, Map<String, Object> aConfiguration,
             Map<String, Object> aContext, Path aDirectory) throws Exception {
@@ -94,7 +94,7 @@ public final class AIcPublicationPlanner {
                     Objects.toString(AIcValue(locItem, "OutputPublicationFinalizationActionAdapter", "outputPublicationFinalizationActionAdapter"), null),
                     AIcInt(locItem, 0, "ExecutionOrder", "executionOrder"),
                     AIcBuildExecutionFailurePolicy(AIcValueOrDefault(locItem,
-                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue(), SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY)),
+                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code(), SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY)),
                     AIcInt(locItem, 0, "RetryCount", "retryCount"),
                     AIcLong(locItem, 1000L, "WaitForNextAttemptMillis", "waitForNextAttemptMillis"),
                     AIcNullableLong(locItem, "AttemptTimeoutMillis", "attemptTimeoutMillis"),
@@ -115,7 +115,7 @@ public final class AIcPublicationPlanner {
                     Objects.toString(AIcValue(locItem, "ArtifactPublicationFinalizationActionAdapter", "artifactPublicationFinalizationActionAdapter"), null),
                     AIcInt(locItem, 0, "ExecutionOrder", "executionOrder"),
                     AIcBuildExecutionFailurePolicy(AIcValueOrDefault(locItem,
-                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue(), SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY)),
+                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code(), SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY)),
                     AIcInt(locItem, 0, "RetryCount", "retryCount"),
                     AIcLong(locItem, 1000L, "WaitForNextAttemptMillis", "waitForNextAttemptMillis"),
                     AIcNullableLong(locItem, "AttemptTimeoutMillis", "attemptTimeoutMillis"),
@@ -136,7 +136,7 @@ public final class AIcPublicationPlanner {
                     Objects.toString(AIcValue(locItem, "VersionScopePublicationFinalizationActionAdapter", "versionScopePublicationFinalizationActionAdapter"), null),
                     AIcInt(locItem, 0, "ExecutionOrder", "executionOrder"),
                     AIcBuildExecutionFailurePolicy(AIcValueOrDefault(locItem,
-                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue(), SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY)),
+                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code(), SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY)),
                     AIcInt(locItem, 0, "RetryCount", "retryCount"),
                     AIcLong(locItem, 1000L, "WaitForNextAttemptMillis", "waitForNextAttemptMillis"),
                     AIcNullableLong(locItem, "AttemptTimeoutMillis", "attemptTimeoutMillis"),
@@ -158,7 +158,7 @@ public final class AIcPublicationPlanner {
                 Objects.toString(AIcValue(aItem, "PublicationCredentialProfile", "publicationCredentialProfile"), null),
                 AIcInt(aItem, 0, "ExecutionOrder", "executionOrder"),
                 AIcBuildExecutionFailurePolicy(AIcValueOrDefault(aItem,
-                        AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue(), SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY)),
+                        AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code(), SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY)),
                 AIcInt(aItem, 0, "PublicationRetryCount", "publicationRetryCount"),
                 AIcNullablePositiveInt(aItem, "MaxConcurrentPublications", "maxConcurrentPublications"),
                 AIcLong(aItem, 1000L, "PublicationWaitForNextAttemptMillis", "publicationWaitForNextAttemptMillis"),
@@ -184,7 +184,7 @@ public final class AIcPublicationPlanner {
                     Objects.toString(AIcValue(locItem, "TargetPublicationEndpointId", "targetPublicationEndpointId"), null),
                     AIcInt(locItem, 0, "ExecutionOrder", "executionOrder"),
                     AIcBuildExecutionFailurePolicy(AIcValueOrDefault(locItem,
-                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.wireValue(), SCHEMA_FIELD_NAME__EXECUTION_FAILURE_POLICY)),
+                            AIngBuildExecutionFailurePolicy_1.FAIL_BUILD_ON_FAILURE.code(), SCHEMA_FIELD_NAME___EXECUTION_FAILURE_POLICY)),
                     AIcInt(locItem, 0, "RetryCount", "retryCount"),
                     AIcLong(locItem, 1000L, "WaitForNextAttemptMillis", "waitForNextAttemptMillis"),
                     AIcNullableLong(locItem, "AttemptTimeoutMillis", "attemptTimeoutMillis"),
@@ -198,7 +198,7 @@ public final class AIcPublicationPlanner {
     private static AIngBuildExecutionFailurePolicy_1 AIcBuildExecutionFailurePolicy(Object aValue) {
         String locValue = Objects.toString(aValue, "");
         return Arrays.stream(AIngBuildExecutionFailurePolicy_1.values())
-                .filter(aPolicy -> aPolicy.wireValue().equals(locValue))
+                .filter(aPolicy -> aPolicy.code().equals(locValue))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Unsupported ExecutionFailurePolicy '" + locValue + "'."));

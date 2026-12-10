@@ -9,8 +9,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.deser.DeserializationProblemHandler;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import eu.algites.pltf.modustro.builder.model.schema.AIiSchemaDataLoader;
-import eu.algites.pltf.modustro.builder.model.schema.AInSchemaDataFormat;
+import eu.algites.pltf.modustro.builder.schema.model.AIiSchemaDataLoader;
+import eu.algites.pltf.modustro.builder.schema.model.AInSchemaDataFormat;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;

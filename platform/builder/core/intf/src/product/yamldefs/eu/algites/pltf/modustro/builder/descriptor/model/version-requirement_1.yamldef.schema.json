@@ -6,91 +6,27 @@
   "x-algites-schema-version": 1,
   "$defs": {
     "VersionList": {
-      "oneOf": [
-        {
-          "type": "null"
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ItemsInheritancePolicy": {
+          "$ref": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.yamldef.schema.json",
+          "default": "merge_items_matching_key_preserve_missing"
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
-            },
-            "Items": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          },
-          "required": [
-            "Items"
-          ]
+        "Items": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
-      ]
-    },
-    "Boundary": {
-      "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "pattern": "^(?:(?:>=|>)[^<>=!\\s]+|[^<>=!\\s]+(?:<=|<))$"
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "Version": {
-              "type": "string",
-              "minLength": 1
-            },
-            "Inclusive": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "Version",
-            "Inclusive"
-          ]
-        }
-      ]
-    },
-    "MaximumBoundary": {
-      "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "pattern": "^(?:(?:<=|<)[^<>=!\\s]+|[^<>=!\\s]+(?:>=|>))$"
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "Version": {
-              "type": "string",
-              "minLength": 1
-            },
-            "Inclusive": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "Version",
-            "Inclusive"
-          ]
-        }
+      },
+      "required": [
+        "Items"
       ]
     },
     "VersionRequirement": {
@@ -105,10 +41,24 @@
           "minLength": 1
         },
         "Minimum": {
-          "$ref": "#/$defs/Boundary"
+          "$ref": "#/$defs/VersionBound"
+        },
+        "MinimumExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:(?:>=|>)[^<>=!\\s]+|[^<>=!\\s]+(?:<=|<))$"
         },
         "Maximum": {
-          "$ref": "#/$defs/MaximumBoundary"
+          "$ref": "#/$defs/VersionBound"
+        },
+        "MaximumExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:(?:<=|<)[^<>=!\\s]+|[^<>=!\\s]+(?:>=|>))$"
         },
         "MaximumStrict": {
           "type": [
@@ -156,10 +106,62 @@
               },
               "Prefer": {
                 "type": "null"
+              },
+              "MinimumExpression": {
+                "type": "null"
+              },
+              "MaximumExpression": {
+                "type": "null"
               }
             }
           }
+        },
+        {
+          "not": {
+            "required": [
+              "Minimum",
+              "MinimumExpression"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "Maximum",
+              "MaximumExpression"
+            ]
+          }
         }
+      ],
+      "x-algites-defscodegen-choice": {
+        "MinimumSelection": [
+          "Minimum",
+          "MinimumExpression"
+        ],
+        "MaximumSelection": [
+          "Maximum",
+          "MaximumExpression"
+        ]
+      }
+    },
+    "VersionBound": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Inclusive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "Version",
+        "Inclusive"
       ]
     }
   },

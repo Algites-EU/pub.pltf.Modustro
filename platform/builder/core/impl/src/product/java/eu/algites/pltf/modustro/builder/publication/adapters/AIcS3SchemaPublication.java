@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import eu.algites.pltf.modustro.builder.model.publication.*;
+import eu.algites.pltf.modustro.builder.publication.model.*;
 import eu.algites.pltf.modustro.builder.publication.AIcGlobalPublicationDeployMetadataResolver;
 import eu.algites.pltf.modustro.builder.publication.AIcGlobalPublicationPathValidator;
 import eu.algites.pltf.modustro.builder.publication.AIcPublicationAttemptContext;

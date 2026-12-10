@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.publication;
 
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationEndpoint;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationFinalizationAction;
-import eu.algites.pltf.modustro.builder.model.publication.AIcPublicationPayload;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationEndpoint;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationFinalizationAction;
+import eu.algites.pltf.modustro.builder.publication.model.AIcPublicationPayload;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +15,7 @@ public record AIcPublicationJob(
         List<AIcPublicationFinalizationAction> publicationFinalizationActions,
         Map<String, AIcPublicationEndpoint> publicationEndpointRegistry) {
     public AIcPublicationJob {
-        configuration = eu.algites.pltf.modustro.builder.model.publication.AIcPublicationValues.freeze(configuration);
+        configuration = eu.algites.pltf.modustro.builder.publication.model.AIcPublicationValues.freeze(configuration);
         publicationFinalizationActions = List.copyOf(publicationFinalizationActions == null ? List.of() : publicationFinalizationActions);
         publicationEndpointRegistry = Map.copyOf(publicationEndpointRegistry == null ? Map.of() : publicationEndpointRegistry);
     }

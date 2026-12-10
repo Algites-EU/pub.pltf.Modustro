@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:inheritance="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:algites:modustro:builder:model:technology-kinds:1" targetNamespace="urn:algites:modustro:builder:model:technology-kinds:1" elementFormDefault="qualified">
+  <xs:import namespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd" schemaLocation="https://defs.dev.algites.eu/api/xmldefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.xsd"/>
+  <xs:annotation>
+    <xs:documentation>Configures artifact technology selections, output types and capability overrides.</xs:documentation>
+    <xs:appinfo>
+      <DefinitionVersion>1</DefinitionVersion>
+      <Note>XML uses the extended representation; YAML/JSON additionally support the compact string-list representation.</Note>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:simpleType name="BuildOutputTypeId">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TechnologyKindId">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:pattern value="[a-z][a-z0-9_-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="BuildOutputTypeItem">
+    <xs:sequence>
+      <xs:element name="BuildOutputType" type="BuildOutputTypeId">
+        </xs:element>
+      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CapabilityItem">
+    <xs:sequence>
+      <xs:element name="Capability">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Enabled" type="xs:boolean" minOccurs="0" nillable="true"/>
+      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BuildOutputTypes">
+    <xs:sequence>
+      <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0" default="merge_items_matching_key_preserve_missing"/>
+      <xs:element name="Items" type="BuildOutputTypeItem" minOccurs="0" maxOccurs="unbounded">
+        </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Capabilities">
+    <xs:sequence>
+      <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0" default="merge_items_matching_key_preserve_missing"/>
+      <xs:element name="Items" type="CapabilityItem" minOccurs="0" maxOccurs="unbounded">
+        </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BuildOutputTypeIds">
+    <xs:annotation>
+      <xs:appinfo>
+        <dcg:x-algites-defscodegen-collection-wrapper>true</dcg:x-algites-defscodegen-collection-wrapper>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Item" type="BuildOutputTypeId" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:appinfo>
+            <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TechnologyKindIds">
+    <xs:annotation>
+      <xs:appinfo>
+        <dcg:x-algites-defscodegen-collection-wrapper>true</dcg:x-algites-defscodegen-collection-wrapper>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Item" type="TechnologyKindId" minOccurs="1" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:appinfo>
+            <dcg:x-algites-defscodegen-collection-unique-items>true</dcg:x-algites-defscodegen-collection-unique-items>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:group name="BuildOutputTypesSelection">
+    <xs:choice>
+      <xs:element name="BuildOutputTypes" type="BuildOutputTypes"/>
+      <xs:element name="BuildOutputTypeIds" type="BuildOutputTypeIds"/>
+    </xs:choice>
+  </xs:group>
+  <xs:complexType name="TechnologyKindItem">
+    <xs:sequence>
+      <xs:element name="TechnologyKind" type="TechnologyKindId">
+        </xs:element>
+      <xs:group ref="BuildOutputTypesSelection" minOccurs="0"/>
+      <xs:element name="Capabilities" type="Capabilities" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TechnologyKinds">
+    <xs:sequence>
+      <xs:element name="ItemsInheritancePolicy" type="inheritance:ListMergeStrategy" minOccurs="0" default="merge_items_matching_key_preserve_missing"/>
+      <xs:element name="Items" type="TechnologyKindItem" minOccurs="0" maxOccurs="unbounded">
+        </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TechnologyKinds" type="TechnologyKinds"/>
+</xs:schema>

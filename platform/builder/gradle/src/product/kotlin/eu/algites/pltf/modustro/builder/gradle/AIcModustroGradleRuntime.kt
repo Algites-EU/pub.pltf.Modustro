@@ -12,7 +12,7 @@ class AIcModustroGradleRuntime(aSettings: Settings) {
     internal var buildRootRelativePath: String = "."
     internal var resolvedMetadata: Map<String, Any?>? = null
 
-    val inputSubscriptionClass: Class<*> = eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription::class.java
+    val inputSubscriptionClass: Class<*> = eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription::class.java
     val resolveMap = fun(aRoot: File, aPath: String?, aKind: String?, aName: String?, aVisibility: String?): Map<String, Any?> {
         val locJson = locProviders.of(AIcModustroMetadataValueSource::class.java) {
             parameters.repositoryDirectory.set(aRoot)

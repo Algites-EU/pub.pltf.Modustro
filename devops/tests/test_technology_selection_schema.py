@@ -14,7 +14,8 @@ BUILDER = 'eu/algites/pltf/modustro/builder'
 
 def validator(family, path):
     schemas = {}
-    for resource in PRODUCT.joinpath(family).rglob('*.schema.json'):
+    roots = (PRODUCT / family, ROOT.parent / 'pub.lib.General/common/util/src/product' / family)
+    for resource in (file for root in roots for file in root.rglob('*.schema.json')):
         schema = json.loads(resource.read_text())
         if '$id' in schema:
             schemas[schema['$id']] = schema
@@ -48,17 +49,20 @@ def test_descriptor_choices(family, suffix, name, key, required):
     descriptor = v.schema['$defs']['DocumentContent']['properties'][key]
     assert descriptor['x-algites-defscodegen-choice']['TechnologyKindsSelection'] == ['TechnologyKinds', 'TechnologyKindIds']
     props = descriptor['properties']
-    tech = props['TechnologyKinds']['properties']['Items']['items']['properties']
+    common = schemas[props['TechnologyKinds']['$ref']]
+    tech = common['$defs']['TechnologyKindItem']['properties']
     assert tech['TechnologyKind'] == props['TechnologyKindIds']['items']
-    assert tech['BuildOutputTypes']['properties']['Items']['items']['properties']['BuildOutputType'] == tech['BuildOutputTypeIds']['items']
-    for reference in (tech['TechnologyKind'], tech['BuildOutputTypeIds']['items']):
+    assert props['TechnologyKindIds'] == common['$defs']['TechnologyKindIds']
+    output_id = common['$defs']['BuildOutputTypeIds']['items']
+    assert common['$defs']['BuildOutputTypeItem']['properties']['BuildOutputType'] == output_id
+    for reference in (tech['TechnologyKind'], output_id):
         assert schemas[reference['$ref']]['type'] == 'string'
         assert 'enum' not in schemas[reference['$ref']]
 
 
 @pytest.mark.parametrize('family,suffix', [('jsondefs', 'jsondef'), ('yamldefs', 'yamldef')])
 def test_standalone_complex_technology_kinds(family, suffix):
-    v, _ = validator(family, f'{BUILDER}/model/technology/technology-kinds_1.{suffix}.schema.json')
+    v, _ = validator(family, f'{BUILDER}/technology/model/technology-kinds_1.{suffix}.schema.json')
     assert v.is_valid({'Items': [{'TechnologyKind': 'future-tech', 'BuildOutputTypeIds': ['future-output']}]})
     assert v.is_valid({'Items': [{'TechnologyKind': 'future-tech', 'BuildOutputTypes': {'Items': []}}]})
     assert not v.is_valid({'Items': [{'TechnologyKind': 'future-tech', 'BuildOutputTypes': {'Items': []},

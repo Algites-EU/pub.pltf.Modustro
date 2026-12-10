@@ -23,7 +23,9 @@ import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 
-from clean_generated import generated_directories
+import yaml
+
+from clean_generated import generated_directories, session_paths
 from codegen_settings import defs_settings, setting, filename_composition
 
 SOURCE_KINDS = ('jsondefs', 'yamldefs', 'xmldefs')
@@ -145,6 +147,8 @@ def _applicable_artifacts(repository: Path, root: Path) -> dict[tuple[Path, str]
     """Discover generated target technologies together with source schema types."""
     outputs: dict[tuple[Path, str], set[str]] = {}
     for target in generated_directories(repository, root):
+        if target.name not in ('java.gen', 'python.gen'):
+            continue
         artifact = target.parent.parent.parent
         if not (artifact / 'modustro-artifact.yml').is_file():
             raise ValueError(f'Undeclared generated source root: {target}')
@@ -161,6 +165,19 @@ def _applicable_artifacts(repository: Path, root: Path) -> dict[tuple[Path, str]
             if directory.is_dir() and _schema_files(directory, kind):
                 kinds.append(kind)
         if kinds:
+            # Existing generation roots opt the branch into Defs generation.
+            # A second declared native technology must not be silently omitted
+            # merely because its output directory has not yet been created.
+            descriptor = yaml.safe_load((artifact / 'modustro-artifact.yml').read_text(encoding='utf-8')) or {}
+            technology = (descriptor.get('Artifact') or {}).get('TechnologyKinds') or {}
+            for item in technology.get('Items') or ():
+                language = item.get('TechnologyKind')
+                if language in ('java', 'python'):
+                    destination = source / (language + '.gen')
+                    if destination.is_symlink():
+                        raise ValueError(f'Refusing symlinked generated root: {destination}')
+                    destination.mkdir(exist_ok=True)
+                    languages.add(language)
             result[(artifact, branch)] = sorted(languages), kinds
     return result
 
@@ -373,10 +390,13 @@ def _python_contract_source(path: Path) -> bool:
 def _sdo_python_artifacts(repository: Path, root: Path) -> list[tuple[Path, str]]:
     """Find DataObject sources even if their .gen output directory is absent."""
     found = []
+    chosen = session_paths(repository, root)
     for declaration in sorted(root.rglob('modustro-artifact.yml')):
         if any(part in _SKIPPED for part in declaration.relative_to(root).parts):
             continue
         artifact = declaration.parent
+        if chosen is not None and artifact not in chosen:
+            continue
         for branch in ('product', 'develop'):
             source = artifact / 'src' / branch
             generated = source / 'python.gen'
@@ -443,7 +463,7 @@ def generate_sdo_python(repository: Path, root: Path, output: Path) -> int:
             arguments = [
                 f'--repository-root={repository}',
                 '--codegen-validate-one-input-at-a-time-only=' + _validation_policy(),
-                '--cleanup-output-folder-before-generation=' + _cleanup_policy(),
+                '--cleanup-output-folder-before-generation=false',
                 f'--sdo-input-paths:python={staging}',
                 f'--technology-sdointf-output-dir:python={destination}',
                 f'--technology-sdoimpl-output-dir:python={destination}',
@@ -480,14 +500,6 @@ def _validation_policy() -> str:
     return value
 
 
-def _cleanup_policy() -> str:
-    """Return the validated, default-disabled cleanup option for both CLIs."""
-    value = os.environ.get('MODUSTRO_CODEGEN_CLEANUP_OUTPUT_FOLDER_BEFORE_GENERATION', 'false')
-    if value not in {'true', 'false'}:
-        raise ValueError('MODUSTRO_CODEGEN_CLEANUP_OUTPUT_FOLDER_BEFORE_GENERATION must be true or false')
-    return value
-
-
 def _native_settings_owner(repository: Path) -> Path:
     """Find the published Defs settings profile in declared source checkouts."""
     checkouts = _source_checkouts(repository)
@@ -500,6 +512,37 @@ def _native_settings_owner(repository: Path) -> Path:
                             + ', '.join(map(str, checkouts)))
 
 
+def _defs_input_paths(repository: Path, artifact: Path, branch: str,
+                      kinds: list[str]) -> list[str]:
+    """Select generation inputs; validation-only schemas remain dependency resources."""
+    from selfhosting import policies
+    source = artifact / 'src' / branch
+    defaults = [(source / kind).relative_to(repository).as_posix() for kind in kinds]
+    configured = policies(repository).get('DefsInputPaths') or {}
+    if not isinstance(configured, dict):
+        raise ValueError('DefsInputPaths must map artifact source branches to input paths')
+    key = source.relative_to(repository).as_posix()
+    if key not in configured:
+        return defaults
+    paths = configured[key]
+    if not isinstance(paths, list) or not paths:
+        raise ValueError(f'DefsInputPaths: expected nonempty list for {key}')
+    result = []
+    for value in paths:
+        if not isinstance(value, str):
+            raise ValueError(f'DefsInputPaths: expected path string for {key}')
+        relative = Path(value)
+        if relative.is_absolute() or '..' in relative.parts or ';' in value:
+            raise ValueError(f'DefsInputPaths: unsafe path {value!r}')
+        path = source / relative
+        if not relative.parts or relative.parts[0] not in kinds or not path.exists():
+            raise ValueError(f'DefsInputPaths: missing or unsupported schema path {path}')
+        if path.resolve() != path.absolute():
+            raise ValueError(f'DefsInputPaths: symlinked schema path {path}')
+        result.append(path.relative_to(repository).as_posix())
+    return result
+
+
 def _qualified_defs_arguments(repository: Path, artifact: Path, branch: str,
                               languages: list[str], kinds: list[str],
                               settings_owner: Path) -> list[str]:
@@ -507,7 +550,7 @@ def _qualified_defs_arguments(repository: Path, artifact: Path, branch: str,
     source = artifact / 'src' / branch
     arguments = [f'--repository-root={repository}',
                  '--codegen-validate-one-input-at-a-time-only=' + _validation_policy(),
-                 '--cleanup-output-folder-before-generation=' + _cleanup_policy()]
+                 '--cleanup-output-folder-before-generation=false']
     mapped = os.environ.get('MODUSTRO_BOOTSTRAP_SCHEMA_LOCATIONS_PROPERTY_FILE')
     if mapped:
         location = Path(mapped).resolve(strict=True)
@@ -519,7 +562,7 @@ def _qualified_defs_arguments(repository: Path, artifact: Path, branch: str,
     checkouts = _source_checkouts(repository)
     for language in languages:
         settings = defs_settings(settings_owner, language)
-        paths = [(source / kind).relative_to(repository).as_posix() for kind in kinds]
+        paths = _defs_input_paths(repository, artifact, branch, kinds)
         arguments.append(f'--defs-input-paths:{language}=' + ';'.join(paths))
         # Explicitly selected dependency roots are lookup-only: no generated
         # contract is selected merely because it lives in a dependency.

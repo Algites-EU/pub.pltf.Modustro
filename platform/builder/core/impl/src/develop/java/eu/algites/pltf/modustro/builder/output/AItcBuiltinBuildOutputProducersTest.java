@@ -1,8 +1,8 @@
 package eu.algites.pltf.modustro.builder.output;
 
-import eu.algites.pltf.modustro.builder.model.output.AInBuildOutputProductionInput;
-import eu.algites.pltf.modustro.builder.model.output.AInBuildOutputProductionKind;
-import eu.algites.pltf.modustro.builder.model.source.AIcPreparedSourceSet;
+import eu.algites.pltf.modustro.builder.output.model.AInBuildOutputProductionInput;
+import eu.algites.pltf.modustro.builder.output.model.AInBuildOutputProductionKind;
+import eu.algites.pltf.modustro.builder.source.model.AIcPreparedSourceSet;
 import java.util.List;
 import java.util.Set;
 import org.testng.Assert;

@@ -1,111 +1,110 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/input-subscriptions/1" targetNamespace="https://defs.dev.algites.eu/ns/eu/algites/pltf/modustro/builder/descriptor/input-subscriptions/1" elementFormDefault="qualified">
   <xs:annotation>
     <xs:documentation>Modustro Builder descriptor input-subscriptions, version 1; contract identifier: eu.algites.pltf.modustro.builder.descriptor.input-subscriptions.</xs:documentation>
-  <xs:appinfo><SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.input-subscriptions</SchemaIdentifier><SchemaVersion>1</SchemaVersion></xs:appinfo></xs:annotation>
+    <xs:appinfo>
+      <SchemaIdentifier>eu.algites.pltf.modustro.builder.descriptor.input-subscriptions</SchemaIdentifier>
+      <SchemaVersion>1</SchemaVersion>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:complexType name="InputSubscriptionsDeclaration">
+    <xs:sequence>
+      <xs:element name="InputSelector">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="native_product_sources"/>
+            <xs:enumeration value="native_product_binaries"/>
+            <xs:enumeration value="native_product_documentation"/>
+            <xs:enumeration value="native_develop_sources"/>
+            <xs:enumeration value="native_develop_binaries"/>
+            <xs:enumeration value="native_develop_documentation"/>
+            <xs:enumeration value="modustro_docs_site"/>
+            <xs:enumeration value="schema_site"/>
+            <xs:enumeration value="native_outputs"/>
+            <xs:enumeration value="native_product_outputs"/>
+            <xs:enumeration value="native_develop_outputs"/>
+            <xs:enumeration value="native_sources"/>
+            <xs:enumeration value="native_binaries"/>
+            <xs:enumeration value="native_documentation"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="TechnologyKind">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Subscriptions" minOccurs="0" type="Subscription" maxOccurs="unbounded">
+        </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Subscription">
+    <xs:all>
+      <xs:element name="Id">
+        <xs:simpleType>
+          <xs:restriction base="xs:string"/>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Enabled" minOccurs="0" type="xs:boolean" default="true"/>
+      <xs:element name="Visibility" minOccurs="0" default="public">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="public"/>
+            <xs:enumeration value="private"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Stability" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="snapshot"/>
+            <xs:enumeration value="release"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SubscriptionUri" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:anyURI">
+            <xs:minLength value="1"/>
+            <xs:pattern value="[A-Za-z][A-Za-z0-9+.-]*:.*"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SubscriptionAdapter" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string"/>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SubscriptionCredentialProfile" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string"/>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SubscriptionOrder" minOccurs="0" type="xs:integer" default="0"/>
+      <xs:element name="MaxConcurrentSubscriptions" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Configuration" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:all>
+  </xs:complexType>
   <xs:element name="InputSubscriptions">
     <xs:complexType>
-      <xs:all>
-        <xs:element name="InputSubscriptions">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="InputSubscription" minOccurs="0" maxOccurs="unbounded">
-                <xs:complexType>
-                  <xs:all>
-                    <xs:element name="InputSelector">
-                      <xs:simpleType>
-                        <xs:restriction base="xs:string">
-                          <xs:enumeration value="native_product_sources"/>
-                          <xs:enumeration value="native_product_binaries"/>
-                          <xs:enumeration value="native_product_documentation"/>
-                          <xs:enumeration value="native_develop_sources"/>
-                          <xs:enumeration value="native_develop_binaries"/>
-                          <xs:enumeration value="native_develop_documentation"/>
-                          <xs:enumeration value="modustro_docs_site"/>
-                          <xs:enumeration value="schema_site"/>
-                          <xs:enumeration value="native_outputs"/>
-                          <xs:enumeration value="native_product_outputs"/>
-                          <xs:enumeration value="native_develop_outputs"/>
-                          <xs:enumeration value="native_sources"/>
-                          <xs:enumeration value="native_binaries"/>
-                          <xs:enumeration value="native_documentation"/>
-                        </xs:restriction>
-                      </xs:simpleType>
-                    </xs:element>
-                    <xs:element name="TechnologyKind">
-                      <xs:simpleType>
-                        <xs:restriction base="xs:string">
-                          <xs:minLength value="1"/>
-                        </xs:restriction>
-                      </xs:simpleType>
-                    </xs:element>
-                    <xs:element name="Subscriptions" minOccurs="0">
-                      <xs:complexType>
-                        <xs:sequence>
-                          <xs:element name="Subscription" minOccurs="0" maxOccurs="unbounded">
-                            <xs:complexType>
-                              <xs:all>
-                                <xs:element name="Id">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string"/>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="Enabled" minOccurs="0" type="xs:boolean"/>
-                                <xs:element name="Visibility" minOccurs="0">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string">
-                                      <xs:enumeration value="public"/>
-                                      <xs:enumeration value="private"/>
-                                    </xs:restriction>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="Stability" minOccurs="0">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string">
-                                      <xs:enumeration value="snapshot"/>
-                                      <xs:enumeration value="release"/>
-                                    </xs:restriction>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="SubscriptionUri" minOccurs="0">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string">
-                                      <xs:minLength value="1"/>
-                                    </xs:restriction>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="SubscriptionAdapter" minOccurs="0">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string"/>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="SubscriptionCredentialProfile" minOccurs="0">
-                                  <xs:simpleType>
-                                    <xs:restriction base="xs:string"/>
-                                  </xs:simpleType>
-                                </xs:element>
-                                <xs:element name="SubscriptionOrder" minOccurs="0" type="xs:integer"/>
-                                <xs:element name="MaxConcurrentSubscriptions" minOccurs="0" type="xs:integer"/>
-                                <xs:element name="Configuration" minOccurs="0">
-                                  <xs:complexType>
-                                    <xs:sequence>
-                                      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
-                                    </xs:sequence>
-                                  </xs:complexType>
-                                </xs:element>
-                              </xs:all>
-                            </xs:complexType>
-                          </xs:element>
-                        </xs:sequence>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:all>
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-      </xs:all>
+      <xs:sequence>
+        <xs:element name="InputSubscriptions" type="InputSubscriptionsDeclaration" maxOccurs="unbounded">
+          </xs:element>
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
 </xs:schema>

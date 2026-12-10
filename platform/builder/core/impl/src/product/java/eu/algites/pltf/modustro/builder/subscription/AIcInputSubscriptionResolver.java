@@ -1,7 +1,7 @@
 package eu.algites.pltf.modustro.builder.subscription;
 
-import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscription;
-import eu.algites.pltf.modustro.builder.model.subscription.AIcInputSubscriptionCatalog;
+import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscription;
+import eu.algites.pltf.modustro.builder.subscription.model.AIcInputSubscriptionCatalog;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

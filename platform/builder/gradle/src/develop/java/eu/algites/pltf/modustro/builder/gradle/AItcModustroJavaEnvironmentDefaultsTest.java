@@ -28,12 +28,12 @@ public final class AItcModustroJavaEnvironmentDefaultsTest {
         String locStandalone = Files.readString(locRepository.resolve(
                 "platform/builder/gradle/build.gradle.kts"));
         for (String locConfig : new String[] {locDefaults}) {
-            Assert.assertTrue(locConfig.contains("EnvironmentRequirements:\n  Java:\n    Minimum: \">=17\"\n    Prefer: \"17\""),
+            Assert.assertTrue(locConfig.contains("EnvironmentRequirements:\n  Java:\n    Minimum: {\"Version\": \"17\", \"Inclusive\": true}\n    Prefer: \"17\""),
                     "A Java 17 environment requirement must be present.");
         }
-        Assert.assertTrue(locStandalone.contains("jvmToolchain(17)"),
-                "The standalone bootstrap must use Java 17.");
-        Assert.assertTrue(locDescriptor.contains("Minimum: \">=17\""),
+        Assert.assertTrue(locDescriptor.contains("Prefer: \"17\"") && locStandalone.contains("embeddedKotlinVersion"),
+                "The bootstrap must derive Kotlin from the Java environment and Gradle Kotlin version.");
+        Assert.assertTrue(locDescriptor.contains("Minimum: {\"Version\": \"17\", \"Inclusive\": true}"),
                 "The published Gradle plugin must declare Java 17 as its minimum runtime.");
     }
 }

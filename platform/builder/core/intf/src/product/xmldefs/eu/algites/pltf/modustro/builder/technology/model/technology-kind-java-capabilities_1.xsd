@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities" version="1">
+  <xs:annotation><xs:documentation>Identifiers of build environment capabilities supported by the Java technology kind.</xs:documentation></xs:annotation>
+  <xs:simpleType name="technology-kind-java-capabilities">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="techenv:java:kotlin_compilation"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

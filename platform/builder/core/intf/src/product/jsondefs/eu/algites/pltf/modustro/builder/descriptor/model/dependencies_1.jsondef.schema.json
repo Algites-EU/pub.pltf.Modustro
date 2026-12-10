@@ -5,45 +5,109 @@
   "x-algites-schema-id": "eu.algites.pltf.modustro.builder.descriptor.dependencies",
   "x-algites-schema-version": 1,
   "$defs": {
+    "Usage": {
+      "type": "object",
+      "description": "Exactly one binding or executable Usage. Usage identifiers remain open and are resolved through CPDiscovery.",
+      "x-algites-defscodegen-choice": true,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "BindingUsage": {
+          "type": "string",
+          "pattern": "^(bind:[a-z][a-z0-9_]*|product_api|product_implementation|product_compile_only|product_compile_only_api|product_runtime_only|product_annotation_processor|develop_implementation|develop_compile_only|develop_runtime_only|develop_annotation_processor)$",
+          "description": "Registered bind: identifier; historical scalar aliases are normalized by Builder Core."
+        },
+        "ExecutableUsage": {
+          "$ref": "#/$defs/ExecutableUsage"
+        },
+        "TechnologyEnvironmentUsage": {
+          "type": "string",
+          "pattern": "^techenv:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$"
+        }
+      }
+    },
+    "ExecutableUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "UsageId",
+        "BuildExecutions"
+      ],
+      "properties": {
+        "UsageId": {
+          "type": "string",
+          "pattern": "^execute:[a-z][a-z0-9_]*$"
+        },
+        "BuildExecutions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BuildExecution"
+          }
+        }
+      }
+    },
+    "BuildExecution": {
+      "type": "object",
+      "required": [
+        "BuildExecutionId"
+      ],
+      "properties": {
+        "BuildExecutionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Phase": {
+          "enum": [
+            "RESOLVE",
+            "VERIFY_RESOLUTION",
+            "PREPARE",
+            "VERIFY_PREPARATION",
+            "COMPILE",
+            "VERIFY_COMPILATION",
+            "PACKAGE",
+            "VERIFY_PACKAGING",
+            "PUBLISH",
+            "VERIFY_PUBLISHING"
+          ]
+        },
+        "Skip": {
+          "type": "boolean"
+        },
+        "Configuration": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "NeedsBuildExecutions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "MustRunAfterNotSkippedExecutions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "PreferRunAfterNotSkippedExecutions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "Usages": {
       "type": "array",
       "minItems": 1,
-      "description": "Portable Modustro Usages: binding identifiers are scalars; execute:* names are keys of mappings containing BuildExecution arrays. Usage compatibility and uniqueness after inheritance are validated by Modustro Core.",
+      "description": "Portable Modustro Usages; each item is an explicit structural CHOICE.",
       "items": {
-        "oneOf": [
-          {
-            "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/binding-scalar_1.jsondef.schema.json"
-          },
-          {
-            "type": "string",
-            "enum": [
-              "product_api",
-              "product_implementation",
-              "product_compile_only",
-              "product_compile_only_api",
-              "product_runtime_only",
-              "product_annotation_processor",
-              "develop_implementation",
-              "develop_compile_only",
-              "develop_runtime_only",
-              "develop_annotation_processor"
-            ],
-            "deprecated": true,
-            "description": "Legacy scalar alias, normalized to its bind:* identity."
-          },
-          {
-            "type": "object",
-            "minProperties": 1,
-            "maxProperties": 1,
-            "patternProperties": {
-              "^execute:[a-z][a-z0-9_]*$": {
-                "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/usage/execution-list_1.jsondef.schema.json"
-              }
-            },
-            "additionalProperties": false,
-            "description": "Executable Usage contracts are resolved via CPDiscovery, not a closed enum."
-          }
-        ]
+        "$ref": "#/$defs/Usage"
       }
     },
     "RequiredBuildOutputTypes": {
@@ -244,12 +308,8 @@
               "const": "modustro"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
@@ -269,12 +329,8 @@
               "const": "java"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
@@ -294,17 +350,34 @@
               "const": "python"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
               "items": {
                 "$ref": "#/$defs/PythonDependencyItem"
+              }
+            }
+          },
+          "required": [
+            "DependencyKind",
+            "Items"
+          ]
+        },
+        {
+          "properties": {
+            "DependencyKind": {
+              "const": "techenv"
+            },
+            "ItemsInheritancePolicy": {
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
+            },
+            "Items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TechnologyEnvironmentDependencyItem"
               }
             }
           },
@@ -325,12 +398,8 @@
               "const": "modustro"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
@@ -350,12 +419,8 @@
               "const": "java"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
@@ -375,12 +440,8 @@
               "const": "python"
             },
             "ItemsInheritancePolicy": {
-              "type": "string",
-              "enum": [
-                "merge_missing_items",
-                "remove_missing_items"
-              ],
-              "default": "merge_missing_items"
+              "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/lib/common/object/merging/list-merge-strategy_1.jsondef.schema.json",
+              "default": "merge_items_matching_key_preserve_missing"
             },
             "Items": {
               "type": "array",
@@ -406,6 +467,36 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/DependencyConstraintGroup"
+      }
+    },
+    "TechnologyEnvironmentDependencyItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ArtifactId",
+        "Usages"
+      ],
+      "properties": {
+        "ArtifactId": {
+          "const": "techenv:java:kotlin_compilation"
+        },
+        "Usages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "TechnologyEnvironmentUsage": {
+                "const": "techenv:java:kotlin_compilation"
+              }
+            },
+            "required": [
+              "TechnologyEnvironmentUsage"
+            ],
+            "additionalProperties": false
+          }
+        }
       }
     }
   },
