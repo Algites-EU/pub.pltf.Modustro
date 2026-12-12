@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="Various refactorings and improvements of the schemes and structures tob e able to be processed with codegen facility. Bootstrap improvements">
+    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="bootstrap improvement.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/prepare.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/prepare.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/promote-canonical-gen-boot.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/promote-naming-gen-boot.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -516,7 +512,8 @@
     <MESSAGE value="Bootstrap added. Refactoring and new concept of reeingineering of builder with various generalizations has been created in the reference manual, this will be the base for next build tool redevelopment." />
     <MESSAGE value="A lot of improvements, madded the java files for implementation fo teh modustro building to get equivalent implementation for the java world" />
     <MESSAGE value="Various refactorings and improvements of the schemes and structures tob e able to be processed with codegen facility. Bootstrap improvements" />
-    <option name="LAST_COMMIT_MESSAGE" value="Various refactorings and improvements of the schemes and structures tob e able to be processed with codegen facility. Bootstrap improvements" />
+    <MESSAGE value="bootstrap improvement." />
+    <option name="LAST_COMMIT_MESSAGE" value="bootstrap improvement." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
