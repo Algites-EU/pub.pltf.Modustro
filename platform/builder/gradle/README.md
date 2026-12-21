@@ -5,6 +5,34 @@
 compiled here instead of being evaluated as Settings/Project script plugins;
 Input-subscription and output-publication normalization still delegates portable semantics to Core.
 
+## Optional licensing integration
+
+The consuming build may supply a local licensing script using the Gradle property
+`modustro.licensingScript` or the environment variable `MODUSTRO_LICENSING_SCRIPT`.
+The Gradle property takes precedence. Relative paths are resolved against the root
+project directory. No licensing script is discovered or downloaded by Modustro.
+
+For example, from an Algites repository with a sibling governance checkout:
+
+```bash
+./gradlew build -Pmodustro.licensingScript=../pub.gov.Algites/gradle/tool/licensing/algites-licensing.gradle.kts
+```
+
+The script is applied to the root project after repository metadata is available
+and before packaging metadata is resolved. It must register the root extra property
+`modustroLicensesForPathAndContentKind` with type
+`(String, String) -> List<Map<String, String?>>`. The optional root task
+`verifyModustroArtifactLicensing`, if present, is a dependency of Java JAR and Python
+project metadata generation tasks. These are provider-independent Modustro
+integration hooks. A consuming build can also provide the resolver directly
+without specifying a script. The Algites licensing script exposes both hooks
+through adapters while retaining its existing Algites-specific interfaces.
+
+Without a script or resolver, no additional license metadata is generated.
+Without a verification task, no licensing verification dependency is added.
+An explicitly configured blank or missing script, a script application failure,
+or a configured script that fails to supply the resolver is an error.
+
 ## Version Scope dependency defaults
 
 An omitted `VersionRequirement` on a `DependencyKind: modustro` dependency

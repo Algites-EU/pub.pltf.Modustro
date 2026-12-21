@@ -36,7 +36,12 @@ public final class AIcBuiltinTechnologyKindDefinitions {
             Set.of("java_classes_jar", "java_sources_jar"),
             Set.of("java_classes_jar"),
             "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
-            List.of(new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:kotlin_compilation", "Kotlin compilation", null))
+            List.of(new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:kotlin_compilation", "Kotlin compilation", null),
+                new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:gradle_plugin_development", "Gradle plugin development", null),
+                new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:gradle_api", "Gradle api", null),
+                new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:gradle_testkit", "Gradle testkit", null),
+                new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:gradle_local_groovy", "Gradle local groovy", null),
+                new AIcTechnologyKindEnvironmentCapabilityDefinition("techenv:java:gradle_plugin_test_metadata", "Gradle plugin test metadata", null))
         );
     }
 

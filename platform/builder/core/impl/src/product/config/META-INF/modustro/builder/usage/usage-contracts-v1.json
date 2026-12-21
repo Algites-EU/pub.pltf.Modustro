@@ -297,6 +297,96 @@
           "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
         }
       }
+    },
+    {
+      "usageId": "techenv:java:gradle_plugin_development",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "techenv:java:gradle_api",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "techenv:java:gradle_testkit",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "techenv:java:gradle_local_groovy",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
+    },
+    {
+      "usageId": "techenv:java:gradle_plugin_test_metadata",
+      "kind": "technology_environment",
+      "payloadSchemas": {
+        "JSON": {
+          "id": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.jsondef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json"
+        },
+        "YAML": {
+          "id": "https://defs.dev.algites.eu/api/yamldefs/eu/algites/pltf/modustro/builder/model/technology/technology-kind-java-capabilities_1.yamldef.schema.json",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json"
+        },
+        "XML": {
+          "id": "eu.algites.pltf.modustro.builder.model.technology.technology-kind-java-capabilities",
+          "resource": "eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd"
+        }
+      }
     }
   ]
 }

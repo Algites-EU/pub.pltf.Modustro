@@ -19,7 +19,7 @@ public final class AItcModustroPhaseZeroHardeningTest {
 
     @Test
     public void AIcSourceArchivesHaveSingleEffectiveProducer() throws IOException {
-        String locRoot = Files.readString(AIcRepositoryRoot().resolve(
+        String locRoot = Files.readString(AIsGovernanceSources.root().resolve(
             "gradle/tool/repository/modustro-root-build.gradle.kts"));
         Assert.assertTrue(locRoot.contains("duplicate sourcesJar disabled"));
         Assert.assertTrue(locRoot.contains("tasks.named<Jar>(\"sourcesJar\").configure { enabled = false }"));
@@ -38,7 +38,7 @@ public final class AItcModustroPhaseZeroHardeningTest {
 
     @Test
     public void AIcPhasePreflightProtectsIncludedBuilds() throws IOException {
-        Path locRoot = AIcRepositoryRoot();
+        Path locRoot = AIsGovernanceSources.root();
         String locPhases = Files.readString(locRoot.resolve("gradle/tool/repository/modustro-build-phase-tasks.gradle.kts"));
         String locController = Files.readString(locRoot.resolve("gradle/tool/repository/modustro-phase-controller.sh"));
         String locMain = Files.readString(locRoot.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));

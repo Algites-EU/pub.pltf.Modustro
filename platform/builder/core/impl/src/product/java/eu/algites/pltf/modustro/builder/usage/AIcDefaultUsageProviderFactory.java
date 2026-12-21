@@ -25,7 +25,12 @@ import eu.algites.pltf.modustro.builder.AIsBuilderProviderIds;
         "execute:source_generation",
         "execute:unit_test",
         "execute:integration_test",
-        "techenv:java:kotlin_compilation"})
+        "techenv:java:kotlin_compilation",
+        "techenv:java:gradle_plugin_development",
+        "techenv:java:gradle_api",
+        "techenv:java:gradle_testkit",
+        "techenv:java:gradle_local_groovy",
+        "techenv:java:gradle_plugin_test_metadata"})
 public final class AIcDefaultUsageProviderFactory
         extends AIcCachingCategoryProviderFactory<AIiUsageProvider, AIiCategoryProviderResolutionContext>
         implements AIiUsageProviderFactory {

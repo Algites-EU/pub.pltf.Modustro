@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:algites:modustro:builder:publication:global-publication-user-metadata:1" targetNamespace="urn:algites:modustro:builder:publication:global-publication-user-metadata:1" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.xsd" targetNamespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/publication/global-publication-user-metadata_1.xsd" elementFormDefault="qualified">
   <xs:annotation>
     <xs:documentation>Author-controlled source metadata used as input to global definition publication. Deployment-controlled fields are not accepted.</xs:documentation>
     <xs:appinfo>

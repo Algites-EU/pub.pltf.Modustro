@@ -26,7 +26,11 @@ public final class AItcModustroGovernanceScriptsTest {
         locEnvironment.keySet().removeIf(aName ->
             aName.startsWith("MODUSTRO_PUBLICATION_") ||
             aName.equals("MODUSTRO_PUBLISHING_INTENT") ||
-            aName.equals("MODUSTRO_OPERATION_INTENT"));
+            aName.equals("MODUSTRO_OPERATION_INTENT") ||
+            aName.equals("MODUSTRO_DEPENDENCY_MODE") ||
+            aName.equals("MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE") ||
+            aName.equals("MODUSTRO_GOVERNANCE_SOURCE_DIR") ||
+            aName.equals("MODUSTRO_PUBLIC_GOVERNANCE_REVISION"));
         return locEnvironment;
     }
 
@@ -46,6 +50,10 @@ public final class AItcModustroGovernanceScriptsTest {
             "MODUSTRO_PUBLICATION_NATIVE_PRODUCT_BINARIES", "FORCE_ON",
             "MODUSTRO_PUBLISHING_INTENT", "true",
             "MODUSTRO_OPERATION_INTENT", "publish",
+            "MODUSTRO_DEPENDENCY_MODE", "source",
+            "MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE", "source",
+            "MODUSTRO_GOVERNANCE_SOURCE_DIR", "/fixture/governance",
+            "MODUSTRO_PUBLIC_GOVERNANCE_REVISION", "fixture-revision",
             "JAVA_HOME", "/fixture/java");
         Assert.assertEquals(AIcFixtureEnvironment(locEnvironment), Map.of("JAVA_HOME", "/fixture/java"));
     }
@@ -59,11 +67,7 @@ public final class AItcModustroGovernanceScriptsTest {
     /** Verifies real Gradle script initialization, ancestor discovery and invocation overrides. */
     @Test(dataProvider = "entryPoints")
     public void AIcInitializesPublicationOverrides(boolean aRootBuild, boolean aLocalCopy) throws IOException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance repository sources.");
+        Path locRepository = AIsGovernanceSources.root();
         String locOverrides = Files.readString(locRepository.resolve(OVERRIDES_PATH));
         String locEntry = Files.readString(locRepository.resolve(aRootBuild
             ? "gradle/tool/repository/modustro-root-build.gradle.kts"
@@ -161,11 +165,7 @@ public final class AItcModustroGovernanceScriptsTest {
     /** Initializes all six phases from the real root bridge and verifies the prepare task graph. */
     @Test(dataProvider = "phaseScripts")
     public void AIcInitializesPhaseScript(boolean aLocalCopy) throws IOException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance repository sources.");
+        Path locRepository = AIsGovernanceSources.root();
         String locRelative = "gradle/tool/repository/modustro-build-phase-tasks.gradle.kts";
         String locPhaseScript = Files.readString(locRepository.resolve(locRelative));
         String locRoot = Files.readString(locRepository.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));

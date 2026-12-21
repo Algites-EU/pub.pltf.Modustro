@@ -26,7 +26,11 @@ public final class AItcUsageProviderFactoryTest {
         check(AIsBuilderProviderIds.ALGITES_DEFAULT.equals(locAnn.providerId()), "provider identifier mismatch");
         Set<String> locDeclared = Arrays.stream(locAnn.categories()).collect(Collectors.toSet());
         check(locDeclared.equals(AIcUsageContractCatalog.getBuiltinUsageIds()), "annotation/catalog drift");
-        check(locDeclared.size() == 14, "unexpected built-in category count");
+        Set<String> locEnvironmentIds = eu.algites.pltf.modustro.builder.catalog.AIcBuiltinTechnologyKindDefinitions
+                .javaDefinition().environmentCapabilityDefinitions().stream()
+                .map(definition -> definition.id()).collect(Collectors.toSet());
+        check(locEnvironmentIds.equals(locDeclared.stream().filter(id -> id.startsWith("techenv:"))
+                .collect(Collectors.toSet())), "technology environment catalog drift");
         for (String locId : locDeclared) {
             AIiUsageProvider locProvider = locFactory.createInstance(locId, null);
             check(locId.equals(locProvider.getDefinition().usageId()), "resolved wrong Usage ID: " + locId);

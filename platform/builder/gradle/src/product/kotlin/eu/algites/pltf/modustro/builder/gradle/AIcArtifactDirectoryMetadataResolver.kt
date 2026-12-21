@@ -1402,7 +1402,7 @@ fun AIcDependencyDefinitionsFromConfig(
                 locStructuredUsages.values.toSet()
             } else locUsagesRaw?.let { if (locDependencyKind == "techenv") AIcParseYamlRawStringList(it) else AIcParseYamlStringList(it) }?.toCollection(linkedSetOf()).orEmpty()
             if (locDependencyKind == "techenv") {
-                require(!aConstraint && locArtifactId == "techenv:java:kotlin_compilation" &&
+                require(!aConstraint && locArtifactId in AIsTechnologyEnvironment.SUPPORTED_CAPABILITIES &&
                     locUsages == setOf(locArtifactId) && locGroupId == null && locVariantId == null &&
                     aValues.keys.none { it.startsWith("$locItemPrefix.VersionRequirement") ||
                         it.startsWith("$locItemPrefix.RequiredBuildOutputTypes") }) {

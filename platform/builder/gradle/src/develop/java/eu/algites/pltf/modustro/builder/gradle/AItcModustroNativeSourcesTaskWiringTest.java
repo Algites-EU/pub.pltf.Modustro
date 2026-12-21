@@ -21,7 +21,7 @@ public final class AItcModustroNativeSourcesTaskWiringTest {
     @Test
     public void AIcUsesSingleProducerForNativeSources() throws IOException {
         Path locRepository = AIcRepository();
-        String locSource = Files.readString(locRepository.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));
+        String locSource = Files.readString(AIsGovernanceSources.root().resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));
         String locGradleInit = Files.readString(locRepository.resolve("platform/builder/gradle/build.gradle.kts"));
         Assert.assertTrue(locGradleInit.contains("`kotlin-dsl`"), "Kotlin DSL must remain enabled.");
         Assert.assertTrue(locSource.contains("plugins.hasPlugin(\"org.jetbrains.kotlin.jvm\")"),

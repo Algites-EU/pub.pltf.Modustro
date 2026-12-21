@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:algites:modustro:builder:model:capability-definition:1" targetNamespace="urn:algites:modustro:builder:model:capability-definition:1" elementFormDefault="qualified">
+<xs:schema xmlns:dcg="https://defs.dev.algites.eu/api/xmlmetadefs/eu/algites/tool/codegen/defs/xmlmetadef/annotations/collection-annotations_1.xmlmetadef.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/capability/model/capability-definition_1.xsd" targetNamespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/capability/model/capability-definition_1.xsd" elementFormDefault="qualified">
   <xs:annotation>
     <xs:documentation>Defines a Modustro Builder capability, the model scopes where it may be configured, and the optional schema that describes capability-specific configuration.</xs:documentation>
     <xs:appinfo>

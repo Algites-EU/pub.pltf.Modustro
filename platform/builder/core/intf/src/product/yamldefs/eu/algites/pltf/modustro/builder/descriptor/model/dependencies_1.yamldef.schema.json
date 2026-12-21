@@ -478,7 +478,14 @@
       ],
       "properties": {
         "ArtifactId": {
-          "const": "techenv:java:kotlin_compilation"
+          "enum": [
+            "techenv:java:kotlin_compilation",
+            "techenv:java:gradle_plugin_development",
+            "techenv:java:gradle_api",
+            "techenv:java:gradle_testkit",
+            "techenv:java:gradle_local_groovy",
+            "techenv:java:gradle_plugin_test_metadata"
+          ]
         },
         "Usages": {
           "type": "array",
@@ -488,7 +495,14 @@
             "type": "object",
             "properties": {
               "TechnologyEnvironmentUsage": {
-                "const": "techenv:java:kotlin_compilation"
+                "enum": [
+                  "techenv:java:kotlin_compilation",
+                  "techenv:java:gradle_plugin_development",
+                  "techenv:java:gradle_api",
+                  "techenv:java:gradle_testkit",
+                  "techenv:java:gradle_local_groovy",
+                  "techenv:java:gradle_plugin_test_metadata"
+                ]
               }
             },
             "required": [
@@ -497,7 +511,141 @@
             "additionalProperties": false
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:kotlin_compilation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:kotlin_compilation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_plugin_development"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:gradle_plugin_development"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_api"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:gradle_api"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_testkit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:gradle_testkit"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_local_groovy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:gradle_local_groovy"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_plugin_test_metadata"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "properties": {
+                    "TechnologyEnvironmentUsage": {
+                      "const": "techenv:java:gradle_plugin_test_metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "$comment": "New-generation schema; old descriptor schema identifiers remain unchanged and are not aliased."

@@ -20,6 +20,9 @@ Dependencies:
       - ArtifactId: techenv:java:kotlin_compilation
         Usages:
           - TechnologyEnvironmentUsage: techenv:java:kotlin_compilation
+      - ArtifactId: techenv:java:gradle_plugin_development
+        Usages:
+          - TechnologyEnvironmentUsage: techenv:java:gradle_plugin_development
   - DependencyKind: modustro
     Items:
       - GroupId: eu.algites.pltf.modustro.builder

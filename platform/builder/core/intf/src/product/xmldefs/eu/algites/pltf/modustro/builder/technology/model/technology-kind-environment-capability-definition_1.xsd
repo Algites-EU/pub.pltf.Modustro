@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:algites:modustro:builder:model:technology-kind-environment-capability-definition:1" targetNamespace="urn:algites:modustro:builder:model:technology-kind-environment-capability-definition:1" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-environment-capability-definition_1.xsd" targetNamespace="https://defs.dev.algites.eu/api/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-environment-capability-definition_1.xsd" elementFormDefault="qualified">
   <xs:complexType name="TechnologyKindEnvironmentCapabilityDefinitionType">
     <xs:sequence>
       <xs:element name="Id"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="techenv:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*"/></xs:restriction></xs:simpleType></xs:element>

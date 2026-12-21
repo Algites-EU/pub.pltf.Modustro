@@ -421,7 +421,14 @@
       ],
       "properties": {
         "ArtifactId": {
-          "const": "techenv:java:kotlin_compilation"
+          "enum": [
+            "techenv:java:kotlin_compilation",
+            "techenv:java:gradle_plugin_development",
+            "techenv:java:gradle_api",
+            "techenv:java:gradle_testkit",
+            "techenv:java:gradle_local_groovy",
+            "techenv:java:gradle_plugin_test_metadata"
+          ]
         },
         "Usages": {
           "type": "array",
@@ -430,7 +437,14 @@
           "items": {
             "oneOf": [
               {
-                "const": "techenv:java:kotlin_compilation"
+                "enum": [
+                  "techenv:java:kotlin_compilation",
+                  "techenv:java:gradle_plugin_development",
+                  "techenv:java:gradle_api",
+                  "techenv:java:gradle_testkit",
+                  "techenv:java:gradle_local_groovy",
+                  "techenv:java:gradle_plugin_test_metadata"
+                ]
               },
               {
                 "type": "object",
@@ -439,7 +453,14 @@
                 ],
                 "properties": {
                   "TechnologyEnvironmentUsage": {
-                    "const": "techenv:java:kotlin_compilation"
+                    "enum": [
+                      "techenv:java:kotlin_compilation",
+                      "techenv:java:gradle_plugin_development",
+                      "techenv:java:gradle_api",
+                      "techenv:java:gradle_testkit",
+                      "techenv:java:gradle_local_groovy",
+                      "techenv:java:gradle_plugin_test_metadata"
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -447,7 +468,189 @@
             ]
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:kotlin_compilation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:kotlin_compilation"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:kotlin_compilation"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_plugin_development"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:gradle_plugin_development"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:gradle_plugin_development"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_api"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:gradle_api"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:gradle_api"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_testkit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:gradle_testkit"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:gradle_testkit"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_local_groovy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:gradle_local_groovy"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:gradle_local_groovy"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArtifactId": {
+                "const": "techenv:java:gradle_plugin_test_metadata"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Usages": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "const": "techenv:java:gradle_plugin_test_metadata"
+                    },
+                    {
+                      "properties": {
+                        "TechnologyEnvironmentUsage": {
+                          "const": "techenv:java:gradle_plugin_test_metadata"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

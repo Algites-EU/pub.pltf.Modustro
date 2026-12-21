@@ -9,12 +9,7 @@ import org.testng.annotations.Test;
 /** Guards the publication preflight against being scheduled after compilation or upload. */
 public final class AItcModustroPublicationPreflightWiringTest {
     private static Path AIcRepository() throws IOException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance repository sources.");
-        return locRepository;
+        return AIsGovernanceSources.root();
     }
 
     /** The preflight must verify the actual serialized task inputs, not only inherited descriptors. */

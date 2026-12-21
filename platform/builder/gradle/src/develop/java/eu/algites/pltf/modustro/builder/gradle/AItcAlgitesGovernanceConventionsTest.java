@@ -13,11 +13,7 @@ public final class AItcAlgitesGovernanceConventionsTest {
     /** Keeps legacy references in documentation non-fatal while enforcing active descriptors. */
     @Test
     public void AIcDistinguishesDocumentationWarningsFromSourceFailures() throws IOException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance repository sources.");
+        Path locRepository = AIsGovernanceSources.root();
 
         Path locFixture = Files.createTempDirectory("algites-governance-conventions-");
         Path locValidationScript = Path.of("gradle/tool/validation/algites-governance-conventions.gradle.kts");

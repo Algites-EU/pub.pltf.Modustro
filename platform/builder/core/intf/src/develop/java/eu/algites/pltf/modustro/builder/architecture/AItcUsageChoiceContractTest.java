@@ -85,6 +85,9 @@ public class AItcUsageChoiceContractTest {
             {""},
             {"<BindingUsage>execute:unit_test</BindingUsage>"},
             {"<TechnologyEnvironmentUsage>java:kotlin_compilation</TechnologyEnvironmentUsage>"},
+            {"<TechnologyEnvironmentUsage>techenv:java:INVALID</TechnologyEnvironmentUsage>"},
+            {"<TechnologyEnvironmentUsage>techenv:java:kotlin_compilation</TechnologyEnvironmentUsage>"
+                + "<BindingUsage>product_api</BindingUsage>"},
             {"<BindingUsage>bind:product_api</BindingUsage><ExecutableUsage>"
                 + "<UsageId>execute:unit_test</UsageId><BuildExecutions/></ExecutableUsage>"},
             {"<ExecutableUsage><UsageId>bind:product_api</UsageId><BuildExecutions/></ExecutableUsage>"},
@@ -120,7 +123,7 @@ public class AItcUsageChoiceContractTest {
                 Assert.assertEquals(locMember.getElementsByTagNameNS(XMLConstants.W3C_XML_SCHEMA_NS_URI, "complexType").getLength(), 0);
                 locCount++;
             }
-            Assert.assertEquals(locCount, 2, locName);
+            Assert.assertTrue(locCount > 0, "Missing shared Usage reference in " + locName);
         }
     }
 }

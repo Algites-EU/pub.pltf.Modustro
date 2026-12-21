@@ -4,6 +4,11 @@
   <xs:simpleType name="technology-kind-java-capabilities">
     <xs:restriction base="xs:string">
       <xs:enumeration value="techenv:java:kotlin_compilation"/>
+      <xs:enumeration value="techenv:java:gradle_plugin_development"/>
+      <xs:enumeration value="techenv:java:gradle_api"/>
+      <xs:enumeration value="techenv:java:gradle_testkit"/>
+      <xs:enumeration value="techenv:java:gradle_local_groovy"/>
+      <xs:enumeration value="techenv:java:gradle_plugin_test_metadata"/>
     </xs:restriction>
   </xs:simpleType>
 </xs:schema>

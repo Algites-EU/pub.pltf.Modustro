@@ -25,11 +25,7 @@ public final class AItcModustroCredentialTaskTest {
     /** Both names write the same plan; requesting both executes the resolver once. */
     @Test(dataProvider = "taskNames")
     public void AIcPreservesWorkflowCredentialPlan(List<String> aTasks) throws IOException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance sources.");
+        Path locRepository = AIsGovernanceSources.root();
         String locSource = Files.readString(locRepository.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));
         String locTask = locSource.substring(locSource.indexOf("abstract class AIcResolveModustroRequiredCredentialsTask"),
             locSource.indexOf("/* Publishing invocation overrides must be available"));

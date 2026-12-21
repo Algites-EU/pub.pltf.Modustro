@@ -12,11 +12,7 @@ public final class AItcModustroPythonPackagingTest {
     /** Verifies that a legitimate package directory named build survives workspace staging. */
     @Test
     public void AIcPreservesBuildNamespaceAndMergedSources() throws IOException, InterruptedException {
-        Path locRepository = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locRepository != null && !Files.isRegularFile(locRepository.resolve("modustro-source-repository.yml"))) {
-            locRepository = locRepository.getParent();
-        }
-        if (locRepository == null) throw new IOException("Cannot locate governance repository sources.");
+        Path locRepository = AIsGovernanceSources.root();
         String locRootBuild = Files.readString(locRepository.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));
         String locStart = "val locPythonBuildAndManifestScript = \"\"\"\n";
         int locBegin = locRootBuild.indexOf(locStart) + locStart.length();

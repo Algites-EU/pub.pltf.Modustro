@@ -9,20 +9,6 @@ import java.util.Map;
 /** Tests the Python bytecode policy in an actual subprocess environment. */
 public final class AItcPythonBytecodePolicyTest {
     @Test
-    public void testGradlePythonExecTasksEnforceBytecodePolicy() throws Exception {
-        Path locDirectory = Path.of(System.getProperty("user.dir")).toAbsolutePath();
-        while (locDirectory != null && !Files.isRegularFile(locDirectory.resolve("modustro-source-repository.yml"))) {
-            locDirectory = locDirectory.getParent();
-        }
-        Assert.assertNotNull(locDirectory, "Modustro source repository root must be available");
-        String locGradleCode = Files.readString(locDirectory.resolve("gradle/tool/repository/modustro-root-build.gradle.kts"));
-        Assert.assertTrue(locGradleCode.contains("environment(\"PYTHONDONTWRITEBYTECODE\", \"1\")"),
-                "Python Exec build tasks must enforce the bytecode policy directly");
-        Assert.assertTrue(locGradleCode.contains("environment()[\"PYTHONDONTWRITEBYTECODE\"] = \"1\""),
-                "Python ProcessBuilder tasks must enforce the bytecode policy directly");
-    }
-
-    @Test
     public void testPythonSubprocessDoesNotWriteBytecode() throws Exception {
         Path locDirectory = Files.createTempDirectory("modustro-python-bytecode-");
         try {

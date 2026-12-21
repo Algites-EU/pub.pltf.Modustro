@@ -1,0 +1,33 @@
+$schema: https://defs.dev.algites.eu/api/yamldefs/eu/algites/tool/build/yamldefs/modustro-artifact_1.yamldef.schema.json
+Artifact:
+  Name: Modustro Builder bootstrap tool
+  Description: Independent bootstrap orchestration for Modustro source repositories.
+  TechnologyKinds:
+    Items:
+      - TechnologyKind: python
+        BuildOutputTypes:
+          Items:
+            - BuildOutputType: python_wheel
+            - BuildOutputType: python_sdist
+Dependencies:
+  - DependencyKind: python
+    Items:
+      - ArtifactId: PyYAML
+        Usages: [product_implementation]
+        VersionRequirement: {Minimum: {Version: "6.0", Inclusive: true}, Maximum: {Version: "7.0", Inclusive: false}, MaximumStrict: true}
+      - ArtifactId: packaging
+        Usages: [product_implementation]
+        VersionRequirement: {Minimum: {Version: "23.0", Inclusive: true}}
+      - ArtifactId: filelock
+        Usages: [product_implementation]
+        VersionRequirement: {Minimum: {Version: "3.13", Inclusive: true}}
+      - ArtifactId: pytest
+        Usages: [develop_implementation]
+        VersionRequirement: {Minimum: {Version: "8.0", Inclusive: true}, Maximum: {Version: "10.0", Inclusive: false}, MaximumStrict: true}
+      - ArtifactId: setuptools
+        Usages: [develop_implementation]
+        VersionRequirement: {Minimum: {Version: "69.0", Inclusive: true}}
+      - ArtifactId: wheel
+        Usages: [develop_implementation]
+      - ArtifactId: mypy
+        Usages: [develop_implementation]

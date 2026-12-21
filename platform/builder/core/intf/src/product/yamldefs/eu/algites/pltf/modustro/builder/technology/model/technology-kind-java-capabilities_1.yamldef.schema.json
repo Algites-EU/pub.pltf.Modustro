@@ -7,6 +7,11 @@
   "x-algites-schema-version": 1,
   "type": "string",
   "enum": [
-    "techenv:java:kotlin_compilation"
+    "techenv:java:kotlin_compilation",
+    "techenv:java:gradle_plugin_development",
+    "techenv:java:gradle_api",
+    "techenv:java:gradle_testkit",
+    "techenv:java:gradle_local_groovy",
+    "techenv:java:gradle_plugin_test_metadata"
   ]
 }
