@@ -4,57 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="bootstrap improvement.">
+    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="A lot of general improvements which will be probably partially taken over to main, but possibly not completely">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/build.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/generate_sources.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/normalize-canonical-bootstrap.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/prepare.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/prepare.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/sdo-java.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/sdo-java.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/selfhosting.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/tests/test_defs_seed_discovery.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/tests/test_defs_seed_discovery.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/workspace-session.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/workspace-session.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/devops/bootstrap/workspace-verification.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/workspace-verification.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/build/AItcPythonBytecodePolicyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/build/AItcPythonBytecodePolicyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/build/AItcPythonLayeredPackagingTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/schema/AItcBuilderCoreLayoutTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/usage/AItcUsageProviderFactoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/develop/java/eu/algites/pltf/modustro/builder/usage/AItcUsageProviderFactoryTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/config/META-INF/modustro/builder/usage/usage-contracts-v1.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/config/META-INF/modustro/builder/usage/usage-contracts-v1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/catalog/AIcBuiltinTechnologyKindDefinitions.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/catalog/AIcBuiltinTechnologyKindDefinitions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcDefaultUsageProviderFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/src/product/java/eu/algites/pltf/modustro/builder/usage/AIcDefaultUsageProviderFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/develop/java/eu/algites/pltf/modustro/builder/architecture/AItcUsageChoiceContractTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/develop/java/eu/algites/pltf/modustro/builder/architecture/AItcUsageChoiceContractTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/develop/python/test_usage_choice_contract.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/develop/python/test_usage_choice_contract.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.jsondef.schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/jsondefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.jsondef.schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/capability/model/capability-definition_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/capability/model/capability-definition_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact-set_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/descriptor/model/artifact_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/output/model/build-output-type-definition_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/output/model/build-output-type-definition_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/publication/model/global-publication-deploy-metadata_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/publication/model/global-publication-deploy-metadata_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/publication/model/global-publication-user-metadata_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/publication/model/global-publication-user-metadata_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-definition_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-definition_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-environment-capability-definition_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-environment-capability-definition_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kinds_1.xsd" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/xmldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kinds_1.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/descriptor/model/dependencies_1.yamldef.schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/pltf/modustro/builder/technology/model/technology-kind-java-capabilities_1.yamldef.schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-dependencies_1.yamldef.schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/src/product/yamldefs/eu/algites/tool/build/yamldefs/algites-dependencies_1.yamldef.schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/TECHNOLOGY-ENVIRONMENT.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/TECHNOLOGY-ENVIRONMENT.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcAlgitesGovernanceConventionsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcAlgitesGovernanceConventionsTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroBootstrapClasspathDependencyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroBootstrapClasspathDependencyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroCredentialTaskTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroCredentialTaskTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroGovernanceScriptsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroGovernanceScriptsTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroNativeSourcesTaskWiringTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroNativeSourcesTaskWiringTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPhaseZeroHardeningTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPhaseZeroHardeningTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPublicationPreflightWiringTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPublicationPreflightWiringTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPythonPackagingTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPythonPackagingTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPythonSnapshotTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/develop/java/eu/algites/pltf/modustro/builder/gradle/AItcModustroPythonSnapshotTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcArtifactDirectoryMetadataResolver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIcArtifactDirectoryMetadataResolver.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIsTechnologyEnvironment.kt" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/src/product/kotlin/eu/algites/pltf/modustro/builder/gradle/AIsTechnologyEnvironment.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/devops/bootstrap/codegen_settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/devops/bootstrap/codegen_settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/tool/bootstrap/src/product/python/eu/algites/pltf/modustro/builder/tool/bootstrap/engine/codegen_settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/tool/bootstrap/src/product/python/eu/algites/pltf/modustro/builder/tool/bootstrap/engine/codegen_settings.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,6 +36,24 @@
     </system>
   </component>
   <component name="Git.Settings">
+    <favorite-branches>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="feature/sdonew" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </favorite-branches>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="archive/sdorefactoring" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -111,23 +82,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0044703733457168" />
-      <entry key="MS500" value="1.5962807511378032" />
-      <entry key="S2" value="3.603806563441658" />
-      <entry key="S5" value="8.007193357298608" />
-      <entry key="S10" value="14.010178222607118" />
-      <entry key="S30" value="23.500025485334472" />
-      <entry key="S60" value="27.304715100435697" />
-      <entry key="M2" value="29.527316994784695" />
-      <entry key="M5" value="30.97894901453081" />
-      <entry key="M10" value="31.4839710740743" />
-      <entry key="M15" value="31.65474448897234" />
-      <entry key="M30" value="31.82675078420004" />
-      <entry key="H1" value="31.91321939612176" />
-      <entry key="H2" value="31.95660650907736" />
-      <entry key="H4" value="32.0110883792058" />
-      <entry key="D1" value="44.596598481807455" />
-      <entry key="W1" value="117.32471617582794" />
+      <entry key="MS100" value="1.7667497164310846" />
+      <entry key="MS500" value="3.979939594265458" />
+      <entry key="S2" value="8.661149134303647" />
+      <entry key="S5" value="11.36799503282922" />
+      <entry key="S10" value="12.581545556075056" />
+      <entry key="S30" value="13.502190153930202" />
+      <entry key="S60" value="13.747858839121086" />
+      <entry key="M2" value="13.918528354884822" />
+      <entry key="M5" value="17.127810894595257" />
+      <entry key="M10" value="27.075233349994114" />
+      <entry key="M15" value="34.987939530925104" />
+      <entry key="M30" value="47.67011152352861" />
+      <entry key="H1" value="56.64124063217462" />
+      <entry key="H2" value="61.98597032488441" />
+      <entry key="H4" value="64.93523200397988" />
+      <entry key="D1" value="79.94890293614674" />
+      <entry key="W1" value="153.13028494330592" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -149,23 +120,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.873929873187844" />
-      <entry key="MS500" value="1.3909638603590975" />
-      <entry key="S2" value="3.3793914855085676" />
-      <entry key="S5" value="7.8387128453575095" />
-      <entry key="S10" value="13.877275856786987" />
-      <entry key="S30" value="23.428671444134608" />
-      <entry key="S60" value="27.263410689218315" />
-      <entry key="M2" value="29.50500005095621" />
-      <entry key="M5" value="30.969584330680497" />
-      <entry key="M10" value="31.479212297271165" />
-      <entry key="M15" value="31.651554720378254" />
-      <entry key="M30" value="31.82514720728818" />
-      <entry key="H1" value="31.9124154218119" />
-      <entry key="H2" value="31.956203973795166" />
-      <entry key="H4" value="32.010886943166085" />
-      <entry key="D1" value="44.59656194610004" />
-      <entry key="W1" value="117.32470666592982" />
+      <entry key="MS100" value="1.6803589269828076" />
+      <entry key="MS500" value="3.94230389032876" />
+      <entry key="S2" value="8.640539225473656" />
+      <entry key="S5" value="11.357061724231965" />
+      <entry key="S10" value="12.575469337487903" />
+      <entry key="S30" value="13.500009862225173" />
+      <entry key="S60" value="13.746747949059175" />
+      <entry key="M2" value="13.917947228542888" />
+      <entry key="M5" value="17.12700163513395" />
+      <entry key="M10" value="27.07390882938728" />
+      <entry key="M15" value="34.98656604161852" />
+      <entry key="M30" value="47.66903063176184" />
+      <entry key="H1" value="56.64056051396209" />
+      <entry key="H2" value="61.985588620086666" />
+      <entry key="H4" value="64.93502974693885" />
+      <entry key="D1" value="79.94886464297564" />
+      <entry key="W1" value="153.13027514323826" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -179,35 +150,35 @@
     <option name="showLibraryContents" value="true" />
     <option name="showScratchesAndConsoles" value="false" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Algites Prepare Development.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;android.gradle.sync.needed&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/linhart1/Downloads/MODUSTRO-BUILDER-REFERENCE.md&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.3203267&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Algites Prepare Development.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "android.gradle.sync.needed": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "feature/sdonew",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/linhart1/Downloads/MODUSTRO-BUILDER-REFERENCE.md",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.3203267",
+    "settings.editor.selected.configurable": "Errors",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/.idea" />
@@ -561,7 +532,8 @@
     <MESSAGE value="A lot of improvements, madded the java files for implementation fo teh modustro building to get equivalent implementation for the java world" />
     <MESSAGE value="Various refactorings and improvements of the schemes and structures tob e able to be processed with codegen facility. Bootstrap improvements" />
     <MESSAGE value="bootstrap improvement." />
-    <option name="LAST_COMMIT_MESSAGE" value="bootstrap improvement." />
+    <MESSAGE value="A lot of general improvements which will be probably partially taken over to main, but possibly not completely" />
+    <option name="LAST_COMMIT_MESSAGE" value="A lot of general improvements which will be probably partially taken over to main, but possibly not completely" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
