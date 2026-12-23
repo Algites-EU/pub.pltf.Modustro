@@ -59,7 +59,7 @@ public final class AItcBuilderCoreLayoutTest {
         Assert.assertFalse(locImplementationDescriptor.contains("pub.lib.General_version.core"));
         Assert.assertTrue(locImplementationDescriptor.contains("Exact: \"1.1-SNAPSHOT\""));
         Assert.assertTrue(locImplementationDescriptor.contains("jackson-dataformat-xml"));
-        String locBootstrap = Files.readString(AIcSourceRoot().resolve("devops/bootstrap/build.sh"));
+        String locBootstrap = Files.readString(AIcSourceRoot().resolve("platform/builder/bootstrap/build.sh"));
         String locRuntimeDescriptor = Files.readString(
                 locBuilder.resolve("runtime/modustro-artifact.yml"));
         Assert.assertTrue(locBootstrap.contains("prepare.py"));
