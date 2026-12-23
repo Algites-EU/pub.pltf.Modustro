@@ -4,7 +4,41 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="bootstrap improvement." />
+    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release.">
+      <change afterPath="$PROJECT_DIR$/bootstrap-session-build-local-20261223-121312.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/SOURCE-MODE.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/SdoJavaInputs.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/clean_generated.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/codegen_settings.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate-canonical-contracts.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate_sources.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-bootstrap.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/normalize-canonical-bootstrap.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.lib.General.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.pltf.Modustro.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/schema-locations.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/selfhosting.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_bootstrap_promotion.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_empty_boot_folders.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/version_bounds.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-verification.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -60,23 +94,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0044703733457168" />
-      <entry key="MS500" value="1.5962807511378032" />
-      <entry key="S2" value="3.603806563441658" />
-      <entry key="S5" value="8.007193357298608" />
-      <entry key="S10" value="14.010178222607118" />
-      <entry key="S30" value="23.500025485334472" />
-      <entry key="S60" value="27.304715100435697" />
-      <entry key="M2" value="29.527316994784695" />
-      <entry key="M5" value="30.97894901453081" />
-      <entry key="M10" value="31.4839710740743" />
-      <entry key="M15" value="31.65474448897234" />
-      <entry key="M30" value="31.82675078420004" />
-      <entry key="H1" value="31.91321939612176" />
-      <entry key="H2" value="31.95660650907736" />
-      <entry key="H4" value="32.0110883792058" />
-      <entry key="D1" value="44.596598481807455" />
-      <entry key="W1" value="117.32471617582794" />
+      <entry key="MS100" value="1.0001037827262884" />
+      <entry key="MS500" value="1.282892848641683" />
+      <entry key="S2" value="3.983617637220711" />
+      <entry key="S5" value="9.246676860996471" />
+      <entry key="S10" value="16.636835754244597" />
+      <entry key="S30" value="34.192285866545575" />
+      <entry key="S60" value="44.566761933129555" />
+      <entry key="M2" value="51.79830577002767" />
+      <entry key="M5" value="57.044772058921886" />
+      <entry key="M10" value="58.97297325163545" />
+      <entry key="M15" value="59.637432122663064" />
+      <entry key="M30" value="60.36641600259805" />
+      <entry key="H1" value="62.33792843295746" />
+      <entry key="H2" value="70.27133212898215" />
+      <entry key="H4" value="83.30009328365689" />
+      <entry key="D1" value="117.80251259881081" />
+      <entry key="W1" value="196.51150896351595" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -98,23 +132,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.873929873187844" />
-      <entry key="MS500" value="1.3909638603590975" />
-      <entry key="S2" value="3.3793914855085676" />
-      <entry key="S5" value="7.8387128453575095" />
-      <entry key="S10" value="13.877275856786987" />
-      <entry key="S30" value="23.428671444134608" />
-      <entry key="S60" value="27.263410689218315" />
-      <entry key="M2" value="29.50500005095621" />
-      <entry key="M5" value="30.969584330680497" />
-      <entry key="M10" value="31.479212297271165" />
-      <entry key="M15" value="31.651554720378254" />
-      <entry key="M30" value="31.82514720728818" />
-      <entry key="H1" value="31.9124154218119" />
-      <entry key="H2" value="31.956203973795166" />
-      <entry key="H4" value="32.010886943166085" />
-      <entry key="D1" value="44.59656194610004" />
-      <entry key="W1" value="117.32470666592982" />
+      <entry key="MS100" value="0.9461545229285548" />
+      <entry key="MS500" value="1.2683167414531804" />
+      <entry key="S2" value="3.95270604156317" />
+      <entry key="S5" value="9.177991010489054" />
+      <entry key="S10" value="16.564166177248943" />
+      <entry key="S30" value="34.11579164851146" />
+      <entry key="S60" value="44.503908903690125" />
+      <entry key="M2" value="51.756719793750065" />
+      <entry key="M5" value="57.02491820683892" />
+      <entry key="M10" value="58.96242904452273" />
+      <entry key="M15" value="59.630258832614295" />
+      <entry key="M30" value="60.36275152074595" />
+      <entry key="H1" value="62.336013269597736" />
+      <entry key="H2" value="70.27021692647537" />
+      <entry key="H4" value="83.29940712137802" />
+      <entry key="D1" value="117.80235688287415" />
+      <entry key="W1" value="196.51148105172507" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -486,7 +520,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Initial commit with basic unconfirmed README.md generated by AI" />
     <MESSAGE value="Basic roadmap and first overview of the DSL concept" />
     <MESSAGE value="DSL and core concepts extended" />
     <MESSAGE value="Added the namespace standard and the ordering and identity standard for all elements, allowing the proper and undestructuve synchronization of the XML format with git." />
@@ -510,7 +543,9 @@
     <MESSAGE value="A lot of improvements, madded the java files for implementation fo teh modustro building to get equivalent implementation for the java world" />
     <MESSAGE value="Various refactorings and improvements of the schemes and structures tob e able to be processed with codegen facility. Bootstrap improvements" />
     <MESSAGE value="bootstrap improvement." />
-    <option name="LAST_COMMIT_MESSAGE" value="bootstrap improvement." />
+    <MESSAGE value="Builder bootstrap modifications - bootstrap now independend of legacy devops folders." />
+    <MESSAGE value="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release." />
+    <option name="LAST_COMMIT_MESSAGE" value="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
