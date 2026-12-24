@@ -57,14 +57,14 @@ def generateJavaSdo = { candidates, boolean legacy ->
                 toolClasspath = files(cliProject.sourceSets.main.runtimeClasspath)
             } else {
                 def dependency = dependencies.create('eu.algites.tool.codegen:pub.tool.General_generators.code.sdocodegen.cli:' +
-                        (System.getenv('MODUSTRO_BOOTSTRAP_SDO_TOOL_VERSION') ?: '1.1-SNAPSHOT'))
+                        (System.getenv('MODUSTRO_BOOTSTRAP_SDO_TOOL_VERSION') ?: '1.1'))
                 toolClasspath = files(configurations.detachedConfiguration(dependency))
             }
             if (legacy && profileProject != null) {
                 toolClasspath += files(profileProject.sourceSets.main.runtimeClasspath)
             } else {
                 def dependency = dependencies.create('eu.algites.tool.codegen:pub.tool.General_generators.code.profile.algites:' +
-                        (System.getenv('MODUSTRO_BOOTSTRAP_SDO_TOOL_VERSION') ?: '1.1-SNAPSHOT'))
+                        (System.getenv('MODUSTRO_BOOTSTRAP_SDO_TOOL_VERSION') ?: '1.1'))
                 toolClasspath += files(configurations.detachedConfiguration(dependency))
             }
             // A source prerequisite can be building sdocodegen.intf itself. The

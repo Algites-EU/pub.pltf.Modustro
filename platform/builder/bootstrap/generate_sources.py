@@ -327,7 +327,7 @@ def _install_local_build_source(output: Path, module: Path) -> None:
     found: dict[str, Path] = {}
     for wheel in sorted(package_dir.glob('*.whl')):
         name, separator, version = wheel.name.partition('-')
-        if separator and version.startswith('1.1.dev') and name in required:
+        if separator and version.split('-')[0] == '1.1' and name in required:
             if name not in found or wheel.name > found[name].name:
                 found[name] = wheel
     missing = required - set(found)
@@ -363,7 +363,7 @@ def _install_local_build_source(output: Path, module: Path) -> None:
             if name in found:
                 continue
             candidates = [candidate for candidate in package_dir.glob(name + '-*.whl')
-                          if candidate.name.split('-')[1].startswith('1.1.dev')]
+                          if candidate.name.split('-')[1] == '1.1']
             if not candidates:
                 raise RuntimeError(f'{wheel.name}: missing local bootstrap dependency '
                                    f'{requirement}; prepare its artifact first')

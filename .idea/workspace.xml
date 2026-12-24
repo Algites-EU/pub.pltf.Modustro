@@ -5,23 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="The bootstrap has been widely modified and optimized. After the release of the pub.lib.General and pub.lib.Security and pub.tool.General and pub.tool.Security Modustro now uses the repeased version for its own functionality.&#10;Added the upload optimization (cloudsmith upload should last over multiple repo artifact updates, also the upload of all technology kinds of one artifact should now happen before the next artifact is processed.">
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_cloudsmith_upload.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_release_publication.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/generate_sources.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate_sources.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" afterDir="false" />
