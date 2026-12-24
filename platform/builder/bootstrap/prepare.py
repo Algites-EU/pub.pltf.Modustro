@@ -412,7 +412,7 @@ def restrict_to_selection(records: list[dict], java_release: str, python_release
 
 
 def allowed_abi_seed_ids(repository: Path) -> list[str]:
-    """Reuse the source resolver's validated compiler policies, including sibling owners."""
+    """Reuse the source resolver's bootstrap directory discovery across checkouts."""
     if os.environ.get('MODUSTRO_BOOTSTRAP_SDO_ABI_SEED') != '1':
         return []
     if os.environ.get('MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE') != 'source':
@@ -423,8 +423,7 @@ def allowed_abi_seed_ids(repository: Path) -> list[str]:
     sys.modules[spec.name] = resolver
     spec.loader.exec_module(resolver)
     available = resolver.catalog(resolver.checkouts(repository.resolve()))
-    return sorted({identifier for program in resolver.compiler_bootstraps(available)
-                   for identifier in program.seed_ids})
+    return sorted(resolver.discover_abi_seed_ids(available))
 
 
 def stage_gradle(repository: Path, work: Path, records: list[dict], version: str) -> None:

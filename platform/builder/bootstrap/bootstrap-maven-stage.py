@@ -147,15 +147,24 @@ def collect_tsv(input_path: Path, output: Path) -> None:
     output.write_text(json.dumps(entries, indent=2) + '\n', encoding='utf-8')
     print(f'Validated {len(entries)} Maven staging manifest rows', flush=True)
 
-def promote(stage_manifest: Path, local: Path, output: Path) -> None:
+def promote(stage_manifest: Path, local: Path, output: Path, *, check_only: bool = False) -> None:
     entries = json.loads(stage_manifest.read_text(encoding='utf-8'))
     tasks = []
     installed = []
+    force = os.environ.get('MODUSTRO_BOOTSTRAP_FORCE_RELEASE_OVERWRITE') == '1'
+    finalize_seed = os.environ.get('MODUSTRO_BOOTSTRAP_SESSION_FINALIZE_SEED')
+    if finalize_seed and (len(entries) != 1 or entries[0]['artifact'] != finalize_seed):
+        raise ValueError('ABI seed finalization must contain exactly the selected Maven artifact')
     for entry in entries:
         group, artifact, version = (entry[k] for k in ('group', 'artifact', 'version'))
         target = local / group.replace('.', '/') / artifact / version
         filenames = [f'{artifact}-{version}{ext}' for ext in ('.jar', '.pom', '.module', '-sources.jar')]
+        allow_overwrite = version.endswith('-SNAPSHOT') or force or finalize_seed == artifact
         for path, expected, filename in zip(entry['files'], entry['sha256'], filenames):
+            destination = target / filename
+            if not allow_overwrite and destination.is_file() and (path is None or digest(destination) != expected):
+                raise ValueError(f'Immutable Maven release already has different content: {destination}; '
+                                 'use --force-release-overwrite to replace local release publications')
             if path is None:
                 continue
             source = Path(path)
@@ -165,7 +174,16 @@ def promote(stage_manifest: Path, local: Path, output: Path) -> None:
         installed.append((entry, [str(target / name) if original is not None else None
                                   for name, original in zip(filenames, entry['files'])]))
     # Validate the entire batch before touching Maven Local.
+    if check_only:
+        print(f'Maven publication preflight passed: {len(installed)} publications', flush=True)
+        return
+    published = skipped = overwritten = 0
     for source, destination, sha in tasks:
+        existed = destination.is_file()
+        if existed and digest(destination) == sha:
+            skipped += 1
+            print(f'Maven SKIPPED (identical SHA-256): {destination}', flush=True)
+            continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         temporary = destination.with_name(destination.name + '.bootstrap-new')
         try:
@@ -173,8 +191,15 @@ def promote(stage_manifest: Path, local: Path, output: Path) -> None:
             if digest(temporary) != sha:
                 raise ValueError(f'Checksum mismatch while preparing {destination}')
             os.replace(temporary, destination)
+            if existed:
+                overwritten += 1
+                print(f'Maven OVERWRITTEN (different SHA-256): {destination}', flush=True)
+            else:
+                published += 1
+                print(f'Maven PUBLISHED (new): {destination}', flush=True)
         finally:
             temporary.unlink(missing_ok=True)
+    removed = 0
     manifest_rows = []
     for entry, files in installed:
         # Repository snapshots may timestamp artifact file URLs inside Gradle
@@ -215,7 +240,11 @@ def promote(stage_manifest: Path, local: Path, output: Path) -> None:
         # publication explicitly has no sources classifier.
         if files[3] is None:
             root = local / entry['group'].replace('.', '/') / entry['artifact'] / entry['version']
-            (root / f"{entry['artifact']}-{entry['version']}-sources.jar").unlink(missing_ok=True)
+            sources = root / f"{entry['artifact']}-{entry['version']}-sources.jar"
+            if sources.is_file():
+                sources.unlink()
+                removed += 1
+                print(f'Maven REMOVED (no longer published): {sources}', flush=True)
         group, artifact, version = (entry[k] for k in ('group', 'artifact', 'version'))
         artifact_home = local / group.replace('.', '/') / artifact
         now = datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')
@@ -246,7 +275,8 @@ def promote(stage_manifest: Path, local: Path, output: Path) -> None:
         manifest_rows.append('\t'.join(path or '' for path in files))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text('\n'.join(manifest_rows) + '\n', encoding='utf-8')
-    print(f'Promoted {len(installed)} verified Maven publications to {local}', flush=True)
+    print(f'Maven publication files: published={published}, skipped={skipped}, '
+          f'overwritten={overwritten}, removed={removed}; repository={local}', flush=True)
 
 
 def gradle_verify(manifest: Path, gradle: str, work: Path) -> None:
@@ -307,6 +337,8 @@ def main():
     promote_cmd.add_argument('--manifest', type=Path, required=True)
     promote_cmd.add_argument('--maven-local', type=Path, default=modustro_local_maven())
     promote_cmd.add_argument('--output', type=Path, required=True)
+    promote_cmd.add_argument('--check-only', action='store_true',
+                             help='Validate publication collisions without writing artifacts')
     verify_cmd = actions.add_parser('verify-gradle')
     verify_cmd.add_argument('--manifest', type=Path, required=True)
     verify_cmd.add_argument('--gradle', required=True)
@@ -317,7 +349,7 @@ def main():
     elif args.action == 'collect-tsv':
         collect_tsv(args.tsv, args.output)
     elif args.action == 'promote':
-        promote(args.manifest, args.maven_local, args.output)
+        promote(args.manifest, args.maven_local, args.output, check_only=args.check_only)
     else:
         gradle_verify(args.manifest, args.gradle, args.work)
 

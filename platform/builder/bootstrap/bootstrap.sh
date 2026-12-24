@@ -41,6 +41,8 @@ while (( $# )); do
         --plan-only|--prepare-only|--upload|--upload-prepared|--update-bootstrap-sources)
             (( locActionSeen == 0 )) || { echo 'Specify only one bootstrap action' >&2; exit 2; }
             locAction="$1"; locActionSeen=1; shift ;;
+        --force-release-overwrite)
+            export MODUSTRO_BOOTSTRAP_FORCE_RELEASE_OVERWRITE=1; shift ;;
         --ignore-empty-source-gen-boot-folders)
             export MODUSTRO_BOOTSTRAP_IGNORE_EMPTY_SOURCE_GEN_BOOT_FOLDERS=1; shift ;;
         --skip-tests)
@@ -63,10 +65,10 @@ while (( $# )); do
         --help|-h)
             cat <<'HELP'
 Usage: bash platform/builder/bootstrap/bootstrap.sh [--repository DIRECTORY] [--root DIRECTORY] [--plan-only|--prepare-only|--upload|--upload-prepared|--update-bootstrap-sources]
-    [--skip-tests] [--ignore-empty-source-gen-boot-folders] [--codegen-validate-one-input-at-a-time-only=true|false]
+    [--skip-tests] [--force-release-overwrite] [--ignore-empty-source-gen-boot-folders] [--codegen-validate-one-input-at-a-time-only=true|false]
 --repository selects a source checkout (must be the first option).
 --session dispatches to workspace-session.py; use --repo DIRECTORY to select
-repositories and --plan-only, --prepare-only or --upload to select the action.
+repositories and --plan-only, --prepare-only, --upload or --upload-prepared to select the action.
 By default the root is the complete source repository and the action is upload.
 --upload-prepared skips generation/build and uploads the last verified Maven snapshot and
 latest matching complete Python wheel+sdist from the local artifact repositories.
@@ -76,6 +78,8 @@ relative to the source repository (not the caller's working directory).
 --skip-tests is accepted for consistency with workspace sessions; standalone
 bootstrap does not execute the session TestNG/pytest phase.
 --plan-only never deletes generated sources, compiles or uploads.
+--force-release-overwrite permits replacing local Java and Python release bytes;
+it does not change remote upload behavior.
 Selected *.gen source folders are emptied once before complete regeneration.
 The Codegen validation policy defaults to false (aggregate all input errors).
 With true, stop after checking the first failing input in full.
@@ -145,7 +149,7 @@ PY_VERSION
     command -v algites-cloudsmith >/dev/null || { echo 'algites-cloudsmith is required for upload' >&2; exit 2; }
     algites-cloudsmith --session -- bash "$locBootstrapDirectory/upload-cloudsmith.sh" \
         "$locMavenTarget" "$locUploadRoot/packages.tsv" \
-        "$locPythonTarget" "$locUploadRoot/python-packages.tsv"
+        "$locPythonTarget" "$locUploadRoot/python-packages.tsv" "$locUploadRoot/artifacts.json"
     echo 'Prepared local artifacts uploaded without generation or build.'
     exit 0
 fi

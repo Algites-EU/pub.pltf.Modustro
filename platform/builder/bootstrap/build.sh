@@ -185,12 +185,16 @@ locJavaCount="$(wc -l < "$locBuildRoot/packages.tsv")"
 locPythonCount="$(wc -l < "$locBuildRoot/python-packages.tsv")"
 
 
-# Promote the entire verified staging publication set to Maven Local only after
-# Python distributions are also ready. The upload reads Maven Local bytes.
+# Validate both local publication batches before promoting either technology.
+# The upload reads Maven Local bytes.
 locStagedManifest="$locBuildRoot/packages.tsv"
 locStagedJson="$locBuildRoot/staged-publications.json"
 if [[ "$locJavaCount" != 0 ]]; then
     "$locPython" "$locBootstrap/bootstrap-maven-stage.py" collect-tsv --tsv "$locStagedManifest" --output "$locStagedJson"
+    "$locPython" "$locBootstrap/bootstrap-maven-stage.py" promote --manifest "$locStagedJson" --output "$locBuildRoot/local-packages.tsv" --check-only
+fi
+"$locPython" "$locBootstrap/modustro-local-python-repo.py" publish --manifest "$locBuildRoot/python-packages.tsv" --check-only
+if [[ "$locJavaCount" != 0 ]]; then
     "$locPython" "$locBootstrap/bootstrap-maven-stage.py" promote --manifest "$locStagedJson" --output "$locBuildRoot/local-packages.tsv"
     locVerifyGradle="${MODUSTRO_GRADLE_EXECUTABLE:-$locRepo/gradlew}"
     "$locPython" "$locBootstrap/bootstrap-maven-stage.py" verify-gradle --manifest "$locBuildRoot/local-packages.tsv" --gradle "$locVerifyGradle" --work "$locBuildRoot/local-gradle-verification"
@@ -230,6 +234,6 @@ fi
 # exposes a key through the repository or its staged manifests.
 command -v algites-cloudsmith >/dev/null || { echo 'algites-cloudsmith is required for upload' >&2; exit 2; }
 algites-cloudsmith --session -- bash "$locBootstrap/upload-cloudsmith.sh" \
-    "$locJavaRepo" "$locCloudsmithManifest" "$locPythonRepo" "$locBuildRoot/python-packages.tsv"
+    "$locJavaRepo" "$locCloudsmithManifest" "$locPythonRepo" "$locBuildRoot/python-packages.tsv" "$locBuildRoot/artifacts.json"
 
 echo 'Cloudsmith upload finished.'

@@ -4,40 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release.">
-      <change afterPath="$PROJECT_DIR$/bootstrap-session-build-local-20261223-121312.log" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/SOURCE-MODE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/SdoJavaInputs.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/clean_generated.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/codegen_settings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate-canonical-contracts.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/generate_sources.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-bootstrap.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/normalize-canonical-bootstrap.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.lib.General.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.pltf.Modustro.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/schema-locations.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/selfhosting.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_bootstrap_promotion.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_empty_boot_folders.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/version_bounds.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-verification.py" afterDir="false" />
+    <list default="true" id="bdc80299-c1e4-4221-8759-dfa4a8ea8c4a" name="Changes" comment="The bootstrap has been widely modified and optimized. After the release of the pub.lib.General and pub.lib.Security and pub.tool.General and pub.tool.Security Modustro now uses the repeased version for its own functionality.&#10;Added the upload optimization (cloudsmith upload should last over multiple repo artifact updates, also the upload of all technology kinds of one artifact should now happen before the next artifact is processed.">
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_cloudsmith_upload.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_release_publication.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap-maven-stage.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/bootstrap.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/build.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/modustro-local-python-repo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/policies/pub.tool.General.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/prepare.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/sdo-java.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/source-dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/tests/test_defs_seed_discovery.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-cloudsmith.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/upload-prepared.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/bootstrap/workspace-session.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/impl/modustro-artifact.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/core/intf/modustro-artifact.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/gradle/modustro-artifact.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/platform/builder/runtime/modustro-artifact.yml" beforeDir="false" afterPath="$PROJECT_DIR$/platform/builder/runtime/modustro-artifact.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,23 +82,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0001037827262884" />
-      <entry key="MS500" value="1.282892848641683" />
-      <entry key="S2" value="3.983617637220711" />
-      <entry key="S5" value="9.246676860996471" />
-      <entry key="S10" value="16.636835754244597" />
-      <entry key="S30" value="34.192285866545575" />
-      <entry key="S60" value="44.566761933129555" />
-      <entry key="M2" value="51.79830577002767" />
-      <entry key="M5" value="57.044772058921886" />
-      <entry key="M10" value="58.97297325163545" />
-      <entry key="M15" value="59.637432122663064" />
-      <entry key="M30" value="60.36641600259805" />
-      <entry key="H1" value="62.33792843295746" />
-      <entry key="H2" value="70.27133212898215" />
-      <entry key="H4" value="83.30009328365689" />
-      <entry key="D1" value="117.80251259881081" />
-      <entry key="W1" value="196.51150896351595" />
+      <entry key="MS100" value="1.0001356974223226" />
+      <entry key="MS500" value="1.3255261978646884" />
+      <entry key="S2" value="3.724691242730162" />
+      <entry key="S5" value="8.308976378165772" />
+      <entry key="S10" value="15.274595751059266" />
+      <entry key="S30" value="37.50654801193941" />
+      <entry key="S60" value="57.51702839745471" />
+      <entry key="M2" value="75.33587996640301" />
+      <entry key="M5" value="90.40653646503293" />
+      <entry key="M10" value="96.41212160557028" />
+      <entry key="M15" value="98.5403432790226" />
+      <entry key="M30" value="100.73550745668093" />
+      <entry key="H1" value="101.85896347313926" />
+      <entry key="H2" value="102.47466760591138" />
+      <entry key="H4" value="104.87705705980731" />
+      <entry key="D1" value="167.06168557870157" />
+      <entry key="W1" value="283.1457914751211" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -132,23 +120,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9461545229285548" />
-      <entry key="MS500" value="1.2683167414531804" />
-      <entry key="S2" value="3.95270604156317" />
-      <entry key="S5" value="9.177991010489054" />
-      <entry key="S10" value="16.564166177248943" />
-      <entry key="S30" value="34.11579164851146" />
-      <entry key="S60" value="44.503908903690125" />
-      <entry key="M2" value="51.756719793750065" />
-      <entry key="M5" value="57.02491820683892" />
-      <entry key="M10" value="58.96242904452273" />
-      <entry key="M15" value="59.630258832614295" />
-      <entry key="M30" value="60.36275152074595" />
-      <entry key="H1" value="62.336013269597736" />
-      <entry key="H2" value="70.27021692647537" />
-      <entry key="H4" value="83.29940712137802" />
-      <entry key="D1" value="117.80235688287415" />
-      <entry key="W1" value="196.51148105172507" />
+      <entry key="MS100" value="0.9461861229911015" />
+      <entry key="MS500" value="1.3115767720148808" />
+      <entry key="S2" value="3.7161598168005696" />
+      <entry key="S5" value="8.299696135369038" />
+      <entry key="S10" value="15.260103754658873" />
+      <entry key="S30" value="37.47774279666475" />
+      <entry key="S60" value="57.487612618850456" />
+      <entry key="M2" value="75.31389244379174" />
+      <entry key="M5" value="90.39518975574036" />
+      <entry key="M10" value="96.40593222739813" />
+      <entry key="M15" value="98.53609455417848" />
+      <entry key="M30" value="100.73331979000592" />
+      <entry key="H1" value="101.85785341353484" />
+      <entry key="H2" value="102.47410771662055" />
+      <entry key="H4" value="104.87675863288752" />
+      <entry key="D1" value="167.0615539251695" />
+      <entry key="W1" value="283.1457591817807" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -520,7 +508,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Basic roadmap and first overview of the DSL concept" />
     <MESSAGE value="DSL and core concepts extended" />
     <MESSAGE value="Added the namespace standard and the ordering and identity standard for all elements, allowing the proper and undestructuve synchronization of the XML format with git." />
     <MESSAGE value="Improvement of DSL and core concept document" />
@@ -545,7 +532,8 @@
     <MESSAGE value="bootstrap improvement." />
     <MESSAGE value="Builder bootstrap modifications - bootstrap now independend of legacy devops folders." />
     <MESSAGE value="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release." />
-    <option name="LAST_COMMIT_MESSAGE" value="The bootstrap files have been added into the builder general bootstraps to not be dependent on the devops old style scripts. Varions problems fixed, some problems still persist, but for the bootstrap sage this is ready for the first release." />
+    <MESSAGE value="The bootstrap has been widely modified and optimized. After the release of the pub.lib.General and pub.lib.Security and pub.tool.General and pub.tool.Security Modustro now uses the repeased version for its own functionality.&#10;Added the upload optimization (cloudsmith upload should last over multiple repo artifact updates, also the upload of all technology kinds of one artifact should now happen before the next artifact is processed." />
+    <option name="LAST_COMMIT_MESSAGE" value="The bootstrap has been widely modified and optimized. After the release of the pub.lib.General and pub.lib.Security and pub.tool.General and pub.tool.Security Modustro now uses the repeased version for its own functionality.&#10;Added the upload optimization (cloudsmith upload should last over multiple repo artifact updates, also the upload of all technology kinds of one artifact should now happen before the next artifact is processed." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

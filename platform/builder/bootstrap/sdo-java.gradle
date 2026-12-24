@@ -526,7 +526,7 @@ if (generationPhase) {
             if (ids.size() != 1 || !allowed.containsAll(ids) ||
                     System.getenv('MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE') != 'source') {
                 throw new GradleException('Defs-only SDO ABI seed is permitted only for '
-                        + 'a single artifact declared in SourceCompilerBootstraps.SeedArtifactIds')
+                        + 'a single artifact with a src/product/*.gen.boot directory')
             }
             logger.lifecycle('SDO Java: temporary ' + ids.first() + ' compiler ABI; '
                     + 'deferring SDO generation until the source SDO Codegen CLI is built')

@@ -197,3 +197,72 @@ def test_sdo_dependency_paths_include_current_contract_types(tmp_path, monkeypat
     assert importlib.util.find_spec('b43_owner_config') is None
     assert importlib.util.find_spec('b43_dependency_python_gen_boot') is not None
     assert importlib.util.find_spec('b43_dependency_python_gen') is None
+
+
+def test_dynamic_abi_seed_plan(tmp_path, monkeypatch):
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[1] / 'workspace-session.py'
+    spec = importlib.util.spec_from_file_location('bootstrap_dynamic_seed_session', path)
+    session = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, session)
+    spec.loader.exec_module(session)
+    graph = session.graph
+    repo = tmp_path / 'repository'
+    repo.mkdir()
+    policy = tmp_path / 'policy.yml'
+    policy.write_text('SourceCompilerBootstraps:\n- CliArtifactId: compiler\n'
+                      '  RuntimeArtifactIds: [runtime]\n')
+    monkeypatch.setattr(graph, 'policy_path', lambda repository: policy)
+
+    available = {}
+    for name, dependencies in (
+        ('java-seed', ()),
+        ('python-seed', ('java-seed',)),
+        ('file-not-seed', ()),
+        ('develop-not-seed', ()),
+        ('compiler', ('python-seed', 'file-not-seed', 'develop-not-seed')),
+        ('runtime', ('runtime-seed',)),
+        ('runtime-seed', ()),
+        ('unrelated', ()),
+    ):
+        artifact = _artifact(repo, name, False)
+        available[name] = graph.Artifact(
+            repo, artifact.relative_to(repo), name, 'test', '1.1',
+            frozenset({'java', 'python'}),
+            tuple((dep, 'test', {}) for dep in dependencies))
+    for name, relative in (
+        ('java-seed', 'src/product/java.gen.boot'),
+        ('runtime-seed', 'src/product/java.gen.boot'),
+        ('unrelated', 'src/product/python.gen.boot'),
+        ('develop-not-seed', 'src/develop/java.gen.boot'),
+    ):
+        (repo / name / relative).mkdir(parents=True)
+    (repo / 'file-not-seed/src/product/java.gen.boot').touch()
+
+    def builds():
+        batches = session.plan([repo], available)
+        return [(identifier, batch.seed) for batch in batches for identifier in batch.artifacts]
+
+    assert {name for name, seed in builds() if seed} == {'java-seed', 'runtime-seed'}
+    (repo / 'python-seed/src/product/python.gen.boot').mkdir()
+    entries = builds()
+    assert {name for name, seed in entries if seed} == {
+        'java-seed', 'python-seed', 'runtime-seed'}
+    assert entries.index(('java-seed', True)) < entries.index(('python-seed', True))
+    assert entries.index(('python-seed', True)) < entries.index(('compiler', False))
+    assert entries.index(('compiler', False)) < entries.index(('python-seed', False))
+    assert entries.index(('java-seed', False)) < entries.index(('python-seed', False))
+    assert entries.index(('runtime', False)) < entries.index(('runtime-seed', False))
+    assert sorted(name for name, seed in entries if not seed) == sorted(available)
+
+    # The standalone resolver also rebuilds only the ABI seeds actually used.
+    calls = []
+    monkeypatch.setattr(graph, 'build_prerequisite',
+                        lambda artifact, **flags: calls.append((artifact.identifier, flags)))
+    program, = graph.compiler_bootstraps(available)
+    final, seeds = graph.prepare_compiler(program, available)
+    assert not seeds
+    assert final == {'java-seed', 'python-seed', 'file-not-seed', 'develop-not-seed', 'compiler'}
+    assert [(name, flags) for name, flags in calls if flags.get('finalize_seed')] == [
+        ('java-seed', {'finalize_seed': True}), ('python-seed', {'finalize_seed': True})]

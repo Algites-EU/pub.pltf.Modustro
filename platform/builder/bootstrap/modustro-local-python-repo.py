@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import hashlib
+import json
 from html import escape
 import os
 from pathlib import Path
@@ -71,20 +72,30 @@ def write_atomic(path: Path, text: str) -> None:
     os.replace(temporary, path)
 
 
-def publish(manifest: Path, destination: Path) -> int:
+def publish(manifest: Path, destination: Path, *, check_only: bool = False) -> int:
     """Serializes writes with the same POSIX file lock used by the Java Builder adapter."""
     destination.mkdir(parents=True, exist_ok=True)
     with (destination / '.modustro-local-index.lock').open('a+b') as lock_file:
         fcntl.lockf(lock_file, fcntl.LOCK_EX)
         try:
-            return _publish_locked(manifest, destination)
+            return _publish_locked(manifest, destination, check_only=check_only)
         finally:
             fcntl.lockf(lock_file, fcntl.LOCK_UN)
 
 
-def _publish_locked(manifest: Path, destination: Path) -> int:
+def _publish_locked(manifest: Path, destination: Path, *, check_only: bool = False) -> int:
     rows = [line.split('\t') for line in manifest.read_text(encoding='utf-8').splitlines() if line.strip()]
-    batch: dict[str, tuple[Path, str, str]] = {}
+    batch: dict[str, tuple[Path, str, str, str]] = {}
+    force = os.environ.get('MODUSTRO_BOOTSTRAP_FORCE_RELEASE_OVERWRITE') == '1'
+    finalize_seed = os.environ.get('MODUSTRO_BOOTSTRAP_SESSION_FINALIZE_SEED')
+    seed_coordinates = None
+    if finalize_seed and rows:
+        records = json.loads((manifest.parent / 'artifacts.json').read_text(encoding='utf-8'))
+        if (len(records) != 1 or records[0]['artifactId'] != finalize_seed
+                or not records[0]['python'] or len(rows) != 1):
+            raise ValueError('ABI seed finalization must contain exactly the selected Python artifact')
+        seed_coordinates = (normalize(records[0]['pythonName']),
+                            (manifest.parent / 'python-release.txt').read_text(encoding='utf-8').strip())
     for row in rows:
         if len(row) != 2:
             raise ValueError(f'Expected WHEEL\\tSDIST row in {manifest}: {row}')
@@ -93,26 +104,43 @@ def _publish_locked(manifest: Path, destination: Path) -> int:
             raise FileNotFoundError(f'Python wheel or sdist missing: {row}')
         if not wheel.name.endswith('.whl') or not sdist.name.endswith('.tar.gz'):
             raise ValueError(f'Expected wheel followed by sdist: {row}')
-        if coordinates(wheel) != coordinates(sdist):
+        project_version = coordinates(wheel)
+        if project_version != coordinates(sdist):
             raise ValueError(f'Wheel and sdist identify different projects/versions: {row}')
+        if seed_coordinates is not None and project_version != seed_coordinates:
+            raise ValueError('Unexpected Python ABI seed finalization coordinates')
         for file in (wheel, sdist):
             if file.name in batch:
                 raise ValueError(f'Duplicate Python distribution filename in manifest: {file.name}')
-            batch[file.name] = (file, digest(file), coordinates(file)[0])
+            batch[file.name] = (file, digest(file), *project_version)
     if not rows:
-        print('Promoted 0 Python publications (Maven-only bootstrap).', flush=True)
+        if check_only:
+            print('Python publication preflight passed: 0 publications', flush=True)
+        else:
+            print('Python publication files: published=0, skipped=0, overwritten=0, removed=0;'
+                  f' repository={destination}', flush=True)
         return 0
     packages = destination / 'packages'
     simple = destination / 'simple'
     # Validate the entire batch and all existing collisions before touching the index.
-    for name, (source, sha, _) in batch.items():
+    for name, (source, sha, project, version) in batch.items():
         target = packages / name
-        if target.is_file() and digest(target) != sha:
-            raise ValueError(f'Immutable Python distribution filename already has different content: {target}')
+        release = re.fullmatch(r'\d+(?:\.\d+)*', version) is not None
+        allow_overwrite = (force and release) or seed_coordinates == (project, version)
+        if not allow_overwrite and target.is_file() and digest(target) != sha:
+            hint = '; use --force-release-overwrite to replace local release publications' if release else ''
+            raise ValueError(f'Immutable Python distribution filename already has different content: {target}{hint}')
+    if check_only:
+        print(f'Python publication preflight passed: {len(rows)} publications', flush=True)
+        return len(rows)
     packages.mkdir(parents=True, exist_ok=True)
-    for name, (source, sha, _) in batch.items():
+    published = skipped = overwritten = 0
+    for name, (source, sha, _, _) in batch.items():
         target = packages / name
-        if target.is_file():
+        existed = target.is_file()
+        if existed and digest(target) == sha:
+            skipped += 1
+            print(f'Python SKIPPED (identical SHA-256): {target}', flush=True)
             continue
         with tempfile.NamedTemporaryFile(dir=packages, prefix='.modustro-', delete=False) as out:
             temporary = Path(out.name)
@@ -121,6 +149,12 @@ def _publish_locked(manifest: Path, destination: Path) -> int:
             if digest(temporary) != sha:
                 raise ValueError(f'Python package copy checksum mismatch: {source}')
             os.replace(temporary, target)
+            if existed:
+                overwritten += 1
+                print(f'Python OVERWRITTEN (different SHA-256): {target}', flush=True)
+            else:
+                published += 1
+                print(f'Python PUBLISHED (new): {target}', flush=True)
         finally:
             temporary.unlink(missing_ok=True)
     grouped: dict[str, list[Path]] = {}
@@ -129,7 +163,7 @@ def _publish_locked(manifest: Path, destination: Path) -> int:
             continue
         name, _ = coordinates(entry)
         grouped.setdefault(name, []).append(entry)
-    # Every project page links to the immutable package directory with a SHA256 fragment.
+    # Every project page links to the package directory with a SHA256 fragment.
     for name, files in sorted(grouped.items()):
         links = '\n'.join(
             f'<a href="../../packages/{quote(file.name)}#sha256={digest(file)}">{escape(file.name)}</a><br>'
@@ -138,7 +172,8 @@ def _publish_locked(manifest: Path, destination: Path) -> int:
         write_atomic(simple / name / 'index.html', f'<!DOCTYPE html>\n<html><body>\n{links}\n</body></html>\n')
     index = '\n'.join(f'<a href="{quote(name)}/">{escape(name)}</a><br>' for name in sorted(grouped))
     write_atomic(simple / 'index.html', f'<!DOCTYPE html>\n<html><body>\n{index}\n</body></html>\n')
-    print(f'Promoted {len(rows)} verified Python wheels and sdists to {destination}', flush=True)
+    print(f'Python publication files: published={published}, skipped={skipped}, '
+          f'overwritten={overwritten}, removed=0; repository={destination}', flush=True)
     print(f'Local pip index: {simple.as_uri()}/', flush=True)
     return len(rows)
 
@@ -147,6 +182,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['publish', 'show-index-url'])
     parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--check-only', action='store_true',
+                        help='Validate publication collisions without writing artifacts')
     parser.add_argument('--repository', type=Path, default=root())
     args = parser.parse_args()
     if args.action == 'show-index-url':
@@ -154,7 +191,7 @@ def main() -> None:
     else:
         if args.manifest is None:
             parser.error('--manifest is required for publish')
-        publish(args.manifest, args.repository)
+        publish(args.manifest, args.repository, check_only=args.check_only)
 
 
 if __name__ == '__main__':

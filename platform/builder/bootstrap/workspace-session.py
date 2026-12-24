@@ -44,11 +44,12 @@ class Batch:
 
 
 def plan(repositories: list[Path], available: dict) -> list[Batch]:
-    """Build one product DAG, with an initial compiler ABI island when declared.
+    """Build one product DAG, with an initial compiler ABI island when needed.
 
     Select all native artifacts in the requested repositories, plus their
     product/develop prerequisites. Only requested repositories are eligible
-    for remote publication. Compiler bootstrap dependencies are declarative.
+    for remote publication. ABI seed candidates are discovered from product
+    bootstrap source directories.
     """
     wanted = {a.identifier for a in available.values() if a.repository in repositories}
     if not wanted:
@@ -154,7 +155,7 @@ def plan(repositories: list[Path], available: dict) -> list[Batch]:
             remaining.difference_update(ids)
 
     # Run the single self-hosting compiler bootstrap before normal consumers.
-    # Naming/SDO seeds are then finalized, not silently retained as products.
+    # ABI seeds are then finalized, not silently retained as products.
     for program in programs:
         policy = graph.read(graph.policy_path(program.cli.repository))
         rule = next(d for d in policy['SourceCompilerBootstraps']
@@ -212,10 +213,12 @@ def run(command, *, env, cwd):
     subprocess.run([str(x) for x in command], env=env, cwd=cwd, check=True)
 
 
-def execute(batches, available, repositories, work, upload, governance=None, *, skip_tests=False, ignore_empty_source_gen_boot_folders=False):
+def execute(batches, available, repositories, work, upload, governance=None, *, skip_tests=False, ignore_empty_source_gen_boot_folders=False, force_release_overwrite=False):
     if governance is not None:
         raise ValueError('Legacy governance bootstrap is not part of Builder bootstrap')
     env = clean_environment()
+    if force_release_overwrite:
+        env['MODUSTRO_BOOTSTRAP_FORCE_RELEASE_OVERWRITE'] = '1'
     if ignore_empty_source_gen_boot_folders:
         env['MODUSTRO_BOOTSTRAP_IGNORE_EMPTY_SOURCE_GEN_BOOT_FOLDERS'] = '1'
     env.update(MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE='source',
@@ -227,7 +230,7 @@ def execute(batches, available, repositories, work, upload, governance=None, *, 
     for program in graph.compiler_bootstraps(available):
         env['MODUSTRO_BOOTSTRAP_SDO_TOOL_VERSION'] = program.cli.version
     final_manifests = []
-    seed_ids = {i for batch in batches if batch.seed for i in batch.artifacts}
+    seed_ids = set()
     for number, batch in enumerate(batches, 1):
         output = work / f'{number:03d}-{batch.repository.name}'
         output.mkdir()
@@ -248,7 +251,10 @@ def execute(batches, available, repositories, work, upload, governance=None, *, 
         print(f'=== Session build {number}/{len(batches)}: {batch.repository.name}; '
               f'{len(batch.artifacts)} artifact(s); {"seed" if batch.seed else "final"} ===', flush=True)
         run(['bash', bootstrap / 'bootstrap.sh', '--repository', batch.repository, '--prepare-only'], env=args, cwd=batch.repository)
-        if not batch.seed:
+        if batch.seed:
+            seed_ids.update(batch.artifacts)
+        else:
+            seed_ids.difference_update(batch.artifacts)
             final_manifests.append((batch, output))
     if skip_tests:
         print('=== Session tests skipped (--skip-tests) ===', flush=True)
@@ -257,19 +263,50 @@ def execute(batches, available, repositories, work, upload, governance=None, *, 
         verification.verify(final_manifests, available, work, env)
     if upload:
         # Use exact final manifests from this session, never a guessed latest wheel.
+        outputs = []
         for repo in repositories:
             output = work / ('upload-' + repo.name)
             output.mkdir()
+            folders = [folder for batch, folder in final_manifests if batch.repository == repo]
             for name in ('packages.tsv', 'python-packages.tsv'):
                 (output / name).write_text(''.join((folder / name).read_text()
-                    for batch, folder in final_manifests if batch.repository == repo), encoding='utf-8')
-            settings = load_module(HERE / 'bootstrap-config.py', 'modustro_session_config').settings(repo)
-            run(['algites-cloudsmith', '--session', '--', 'bash', HERE / 'upload-cloudsmith.sh',
-                 env.get('MODUSTRO_BOOTSTRAP_JAVA_CLOUDSMITH_REPO', settings['Publication.Maven']),
-                 output / 'packages.tsv',
-                 env.get('MODUSTRO_BOOTSTRAP_PYTHON_CLOUDSMITH_REPO', settings['Publication.Python']),
-                 output / 'python-packages.tsv'], env=env, cwd=repo)
+                    for folder in folders), encoding='utf-8')
+            records = []
+            for folder in folders:
+                native = Path((folder / 'native-build-root.txt').read_text().strip())
+                records.extend(json.loads((native / 'artifacts.json').read_text()))
+            (output / 'artifacts.json').write_text(json.dumps(records, indent=2), encoding='utf-8')
+            outputs.append((repo, output))
+        upload_repositories(outputs, env)
     promote_batches(batches, available, work, env)
+
+
+def upload_repositories(outputs, env):
+    """One Cloudsmith authentication for all selected repository manifests."""
+    config = load_module(HERE / 'bootstrap-config.py', 'modustro_session_config')
+    command = ['algites-cloudsmith', '--session', '--', 'bash', HERE / 'upload-cloudsmith.sh']
+    for repo, output in outputs:
+        settings = config.settings(repo)
+        command.extend([
+            env.get('MODUSTRO_BOOTSTRAP_JAVA_CLOUDSMITH_REPO', settings['Publication.Maven']),
+            output / 'packages.tsv',
+            env.get('MODUSTRO_BOOTSTRAP_PYTHON_CLOUDSMITH_REPO', settings['Publication.Python']),
+            output / 'python-packages.tsv', output / 'artifacts.json'])
+    run(command, env=env, cwd=outputs[0][0])
+
+
+def upload_prepared(repositories, work, env):
+    """Select existing local publications from every owner before authentication."""
+    outputs = []
+    for repo in repositories:
+        output = work / ('upload-' + repo.name)
+        version = graph.repository_version(graph.read(repo / 'modustro-source-repository.yml'))
+        run([env.get('ALGITES_PYTHON_EXECUTABLE') or sys.executable,
+             HERE / 'upload-prepared.py', '--repository', repo, '--root', repo,
+             '--output', output, '--version', version], env=env, cwd=repo)
+        outputs.append((repo, output))
+    upload_repositories(outputs, env)
+
 
 
 def promote_batches(batches, available, work, env):
@@ -326,9 +363,13 @@ def main():
     action.add_argument('--plan-only', action='store_true')
     action.add_argument('--prepare-only', action='store_true')
     action.add_argument('--upload', action='store_true')
+    action.add_argument('--upload-prepared', action='store_true',
+                        help='Upload existing local publications without generation or build')
     action.add_argument('--update-bootstrap-sources', action='store_true', help='Promote existing generated sources without building')
     parser.add_argument('--ignore-empty-source-gen-boot-folders', action='store_true',
                         help='Allow empty generated bootstrap source folders for this session')
+    parser.add_argument('--force-release-overwrite', action='store_true',
+                        help='Allow replacing local Java and Python release publications')
     parser.add_argument('--skip-tests', action='store_true', help='Skip session TestNG and pytest execution; retain build checks')
     parser.add_argument('--governance', type=Path, help='Unsupported legacy stage; invoke separately')
     parser.add_argument('--work-directory', type=Path, help='Parent for a fresh, non-reusable session directory')
@@ -336,19 +377,23 @@ def main():
     if args.governance is not None:
         parser.error('Legacy governance bootstrap must be invoked separately')
     repositories = list(dict.fromkeys(p.resolve(strict=True) for p in args.repo))
-    # Source siblings are candidates, not implicit remote publication targets.
-    candidates = sorted(set(repositories).union(*(graph.checkouts(repo) for repo in repositories)))
-    candidates = [p for p in candidates if (p / 'modustro-source-repository.yml').is_file()]
-    available = graph.catalog(candidates)
-    batches = plan(repositories, available)
-    print_plan(batches, available)
-    if args.plan_only:
-        return
+    if not args.upload_prepared:
+        # Source siblings are candidates, not implicit remote publication targets.
+        candidates = sorted(set(repositories).union(*(graph.checkouts(repo) for repo in repositories)))
+        candidates = [p for p in candidates if (p / 'modustro-source-repository.yml').is_file()]
+        available = graph.catalog(candidates)
+        batches = plan(repositories, available)
+        print_plan(batches, available)
+        if args.plan_only:
+            return
     parent = args.work_directory or repositories[0] / 'build/run/workspace-bootstrap'
     parent.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix='session-', dir=parent.resolve()))
     print(f'Session work: {work}', flush=True)
     with session_lock():
+        if args.upload_prepared:
+            upload_prepared(repositories, work, clean_environment())
+            return
         if args.update_bootstrap_sources:
             env = clean_environment()
             if args.ignore_empty_source_gen_boot_folders:
@@ -359,7 +404,8 @@ def main():
         execute(batches, available, repositories, work, args.upload,
                 args.governance.resolve(strict=True) if args.governance else None,
                 skip_tests=args.skip_tests,
-                ignore_empty_source_gen_boot_folders=args.ignore_empty_source_gen_boot_folders)
+                ignore_empty_source_gen_boot_folders=args.ignore_empty_source_gen_boot_folders,
+                force_release_overwrite=args.force_release_overwrite)
 
 
 if __name__ == '__main__':

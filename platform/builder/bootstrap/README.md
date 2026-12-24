@@ -23,7 +23,14 @@ From their common parent:
 python3 pub.pltf.Modustro/platform/builder/bootstrap/workspace-session.py --repo pub.pltf.Modustro --plan-only
 python3 pub.pltf.Modustro/platform/builder/bootstrap/workspace-session.py --repo pub.pltf.Modustro --prepare-only
 # Instead of --prepare-only, use --upload to publish after successful tests.
+# Use --upload-prepared with the same --repo selections to upload without rebuilding.
 ```
+
+Remote upload validates all selected publication manifests before the first push.
+One Cloudsmith authentication session covers all selected repositories; each
+artifact publishes its Maven files and Python wheel/sdist together, skipping
+technologies the artifact does not declare. Separate standalone invocations
+still have separate authentication sessions.
 
 The session resolves the union of the selected product and develop dependency
 closures once. Only product edges dictate production build order. Every final
@@ -44,6 +51,22 @@ Use `--ignore-empty-source-gen-boot-folders` for standalone or session builds
 to allow existing empty `*.gen.boot` folders, for example when introducing new
 schemas. The option is inherited by prerequisite and session builds. Missing
 or unsafe folders and empty regular generated output remain errors.
+
+Local Java and Python release publications reject changes to existing
+publication bytes by default. Identical publications may be reused. Use
+`--force-release-overwrite` with standalone bootstrap or workspace sessions to
+explicitly replace local release publications (including Python Simple index
+hashes). The option is inherited by prerequisite builds and is equivalent to
+`MODUSTRO_BOOTSTRAP_FORCE_RELEASE_OVERWRITE=1`. A compiler ABI seed can be
+replaced by the final publication of that same artifact during bootstrap,
+without the option. Snapshot publication behavior and remote Cloudsmith upload
+policy are unchanged. Before either technology is promoted, the bootstrap
+checks both staged publication batches for collisions. Each publisher reports
+new, skipped (identical SHA-256), and overwritten files separately. The
+summary counts publication files, not artifact coordinates; repository index
+metadata may still be refreshed.
+Only use the option while preparing a release locally,
+not to change an already published release.
 
 The new entry point defaults to local preparation. Repeat `--repo /path/to/repo`
 to select a subset (its dependency closure is still built and tested; only
@@ -187,19 +210,17 @@ artifact-local tests.
 
 ### Generator self-hosting and schema closure (shared engine)
 
-The same scripts and bootstrap commands are used by all participating repositories. The
-optional `platform/builder/bootstrap/policies/<repository-id>.yml` is the **only
-repository-specific bootstrap policy**: it contains the naming and generator
-ABI seed snapshot phases, the source-compiler dependency cycle, generated
-source selection. An ordinary
-repository may omit this file. A self-hosting source compiler is selected by
-`CliArtifactId`, `SeedArtifactIds`, `TriggerArtifactIds` and
-`RebuildAfterCliArtifactIds`; no naming/SDO artifact IDs are embedded in the
-universal `source-dependencies.py`.
-During ABI seed preparation, the generated Gradle project derives its allowed
-seed IDs from the same validated compiler policies across source checkouts.
-The Java SDO task accepts exactly one declared seed artifact in source mode;
-no separate allowlist is maintained.
+The same scripts and bootstrap commands are used by all participating repositories.
+The optional `platform/builder/bootstrap/policies/<repository-id>.yml` selects
+the self-hosted source compiler (`CliArtifactId`) and its runtime artifacts
+(`RuntimeArtifactIds`). ABI seed candidates are discovered dynamically: any
+artifact with at least one actual `src/product/*.gen.boot` directory qualifies,
+irrespective of technology or repository. Only candidates in the compiler and
+runtime prerequisite closure are seeded before the compiler becomes available;
+those seeds are subsequently finalized in dependency order. Other artifacts
+are built normally. The generated Gradle project uses the same directory-based
+discovery to validate the single-artifact ABI seed invocation in source mode.
+No separate seed, trigger or rebuild list is maintained.
 
 A bootstrap invocation pre-resolves schema identities from the selected
 `--root` artifacts and their transitive Modustro product and schema-only

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 from pathlib import Path
 import re
 import sys
@@ -105,6 +106,7 @@ def prepare(repository: Path, root: Path, output: Path, version: str,
     python_manifest = output / 'python-packages.tsv'
     java_manifest.write_text('\n'.join(java_rows) + '\n', encoding='utf-8')
     python_manifest.write_text('\n'.join(python_rows) + '\n', encoding='utf-8')
+    (output / 'artifacts.json').write_text(json.dumps(selected, indent=2), encoding='utf-8')
     print(f'Upload-prepared: verified {len(java_rows)} Maven publications and '
           f'{len(python_rows)} latest wheel/sdist pairs. No build or generation.', flush=True)
     print(f'Maven manifest: {java_manifest}\nPython manifest: {python_manifest}', flush=True)

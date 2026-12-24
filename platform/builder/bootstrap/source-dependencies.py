@@ -254,23 +254,25 @@ def resolve(repository: Path, root: Path, available: dict[str, Artifact], *, sel
     return ordered, groups
 
 
+def discover_abi_seed_ids(available: dict[str, Artifact]) -> frozenset[str]:
+    """An artifact is seed-capable if any product bootstrap source directory exists."""
+    return frozenset(
+        artifact.identifier for artifact in available.values()
+        if any(path.is_dir() and not path.is_symlink()
+               for path in (artifact.repository / artifact.relative / 'src/product').glob('*.gen.boot'))
+    )
+
+
 @dataclass(frozen=True)
 class SourceCompilerBootstrap:
-    """Declarative source-compiler cycle, loaded from artifact-owner policy."""
+    """Source compiler selection and discovered ABI seed candidates."""
     cli: Artifact
     seed_ids: frozenset[str]
-    trigger_ids: frozenset[str]
-    rebuild_ids: tuple[str, ...]
 
 
 def compiler_bootstraps(available: dict[str, Artifact]) -> tuple[SourceCompilerBootstrap, ...]:
-    """Discover special self-hosting cycles without naming any particular repo.
-
-    The optional bootstrap-specializations.yml resides beside the universal
-    engine.  Normal repositories have no compiler cycles and need no config.
-    The CLI owner declares a cycle; its temporary ABI dependencies may be in
-    other source repositories, and must be present in the resolved graph.
-    """
+    """Select the configured compiler; derive seed candidates from source directories."""
+    seed_ids = discover_abi_seed_ids(available)
     result = []
     seen = set()
     repositories = sorted({artifact.repository for artifact in available.values()})
@@ -291,27 +293,7 @@ def compiler_bootstraps(available: dict[str, Artifact]) -> tuple[SourceCompilerB
             if cli_id in seen:
                 raise ValueError(f'{policy}: duplicate source compiler bootstrap for {cli_id}')
             seen.add(cli_id)
-            ids = {}
-            for key in ('SeedArtifactIds', 'TriggerArtifactIds', 'RebuildAfterCliArtifactIds'):
-                raw = definition.get(key)
-                if not isinstance(raw, list) or not all(isinstance(x, str) and x for x in raw):
-                    raise ValueError(f'{policy}: {key} must be an artifact ID list')
-                if len(raw) != len(set(raw)):
-                    raise ValueError(f'{policy}: duplicate artifact in {key}')
-                for artifact_id in raw:
-                    if artifact_id not in available:
-                        raise ValueError(f'{policy}: missing configured artifact {artifact_id}')
-                ids[key] = raw
-            if not ids['TriggerArtifactIds'] or not ids['SeedArtifactIds']:
-                raise ValueError(f'{policy}: source compiler needs triggers and ABI seeds')
-            if not set(ids['RebuildAfterCliArtifactIds']).issubset(ids['SeedArtifactIds']):
-                raise ValueError(f'{policy}: rebuilt artifacts must have an ABI seed')
-            result.append(SourceCompilerBootstrap(
-                cli=cli,
-                seed_ids=frozenset(ids['SeedArtifactIds']),
-                trigger_ids=frozenset(ids['TriggerArtifactIds']),
-                rebuild_ids=tuple(ids['RebuildAfterCliArtifactIds']),
-            ))
+            result.append(SourceCompilerBootstrap(cli=cli, seed_ids=seed_ids))
     return tuple(result)
 
 
@@ -344,8 +326,7 @@ def build_prerequisite(artifact: Artifact, *, seed: bool = False,
         env.pop('MODUSTRO_BOOTSTRAP_FRESH_GENERATION', None)
         env.pop('MODUSTRO_BOOTSTRAP_RUN_ID', None)
     if seed:
-        # Artifact-local seed checking is entirely declarative. An ordinary
-        # repository has no configured phase and needs no exception here.
+        # Validate the selected artifact's persistent bootstrap source trees.
         subprocess.run([sys.executable,
                         str(Path(__file__).with_name('selfhosting.py')),
                         'phase', '--repository', str(artifact.repository),
@@ -363,9 +344,8 @@ def prepare_compiler(program: SourceCompilerBootstrap,
                      available: dict[str, Artifact]) -> tuple[set[str], set[str]]:
     """Build one self-hosted CLI from seed contracts and regenerate its own API.
 
-    Bootstrap seed selection comes exclusively from the owning repository's
-    declarative policy. All real compilation is still delegated to the same
-    universal bootstrap entry point; no alternate generator is involved.
+    Only seed-capable prerequisites of the CLI are built as ABI seeds.
+    All compilation is delegated to the universal bootstrap entry point.
     """
     cli = program.cli
     prerequisites, _ = resolve(cli.repository, cli.repository / cli.relative, available)
@@ -377,14 +357,12 @@ def prepare_compiler(program: SourceCompilerBootstrap,
         (seeds if is_seed else final).add(artifact.identifier)
     build_prerequisite(cli)
     final.add(cli.identifier)
-    # Once the new generator CLI exists, replace explicitly declared ABI-only
-    # publications with their complete freshly generated interface artifacts.
-    required = {artifact.identifier for artifact in prerequisites}
-    for identifier in program.rebuild_ids:
-        if identifier in required:
-            build_prerequisite(available[identifier], finalize_seed=True)
-            seeds.discard(identifier)
-            final.add(identifier)
+    # Finalize exactly the seeds used for this compiler in dependency order.
+    for artifact in prerequisites:
+        if artifact.identifier in seeds:
+            build_prerequisite(artifact, finalize_seed=True)
+            seeds.remove(artifact.identifier)
+            final.add(artifact.identifier)
     return final, seeds
 
 
@@ -427,7 +405,7 @@ def main() -> None:
         prepared_seeds: set[str] = set()
         for program in programs:
             generator_root = owns_compiler_root(program, roots, available)
-            if not generator_root and program.trigger_ids.intersection(identifiers | roots):
+            if not generator_root and program.seed_ids.intersection(identifiers | roots):
                 # Build the source compiler before generating its consumers.
                 final, seeds = prepare_compiler(program, available)
                 prepared_final.update(final)
@@ -435,7 +413,7 @@ def main() -> None:
                 prepared_seeds.difference_update(prepared_final)
                 # A selected API interface already received its complete
                 # publication after the compiler came online.
-                if any(identifier in roots for identifier in program.rebuild_ids):
+                if roots and roots.issubset(prepared_final):
                     return
             if generator_root:
                 seeded_for_this_root.update(program.seed_ids)
