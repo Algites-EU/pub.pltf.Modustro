@@ -87,7 +87,7 @@ These layers perform representation mapping only; Builder interpretation and val
 remain separate. The former `structureddata/jackson` artifact no longer exists.
 
 `builder-bootstrap.sh` delegates to the **universal descriptor-driven**
-`devops/bootstrap/bootstrap.sh` for the Builder 1.1 artifacts (`core/intf`,
+`platform/builder/bootstrap/bootstrap.sh` for the Builder 1.1 artifacts (`core/intf`,
 `core/impl`, `runtime`, `gradle`). It no longer builds legacy governance
 `yamldefs` or `modustrobuild` from `pub.gov.Algites`. A `--root` selection
 limits only the requested sub-tree; dependencies outside it must already be
@@ -114,15 +114,16 @@ this Builder bootstrap in dependency mode `local`.
 
 ### Unified repository bootstrap
 
-Use `bash devops/bootstrap/bootstrap.sh` to bootstrap all declared Builder
+Use `bash platform/builder/bootstrap/bootstrap.sh` to bootstrap all declared Builder
 artifacts; use `--root platform/builder/core` (or another declared artifact
 subtree) to limit generated cleanup and the resulting publications. For
-example `bash devops/bootstrap/bootstrap.sh --root platform/builder/core/intf
+example `bash platform/builder/bootstrap/bootstrap.sh --root platform/builder/core/intf
 --prepare-only`. The entire active bootstrap engine (including the Defs and SDO orchestration,
 Java Gradle packaging, Python wheels, schema URL/URN mapping and uploads) is
-byte-identical to `pub.lib.General` and `pub.tool.General`. Repository-specific
-self-hosting policy is expressed solely by the optional
-`devops/bootstrap/bootstrap-specializations.yml`; Modustro does not need one.
+owned by Builder. Repository-specific self-hosting policies are stored in
+`bootstrap/policies/` by source repository ID. The session entry point is
+`python3 platform/builder/bootstrap/workspace-session.py --repo PATH --prepare-only`.
+The legacy governance bootstrap must be invoked separately.
 The legacy builder/codegen/gradle script locations are compatibility shims;
 the codegen shim performs full `--prepare-only` rather than running generators
 without validated prerequisites. The generic cleanup empties only technology-generated `src/<branch>/java.gen`
@@ -146,7 +147,7 @@ private S3 adapter is deployable.
    `pub.lib.Security`, and `pub.tool.Security` dependencies first. The
    new runtime bundle never loads their old 1.0 coordinates.
 2. In this checkout, run
-   `MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE=source bash devops/bootstrap/bootstrap.sh --root platform/builder --prepare-only`.
+   `MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE=source bash platform/builder/bootstrap/bootstrap.sh --root platform/builder --prepare-only`.
    This prepares the Java Builder `core.intf`, `core.impl`, `runtime`, and `gradle`
    distributions and the Python `core.intf` wheel/sdist in isolation.
 3. After the local build and its complete tests pass, repeat with `--upload`

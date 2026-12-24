@@ -1,0 +1,5 @@
+bash: ./bootstrap-session-build-local.sh: Adresář nebo soubor neexistuje
+
+real	0m0,003s
+user	0m0,001s
+sys	0m0,002s

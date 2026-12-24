@@ -122,7 +122,7 @@ the repository's Gradle 9.2.1 wrapper:
 
 ```bash
 MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE=source \
-  bash devops/bootstrap/bootstrap.sh --root platform/builder --prepare-only
+  bash platform/builder/bootstrap/bootstrap.sh --root platform/builder --prepare-only
 ```
 
 The isolated bootstrap stages and verifies each Maven JAR, POM and Gradle
@@ -135,7 +135,7 @@ CLI and credentials instead of preparing locally, use:
 
 ```bash
 MODUSTRO_BOOTSTRAP_DEPENDENCY_MODE=source \
-  bash devops/bootstrap/bootstrap.sh --root platform/builder --upload
+  bash platform/builder/bootstrap/bootstrap.sh --root platform/builder --upload
 ```
 
 The `--prepare-only` action installs verified artifacts into the Modustro local

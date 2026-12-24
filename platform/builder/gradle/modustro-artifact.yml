@@ -35,50 +35,50 @@ Dependencies:
         ArtifactId: pub.lib.General_version.common.impl
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.lib.common
         ArtifactId: pub.lib.General_version.scheme.algites.v1
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.lib.common
         ArtifactId: pub.lib.General_version.scheme.gradle
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.lib.common
         ArtifactId: pub.lib.General_version.scheme.pep440
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.lib.common
         ArtifactId: pub.lib.General_version.scheme.conversion.algites2gradle.v1
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.lib.common
         ArtifactId: pub.lib.General_version.scheme.conversion.algites2pep440.v1
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       # Compiled metadata/inheritance uses the generated Security CredentialProfiles SDO.
       - GroupId: eu.algites.lib.security
         ArtifactId: pub.lib.Security_credentials.core.intf
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       # The default bundle is replaceable by core.impl plus an alternative
       # credential inheritance provider on the runtime classpath.
       - GroupId: eu.algites.lib.security
         ArtifactId: pub.lib.Security_credentials.core.defaultimpl
         Usages: [product_runtime_only]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
       - GroupId: eu.algites.tool.security
         ArtifactId: pub.tool.Security_credentials.gradle
         Usages: [product_implementation]
         VersionRequirement:
-          Exact: "1.1-SNAPSHOT"
+          Exact: "1.2.1-SNAPSHOT"
   - DependencyKind: java
     Items:
       - GroupId: org.testng

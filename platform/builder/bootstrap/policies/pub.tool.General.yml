@@ -1,0 +1,5 @@
+# Source compiler and runtime selection; ABI seeds are discovered from source directories.
+SourceCompilerBootstraps:
+  - CliArtifactId: pub.tool.General_generators.code.sdocodegen.cli
+    RuntimeArtifactIds:
+      - pub.tool.General_generators.code.profile.algites
