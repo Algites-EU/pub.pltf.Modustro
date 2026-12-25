@@ -35,11 +35,68 @@ class Artifact:
     version: str
     technologies: frozenset[str]
     dependencies: tuple[tuple[str, str, dict], ...]
+    canonical_id: str = ""
+    variant_id: str | None = None
 
 
 def read(path: Path) -> dict:
     with path.open(encoding='utf-8') as stream:
         return yaml.safe_load(stream) or {}
+
+
+def canonical_artifact_id(owner: str, relative: Path) -> str:
+    return owner + ('_' + '.'.join(relative.parts) if relative.parts else '')
+
+
+def variant_id(value) -> str | None:
+    """Validate a declared variant, independently of the version scope."""
+    if value is None:
+        return None
+    if not isinstance(value, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', value) or value == 'null':
+        raise ValueError(f'Invalid VariantId {value!r}')
+    return value
+
+
+def effective_variant(repo: Path, relative: Path) -> str | None:
+    """Walk the existing descriptor hierarchy; explicit null clears inheritance."""
+    value = read(repo / 'modustro-source-repository.yml')['SourceRepository']
+    effective = variant_id(value.get('VariantId'))
+    for directory in reversed((repo / relative).parents):
+        if directory == repo or not directory.is_relative_to(repo):
+            continue
+        descriptor = directory / 'modustro-artifact-set.yml'
+        if descriptor.is_file():
+            node = read(descriptor)['ArtifactSet']
+            if 'VariantId' in node:
+                effective = variant_id(node['VariantId'])
+    node = read(repo / relative / 'modustro-artifact.yml')['Artifact']
+    return variant_id(node['VariantId']) if 'VariantId' in node else effective
+
+
+def effective_artifact_id(canonical: str, variant: str | None) -> str:
+    return canonical + ('-' + variant if variant else '')
+
+
+def dependency_identity(item: dict) -> tuple[str, str | None]:
+    return str(item['ArtifactId']), variant_id(item.get('VariantId'))
+
+
+def dependency_target(available: dict, item: dict):
+    canonical, variant = dependency_identity(item)
+    target = available.get(effective_artifact_id(canonical, variant))
+    if target is None or (target.canonical_id or target.identifier, target.variant_id) != (canonical, variant):
+        return None
+    if item.get('GroupId') and item['GroupId'] != target.group:
+        return None
+    return target
+
+
+def policy_artifact_id(available: dict, canonical: str) -> str:
+    """Policies name structural artifacts, not their rendered native coordinates."""
+    matches = [a.identifier for a in available.values() if (a.canonical_id or a.identifier) == canonical]
+    if len(matches) != 1:
+        raise ValueError(f'Missing or ambiguous configured artifact {canonical}')
+    return matches[0]
 
 
 def repository_version(document: dict) -> str:
@@ -132,6 +189,8 @@ def technology_kinds(artifact: dict) -> frozenset[str]:
 
 def catalog(repositories: list[Path]) -> dict[str, Artifact]:
     found: dict[str, Artifact] = {}
+    declared_dependencies = {}
+    python_coordinates = {}
     for repo in repositories:
         descriptor = read(repo / 'modustro-source-repository.yml')
         owner = str(descriptor['SourceRepository']['Id'])
@@ -143,23 +202,41 @@ def catalog(repositories: list[Path]) -> dict[str, Artifact]:
             technologies = technology_kinds(definition.get('Artifact', {}))
             if not technologies.intersection(('java', 'python')):
                 continue
-            identifier = owner + '_' + '.'.join(relative.parts)
+            canonical = canonical_artifact_id(owner, relative)
+            variant = effective_variant(repo, relative)
+            identifier = effective_artifact_id(canonical, variant)
             required: list[tuple[str, str, dict]] = []
             for block in definition.get('Dependencies') or []:
                 if block.get('DependencyKind') != 'modustro':
+                    if any(variant_id(item.get('VariantId')) is not None for item in block.get('Items') or []):
+                        raise ValueError('VariantId is only supported for Modustro dependencies')
                     continue
                 for item in block.get('Items') or []:
                     if not any(str(u).startswith('product_') for u in item.get('Usages') or []):
                         continue
                     requirement = item.get('VersionRequirement') or {}
-                    required.append((str(item['ArtifactId']), str(item.get('GroupId') or ''), requirement))
+                    canonical_dep, variant_dep = dependency_identity(item)
+                    required.append((effective_artifact_id(canonical_dep, variant_dep), str(item.get('GroupId') or ''), requirement))
+                    declared_dependencies.setdefault(identifier, []).append(item)
             artifact = Artifact(repo, relative, identifier,
-                                group_for(repo, filename.parent, fallback_group), version,
-                                technologies, tuple(required))
+                                str(definition.get("GroupId") or group_for(repo, filename.parent, fallback_group)), version,
+                                technologies, tuple(required), canonical, variant)
             if identifier in found:
                 raise ValueError(f'Duplicate source artifact {identifier}: '
                                  f'{found[identifier].repository} and {repo}')
+            if 'python' in technologies:
+                prefix = '-'.join(artifact.group.split('.')[:2])
+                coordinate = re.sub(r'[._-]+', '-', prefix + '-' + identifier).lower()
+                if coordinate in python_coordinates:
+                    raise ValueError(f'Python coordinate collision: {coordinate}')
+                python_coordinates[coordinate] = identifier
             found[identifier] = artifact
+    for identifier, items in declared_dependencies.items():
+        for item in items:
+            canonical, variant = dependency_identity(item)
+            key = effective_artifact_id(canonical, variant)
+            if key in found and dependency_target(found, item) is None:
+                raise ValueError(f'{identifier}: Modustro dependency identity mismatch for {key} (GroupId or VariantId)')
     return found
 
 
@@ -280,7 +357,7 @@ def compiler_bootstraps(available: dict[str, Artifact]) -> tuple[SourceCompilerB
             cli_id = definition.get('CliArtifactId')
             if not isinstance(cli_id, str) or not cli_id:
                 raise ValueError(f'{policy}: missing CliArtifactId')
-            cli = available.get(cli_id)
+            cli = available.get(policy_artifact_id(available, cli_id))
             if cli is None or cli.repository != repository:
                 raise ValueError(f'{policy}: compiler CLI is not owned by this repository: {cli_id}')
             if cli_id in seen:
@@ -293,10 +370,7 @@ def compiler_bootstraps(available: dict[str, Artifact]) -> tuple[SourceCompilerB
                     raise ValueError(f'{policy}: {key} must be an artifact ID list')
                 if len(raw) != len(set(raw)):
                     raise ValueError(f'{policy}: duplicate artifact in {key}')
-                for artifact_id in raw:
-                    if artifact_id not in available:
-                        raise ValueError(f'{policy}: missing configured artifact {artifact_id}')
-                ids[key] = raw
+                ids[key] = [policy_artifact_id(available, artifact_id) for artifact_id in raw]
             if not ids['TriggerArtifactIds'] or not ids['SeedArtifactIds']:
                 raise ValueError(f'{policy}: source compiler needs triggers and ABI seeds')
             if not set(ids['RebuildAfterCliArtifactIds']).issubset(ids['SeedArtifactIds']):

@@ -12,6 +12,10 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "VariantId": {
+              "type": ["string", "null"],
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
             "TechnologyKinds": {
               "$ref": "https://defs.dev.algites.eu/api/jsondefs/eu/algites/pltf/modustro/builder/model/technology/technology-kinds_1.jsondef.schema.json"
             },

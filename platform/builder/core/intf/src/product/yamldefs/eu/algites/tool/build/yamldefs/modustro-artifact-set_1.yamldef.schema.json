@@ -12,6 +12,10 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "VariantId": {
+              "type": ["string", "null"],
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
             "TechnologyKinds": {
               "type": "object",
               "additionalProperties": false,

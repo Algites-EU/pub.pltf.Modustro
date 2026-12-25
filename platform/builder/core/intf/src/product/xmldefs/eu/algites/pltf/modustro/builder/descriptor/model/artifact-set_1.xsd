@@ -35,6 +35,13 @@
               </xs:element>
               <xs:element name="Description" minOccurs="0" type="xs:string"/>
               <xs:element name="Version" minOccurs="0" type="version:Version"/>
+              <xs:element name="VariantId" minOccurs="0" nillable="true">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[a-z0-9]+(-[a-z0-9]+)*"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="InputSubscriptions" minOccurs="0">
                 <xs:complexType>
                   <xs:sequence>

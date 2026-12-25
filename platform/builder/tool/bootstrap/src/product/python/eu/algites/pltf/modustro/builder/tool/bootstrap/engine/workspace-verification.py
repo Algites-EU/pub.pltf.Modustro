@@ -28,6 +28,13 @@ _bound_loader.loader.exec_module(_bounds)
 boundary_expression = _bounds.boundary_expression
 
 HERE = Path(__file__).resolve().parent
+from importlib.util import module_from_spec, spec_from_file_location
+
+_identity_spec = spec_from_file_location('modustro_bootstrap_artifact_identity', Path(__file__).with_name('source-dependencies.py'))
+_identity = module_from_spec(_identity_spec)
+sys.modules[_identity_spec.name] = _identity
+_identity_spec.loader.exec_module(_identity)
+
 
 
 def gradle_flags(env) -> list[str]:
@@ -68,7 +75,7 @@ def python_plan(record, artifact, wheels, available, names):
             if not any(str(u).startswith('develop_') for u in item.get('Usages') or ()):
                 continue
             if block.get('DependencyKind') == 'modustro':
-                other = available.get(item['ArtifactId'])
+                other = _identity.dependency_target(available, item)
                 if other is None:
                     raise ValueError(f'Missing test dependency: {item["ArtifactId"]}')
                 if 'python' in other.technologies:

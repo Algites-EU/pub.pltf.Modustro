@@ -1187,6 +1187,23 @@ Source: `modustro-artifact_1.yamldef.schema.json`. The artifact coordinate/ident
 
 This subsection is the canonical descriptor reference for `Dependencies`, `DependencyConstraints`, `DependencyKind`, `Items`, `Usages`, executable tool contracts, their metadata and validation, concrete `BuildExecutions`, inheritance, graph edges and worked examples. Concepts that are independent of descriptor syntax are introduced in Chapter 2.
 
+### Artifact variants
+
+`SourceRepository.VariantId`, `ArtifactSet.VariantId` and `Artifact.VariantId`
+declare an optional variant identity. An omitted property inherits the nearest
+ancestor's effective value; a non-null value replaces it; explicit null
+(`xsi:nil="true"` in XML) clears it. Variant identifiers use lowercase
+alphanumeric components separated by hyphens; the literal `null` is reserved.
+Variant and Version Scope inheritance are independent.
+
+The effective variant is appended to the canonical artifact identifier with
+a hyphen when rendering native coordinates (including Python distribution
+names). A Modustro dependency's own `VariantId` selects an exact variant;
+omission selects the unqualified artifact, not the consumer's variant.
+The standalone product bootstrap uses the same rules; its source compiler
+policies continue to identify artifacts by canonical structural identifiers.
+The generic Builder does not prescribe a Git release-tag naming convention.
+
 ### Descriptor version values
 
 The shared `Version` value contains a required string `ReleaseLineVersion`

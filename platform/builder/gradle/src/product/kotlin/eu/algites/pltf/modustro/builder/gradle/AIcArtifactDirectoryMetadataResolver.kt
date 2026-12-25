@@ -367,6 +367,8 @@ fun AIcMergeSecurityCredentialProfiles(
         ).resolve(aProfilesToBeOverridden, aOverridingProfiles)
 
 data class AIcdModustroResolvedState(
+    val variantId: String? = null,
+    val variantIdSpecified: Boolean = false,
     val technologyKinds: AIcdModustroTechnologyKindsConfig? = null,
     val groupId: String? = null,
     val inputSubscriptions: Map<String, AIcdModustroInputSubscriptionsConfiguration> = emptyMap(),
@@ -405,6 +407,8 @@ data class AIcdModustroResolvedState(
                 else -> technologyKinds.AIcMerge(aOther.technologyKinds)
             },
             groupId = aOther.groupId ?: groupId,
+            variantId = if (aOther.variantIdSpecified) aOther.variantId else variantId,
+            variantIdSpecified = variantIdSpecified || aOther.variantIdSpecified,
             inputSubscriptions = locInputSubscriptions,
             credentialProfiles = locProfiles,
             version = version.AIcMerge(aOther.version),
@@ -482,7 +486,8 @@ data class AIcdModustroRepositoryMetadata(
     val dependencies: List<AIcdModustroDependencyDefinition>,
     val dependencyConstraints: List<AIcdModustroDependencyDefinition>,
     val nestedGradleSettingsBuildPolicy: String,
-    val outputPublications: Map<String, AIcdModustroOutputPublicationsConfiguration>
+    val outputPublications: Map<String, AIcdModustroOutputPublicationsConfiguration>,
+    val variantId: String? = null
 )
 
 data class AIcdModustroResolutionResult(
@@ -595,6 +600,7 @@ fun AIcResolveModustroArtifactDirectoryMetadata(
         name = locRepositoryBase.name,
         visibility = locRepositoryBase.visibility,
         groupId = locRootState.groupId ?: locRepositoryBase.groupId,
+        variantId = locRootState.variantId,
         version = locRootState.version,
         versionScopePath = locRootState.versionScopePath ?: ".",
         artifactPublicationFinalizationActions = locRootState.artifactPublicationFinalizationActions,
@@ -894,10 +900,6 @@ fun AIcArtifactDirectoryMetadataFromConfig(
     val locName = AIcFirstValue(aConfig.values, "$locPrefix.Name", "$locPrefix.Id")
         ?.takeIf { it.isNotBlank() } ?: if (locPath == ".") aRepositoryRoot.name else aDirectory.name
     val locDescription = AIcFirstValue(aConfig.values, "$locPrefix.Description") ?: ""
-    val locVariantId = AIcFirstValue(aConfig.values, "$locPrefix.VariantId")?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
-    if (locVariantId != null && !Regex("^[a-z0-9]+(?:-[a-z0-9]+)*$").matches(locVariantId)) {
-        error("VariantId '$locVariantId' in '${aConfig.file.path}' must use lowercase dash-separated form.")
-    }
     if (aState.technologyKinds?.AIcTechnologyKinds().orEmpty().isNotEmpty() && aState.groupId.isNullOrBlank()) {
         error("Artifact '${locPath}' requires an effective GroupId before building any output.")
     }
@@ -909,7 +911,7 @@ fun AIcArtifactDirectoryMetadataFromConfig(
         name = locName,
         description = locDescription,
         groupId = aState.groupId,
-        variantId = locVariantId,
+        variantId = aState.variantId,
         inputSubscriptions = aState.inputSubscriptions,
         credentialProfiles = aState.credentialProfiles,
         contentsModel = aContentsModel,
@@ -1189,6 +1191,12 @@ fun AIcEnvironmentRequirementsFromConfig(aValues: Map<String, String>, aFile: Fi
 
 fun AIcResolvedStateFromRawValues(aValues: Map<String, String>, aPrefix: String, aFile: File): AIcdModustroResolvedState {
     val locGroupId = AIcFirstValue(aValues, "GroupId")?.takeIf { it.isNotBlank() }
+    val locVariantKey = "$aPrefix.VariantId"
+    val locVariantRaw = aValues[locVariantKey]
+    val locVariantId = locVariantRaw?.trim()?.takeUnless { it.equals("null", true) || it == "~" }
+    if (locVariantId != null && !Regex("^[a-z0-9]+(?:-[a-z0-9]+)*$").matches(locVariantId)) {
+        error("VariantId '$locVariantId' in '${aFile.path}' must use lowercase dash-separated form.")
+    }
     val locVersion = AIcdAlgitesVersion(
         releaseLineVersion = AIcFirstValue(aValues, "$aPrefix.Version.ReleaseLineVersion", "Version.ReleaseLineVersion")?.takeIf { it.isNotBlank() },
         revision = AIcFirstValue(aValues, "$aPrefix.Version.Revision", "Version.Revision")?.takeIf { it.isNotBlank() },
@@ -1203,6 +1211,8 @@ fun AIcResolvedStateFromRawValues(aValues: Map<String, String>, aPrefix: String,
     val locDependencyConstraints = AIcDependencyDefinitionsFromConfig(aValues, "DependencyConstraints", aFile, true)
     return AIcdModustroResolvedState(
         groupId = locGroupId,
+        variantId = locVariantId,
+        variantIdSpecified = locVariantRaw != null,
         inputSubscriptions = AIcInputSubscriptionsFromConfig(aValues, aFile),
         credentialProfiles = AIcCredentialProfilesFromConfig(aValues, aFile),
         version = locVersion,
@@ -1796,7 +1806,15 @@ fun AIcReadSimpleYamlScalars(aFile: File): Map<String, String> {
                 locStoreValue("$aPath.$locKey", locValue)
             }
         } else {
-            locValues[aPath] = AIcUnquoteYamlScalar(locTrimmed)
+            if (aPath.endsWith(".VariantId")) {
+                val locVariant = AIcUnquoteYamlScalar(locTrimmed)
+                if (locVariant == "null" && locTrimmed != locVariant) {
+                    error("VariantId 'null' is reserved; use an unquoted null to clear a variant.")
+                }
+                locValues[aPath] = if (locTrimmed == "~" || locTrimmed.isEmpty()) "null" else locVariant
+            } else {
+                locValues[aPath] = AIcUnquoteYamlScalar(locTrimmed)
+            }
         }
     }
 
@@ -1838,7 +1856,8 @@ fun AIcReadSimpleYamlScalars(aFile: File): Map<String, String> {
                 val locKey = locItemText.substring(0, locSeparator).trim()
                 val locRawValue = locItemText.substring(locSeparator + 1).trim()
                 val locPath = (locStack.map { it.second } + locKey).joinToString(".")
-                if (locRawValue.isEmpty()) locStack.add((locIndent + 2) to locKey)
+                if (locRawValue.isEmpty() && locKey == "VariantId") locStoreValue(locPath, "null")
+                else if (locRawValue.isEmpty()) locStack.add((locIndent + 2) to locKey)
                 else locStoreValue(locPath, locRawValue)
             } else {
                 if (locParentPath.isNotBlank()) {
@@ -1857,7 +1876,8 @@ fun AIcReadSimpleYamlScalars(aFile: File): Map<String, String> {
         val locKey = locTrimmed.substring(0, locSeparator).trim()
         val locRawValue = locTrimmed.substring(locSeparator + 1).trim()
         val locPath = (locStack.map { it.second } + locKey).joinToString(".")
-        if (locRawValue.isEmpty()) locStack.add(locIndent to locKey)
+        if (locRawValue.isEmpty() && locKey == "VariantId") locStoreValue(locPath, "null")
+        else if (locRawValue.isEmpty()) locStack.add(locIndent to locKey)
         else locStoreValue(locPath, locRawValue)
     }
     return locValues
@@ -1914,7 +1934,7 @@ fun AIcParseYamlFlowMap(aValue: String): Map<String, String> {
         val locKey = AIcUnquoteYamlScalar(locParts.first().trim())
         val locValue = locEntry.substringAfter(':').trim()
         require(locKey.isNotBlank()) { "YAML flow-map entry '$locEntry' has a blank key." }
-        locKey to AIcUnquoteYamlScalar(locValue)
+        locKey to (if (locKey == "VariantId") locValue else AIcUnquoteYamlScalar(locValue))
     }
 }
 
@@ -2068,6 +2088,7 @@ fun AIcToMap(aResult: AIcdModustroResolutionResult): Map<String, Any?> = linkedM
         "name" to aResult.repository.name,
         "visibility" to aResult.repository.visibility,
         "groupId" to aResult.repository.groupId,
+        "variantId" to aResult.repository.variantId,
         "version" to linkedMapOf(
             "releaseLineVersion" to aResult.repository.version.releaseLineVersion,
             "revision" to aResult.repository.version.revision,
@@ -2131,6 +2152,7 @@ fun AIcToYaml(aResult: AIcdModustroResolutionResult): String = buildString {
     appendLine("  Name: ${AIcYamlScalar(aResult.repository.name)}")
     appendLine("  Visibility: ${AIcYamlScalar(aResult.repository.visibility)}")
     appendLine("  GroupId: ${AIcYamlScalar(aResult.repository.groupId)}")
+    appendLine("  VariantId: ${AIcYamlScalar(aResult.repository.variantId)}")
     appendLine("  InputSubscriptions: ${AIcYamlScalar(AIcInputSubscriptionsMapForOutput(aResult.repository.inputSubscriptions).toString())}")
     appendLine("  CredentialProfiles: ${AIcYamlScalar(AIcCredentialProfilesMapForOutput(aResult.repository.credentialProfiles).toString())}")
     appendLine("  Dependencies: ${AIcYamlScalar(aResult.repository.dependencies.map(::AIcDependencyMapForOutput).toString())}")

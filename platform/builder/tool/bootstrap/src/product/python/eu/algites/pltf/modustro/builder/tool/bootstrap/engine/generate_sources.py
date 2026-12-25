@@ -355,7 +355,7 @@ def _load_codegen(repository: Path, output: Path, module: Path = _CODEGEN_MODULE
     locRoots = [locArtifact for locArtifact in locCatalog.values()
                 if (locArtifact.repository / locArtifact.relative / 'src/product/python' / module).is_file()]
     locProfiles = [locArtifact for locArtifact in locCatalog.values()
-                   if locArtifact.identifier in (
+                   if locArtifact.canonical_id in (
                        'pub.lib.General_naming.convention.profile.algites',
                        'pub.tool.General_generators.code.profile.algites')]
     locCompiler = []

@@ -75,12 +75,12 @@ def plan(repositories: list[Path], available: dict) -> list[Batch]:
     for program in programs:
         closure(program.cli.identifier)
         rule = next(d for d in graph.read(program.cli.repository / 'devops/bootstrap/bootstrap-specializations.yml')
-                    ['SourceCompilerBootstraps'] if d['CliArtifactId'] == program.cli.identifier)
+                    ['SourceCompilerBootstraps'] if d['CliArtifactId'] == program.cli.canonical_id)
         runtime = rule.get('RuntimeArtifactIds') or []
         if not isinstance(runtime, list) or not all(isinstance(i, str) for i in runtime):
             raise ValueError('RuntimeArtifactIds must contain artifact identifiers')
         for identifier in runtime:
-            closure(identifier)
+            closure(graph.policy_artifact_id(available, identifier))
     # Develop usage is a later verification dependency, not an ordering edge
     # for product compiles. This preserves legitimate product/develop cycles.
     pending = list(validated)
@@ -97,7 +97,7 @@ def plan(repositories: list[Path], available: dict) -> list[Batch]:
             for item in block.get('Items') or ():
                 if not any(str(u).startswith('develop_') for u in item.get('Usages') or ()):
                     continue
-                target = available.get(item['ArtifactId'])
+                target = graph.dependency_target(available, item)
                 if target is None:
                     raise ValueError(f'{identifier}: missing develop dependency {item["ArtifactId"]}')
                 if item.get('GroupId') and item['GroupId'] != target.group:
@@ -171,13 +171,13 @@ def plan(repositories: list[Path], available: dict) -> list[Batch]:
     for program in programs:
         policy = graph.read(program.cli.repository / 'devops/bootstrap/bootstrap-specializations.yml')
         rule = next(d for d in policy['SourceCompilerBootstraps']
-                    if d['CliArtifactId'] == program.cli.identifier)
+                    if d['CliArtifactId'] == program.cli.canonical_id)
         runtime = rule.get('RuntimeArtifactIds') or []
         if not isinstance(runtime, list) or not all(isinstance(i, str) for i in runtime):
             raise ValueError('RuntimeArtifactIds must contain artifact identifiers')
         compiler = closure(program.cli.identifier)
         build_set(compiler, program.seed_ids)
-        runtime_closure = set().union(*(closure(i) for i in runtime)) if runtime else set()
+        runtime_closure = set().union(*(closure(graph.policy_artifact_id(available, i)) for i in runtime)) if runtime else set()
         build_set(runtime_closure, program.seed_ids)
         remaining_seeds = set(program.seed_ids) & ready - final
         # Replace only seed publications. Their normal product dependencies

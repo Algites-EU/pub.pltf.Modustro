@@ -199,4 +199,31 @@ public final class AItcSameVersionScopeDependencyTest {
         Assert.assertEquals(locClient.getVersionScopePath(), ".");
         Assert.assertEquals(locClient.getDependencies().get(0).getVersionRequirement().getExact(), "1.2-SNAPSHOT");
     }
+    @Test
+    public void AIcVariantInheritanceIsIndependentOfVersionScope() throws IOException {
+        Path locRoot = AIcFixture();
+        Path locDescriptor = locRoot.resolve("modustro-source-repository.yml");
+        Files.writeString(locDescriptor, Files.readString(locDescriptor)
+                .replace("  Id: pub.test.scope", "  Id: pub.test.scope\n  VariantId: jvm17"));
+        Path locSet = locRoot.resolve("separate/modustro-artifact-set.yml");
+        Files.writeString(locSet, Files.readString(locSet)
+                .replace("  Name: Independently versioned subtree",
+                        "  Name: Independently versioned subtree\n  VariantId: jvm21"));
+        AIcArtifact(locRoot, "client", AIcDependency(REPOSITORY_ID + "_api", "        VariantId: jvm17\n"));
+        Assert.assertEquals(AIcResolved(locRoot, "api", "current-only").getVariantId(), "jvm17");
+        var locClient = AIcResolved(locRoot, "client", "current-only");
+        Assert.assertEquals(locClient.getVariantId(), "jvm17");
+        Assert.assertEquals(locClient.getDependencies().get(0).getVersionRequirement().getExact(), "1.2-SNAPSHOT");
+        var locOther = AIcResolved(locRoot, "separate/other", "current-only");
+        Assert.assertEquals(locOther.getVariantId(), "jvm21");
+        Assert.assertEquals(locOther.getVersionScopePath(), "separate");
+        Assert.assertEquals(AIcArtifactDirectoryMetadataResolverKt.AIcEffectiveArtifactId(
+                REPOSITORY_ID, locOther.getPath(), locOther.getVariantId()), REPOSITORY_ID + "_separate.other-jvm21");
+        Path locArtifact = locRoot.resolve("separate/other/modustro-artifact.yml");
+        Files.writeString(locArtifact, Files.readString(locArtifact) + "  VariantId: null\n");
+        Assert.assertNull(AIcResolved(locRoot, "separate/other", "current-only").getVariantId());
+        Files.writeString(locArtifact, Files.readString(locArtifact).replace("VariantId: null", "VariantId: android"));
+        Assert.assertEquals(AIcResolved(locRoot, "separate/other", "current-only").getVariantId(), "android");
+    }
+
 }

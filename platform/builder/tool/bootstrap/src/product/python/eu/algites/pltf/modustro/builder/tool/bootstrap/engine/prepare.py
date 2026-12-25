@@ -34,6 +34,12 @@ _bounds = _bound_module(_bound_loader)
 _bound_loader.loader.exec_module(_bounds)
 boundary_expression = _bounds.boundary_expression
 
+_identity_spec = spec_from_file_location('modustro_bootstrap_artifact_identity', Path(__file__).with_name('source-dependencies.py'))
+_identity = module_from_spec(_identity_spec)
+sys.modules[_identity_spec.name] = _identity
+_identity_spec.loader.exec_module(_identity)
+
+
 # Resources are discovered per artifact; bootstrap does not maintain a schema-kind
 # whitelist (a repository may introduce additional data formats).
 CODE_SOURCE_DIRS = {'java', 'java.extgen', 'java.gen',
@@ -79,7 +85,7 @@ IGNORED = {'__pycache__', '.pytest_cache', 'build', 'node_modules', '.mypy_cache
 
 def artifact_id(repository: Path, path: Path) -> str:
     descriptor = read_yaml(repository / 'modustro-source-repository.yml')
-    return str(descriptor['SourceRepository']['Id']) + '_' + '.'.join(path.parts)
+    return _identity.canonical_artifact_id(str(descriptor['SourceRepository']['Id']), path)
 
 
 def python_prefix(repository: Path) -> str:
@@ -263,6 +269,10 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
     python_requires = os.environ.get('MODUSTRO_BOOTSTRAP_PYTHON_REQUIRES', '>=3.11')
     owner_python_prefix = python_name(owner, prefix) + '-'
     records = []
+    local = {}
+    effective_ids = set()
+    java_coordinates = set()
+    python_coordinates = set()
     for path in sorted(repository.rglob('modustro-artifact.yml')):
         # No build output or virtual environment may become a source artifact.
         relative = path.parent.relative_to(repository)
@@ -273,9 +283,33 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
         capabilities = environment_capabilities(doc, kinds)
         if 'java' not in kinds and 'python' not in kinds:
             continue
-        identifier = artifact_id(repository, relative)
+        canonical = artifact_id(repository, relative)
+        variant = _identity.effective_variant(repository, relative)
+        identifier = _identity.effective_artifact_id(canonical, variant)
+        group = str(doc.get('GroupId') or inferred_group(repository, path.parent))
+        distribution = python_name(identifier, '-'.join(group.split('.')[:2]))
+        if (canonical, variant) in local or identifier in effective_ids:
+            raise ValueError(f'Artifact coordinate collision: {identifier}')
+        effective_ids.add(identifier)
+        if 'java' in kinds and (group, identifier) in java_coordinates:
+            raise ValueError(f'Java coordinate collision: {group}:{identifier}')
+        if 'python' in kinds and distribution in python_coordinates:
+            raise ValueError(f'Python coordinate collision: {distribution}')
+        if 'java' in kinds:
+            java_coordinates.add((group, identifier))
+        if 'python' in kinds:
+            python_coordinates.add(distribution)
+        local[canonical, variant] = dict(path=path, document=doc, kinds=kinds, capabilities=capabilities,
+                                         artifactId=identifier, groupId=group, pythonName=distribution)
+
+    for (canonical, variant), target in local.items():
+        path, doc = target['path'], target['document']
+        kinds, capabilities = target['kinds'], target['capabilities']
+        identifier, group_id, distribution = target['artifactId'], target['groupId'], target['pythonName']
+        relative = path.parent.relative_to(repository)
         java_deps = []
         python_deps = []
+        local_python_deps = set()
         for dep_group in doc.get('Dependencies') or []:
             kind = dep_group.get('DependencyKind')
             if kind == 'techenv':
@@ -287,12 +321,24 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
                 if not product_use and not develop_use:
                     continue
                 dep_id = str(item['ArtifactId'])
+                dep_variant = _identity.variant_id(item.get('VariantId'))
+                if dep_variant is not None and kind != 'modustro':
+                    raise ValueError('VariantId is only supported for Modustro dependencies')
+                local_target = local.get((dep_id, dep_variant)) if kind == 'modustro' else None
+                if local_target and item.get('GroupId') and item['GroupId'] != local_target['groupId']:
+                    local_target = None
+                if kind == 'modustro':
+                    dep_id = _identity.effective_artifact_id(dep_id, dep_variant)
+                dep_group_id = str(item.get('GroupId') or (local_target['groupId'] if local_target else ''))
+                if kind == 'modustro' and local_target is None and (dep_group_id, dep_id) in java_coordinates:
+                    raise ValueError(f'Modustro dependency identity mismatch for {dep_group_id}:{dep_id}')
+                dep_python_name = python_name(dep_id, '-'.join(dep_group_id.split('.')[:2])) if dep_group_id else None
                 # Development dependencies belong to Gradle's test classpath;
                 # they must not appear in Java publications or Python wheel metadata.
                 if develop_use and 'java' in kinds:
                     if kind == 'modustro':
-                        group = str(item.get('GroupId') or '')
-                        if dep_id.startswith(owner + '_'):
+                        group = dep_group_id
+                        if local_target is not None:
                             java_deps.append({'kind': 'project', 'artifactId': dep_id,
                                                  'configuration': 'testImplementation',
                                                  'groupId': group, 'version': release})
@@ -313,19 +359,19 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
                     continue
                 if kind == 'modustro':
                     configuration = 'api' if 'product_api' in usages else 'implementation'
-                    if dep_id.startswith(owner + '_'):
+                    if local_target is not None:
                         if 'java' in kinds:
                             java_deps.append({'kind': 'project', 'artifactId': dep_id,
                                                  'configuration': configuration,
-                                                 'groupId': str(item.get('GroupId') or ''),
+                                                 'groupId': dep_group_id,
                                                  'version': release})
                         if 'python' in kinds:
-                            python_deps.append(python_name(dep_id, prefix) + '==' + py_release)
+                            python_deps.append(local_target['pythonName'] + '==' + py_release)
+                            local_python_deps.add(local_target['pythonName'])
                     else:
-                        # Dependencies belonging to another source repository are
-                        # published contracts, never local Gradle projects. The
-                        # bootstrap --root selection must not pull other trees in.
-                        group = str(item.get('GroupId') or '')
+                        # No matching local identity: resolve the published contract.
+                        # The bootstrap --root selection must not pull other trees in.
+                        group = dep_group_id
                         if not group:
                             raise ValueError(f'Missing group for external Modustro artifact {dep_id}')
                         requirement = item.get('VersionRequirement') or {'Exact': release}
@@ -335,7 +381,7 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
                                                  'coordinate': f'{group}:{dep_id}:{external_version}',
                                                  'configuration': configuration, 'modustro': True})
                         if 'python' in kinds:
-                            python_deps.append(python_name(dep_id, prefix) + spec(requirement, external_version))
+                            python_deps.append(dep_python_name + spec(requirement, external_version))
                 elif kind == 'java' and 'java' in kinds:
                     name = str(item['GroupId']) + ':' + dep_id
                     config = ('compileOnlyApi' if 'product_compile_only_api' in usages else
@@ -346,16 +392,18 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
                 elif kind == 'python' and 'python' in kinds:
                     python_deps.append(dep_id.replace('_', '-') + spec(item.get('VersionRequirement'), py_release))
         records.append({
-            'path': relative.as_posix(), 'artifactId': identifier, 'groupId': inferred_group(repository, path.parent),
+            'path': relative.as_posix(), 'artifactId': identifier, 'groupId': group_id,
+            'canonicalArtifactId': canonical, 'variantId': variant,
             'name': str(doc['Artifact'].get('Name', identifier)),
             'description': str(doc['Artifact'].get('Description', identifier)),
             'java': 'java' in kinds, 'python': 'python' in kinds,
             'kotlinCompilation': KOTLIN_COMPILATION in capabilities,
             'technologyEnvironmentCapabilities': sorted(capabilities),
             'dependencies': java_deps, 'pythonDependencies': list(dict.fromkeys(python_deps)),
+            'localPythonDependencies': sorted(local_python_deps),
             'resourceDirs': product_resource_dirs(path.parent, 'java'),
             'developResourceDirs': develop_resource_dirs(path.parent, 'java'),
-            'pythonName': python_name(identifier, prefix),
+            'pythonName': distribution,
             'pythonOwnerPrefix': owner_python_prefix,
             'pythonRequires': str(python_requires),
             'javaBootstrapSnapshot': (path.parent / 'src/product/java.gen.boot').is_dir(),
@@ -385,7 +433,7 @@ def module_records(repository: Path, release: str, py_release: str) -> list[dict
         for package in record['pythonDependencies']:
             prefix = package.split('==')[0]
             # If it is an internal reference, it must really be a Python product.
-            if prefix.startswith(owner_python_prefix):
+            if prefix in record["localPythonDependencies"]:
                 other = next((v for v in records if v['pythonName'] == prefix), None)
                 if not other or not other['python']:
                     raise ValueError(f'Invalid Python dependency of {record["artifactId"]}: {package}')
@@ -424,7 +472,7 @@ def restrict_to_selection(records: list[dict], java_release: str, python_release
         for requirement in record['pythonDependencies']:
             name, separator, constraint = requirement.partition('==')
             if (separator and constraint == python_release
-                    and name.startswith(record['pythonOwnerPrefix'])
+                    and name in record['localPythonDependencies']
                     and name not in selected_python_names):
                 updated.append(name + replacement)
             else:
